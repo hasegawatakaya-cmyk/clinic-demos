@@ -21,10 +21,10 @@
 
     /* ===== カラー変数 ===== */
     :root {
-      --navy: #1a4a6e;
-      --navy-dark: #123452;
-      --navy-light: #e8f0f7;
-      --accent: #2e7dc4;
+      --navy: #006DAE;
+      --navy-dark: #00497a;
+      --navy-light: #2a8fd0;
+      --accent: #e0f0fa;
       --accent-light: #d0e8f8;
       --white: #ffffff;
       --gray-light: #f5f7fa;
@@ -183,7 +183,7 @@
     .hero-bg {
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, #1a4a6e 0%, #2e7dc4 40%, #5ba3d9 70%, #a8d4f0 100%);
+      background: linear-gradient(135deg, #00497a 0%, #006DAE 40%, #2a8fd0 70%, #a0d4f0 100%);
     }
     .hero-bg::after {
       content: "";
@@ -935,6 +935,32 @@
       .header-inner { padding: 0 14px; }
       .logo-main { font-size: 0.92rem; }
       .section-inner { padding: 0 16px; }
+    }
+
+    /* ===== プレースホルダー強調（仮素材明示） ===== */
+    .hero-placeholder,
+    .hero-img-placeholder,
+    .hero-placeholder-label {
+      border: 2px dashed rgba(255,255,255,0.55) !important;
+      border-radius: 6px;
+    }
+    .hero-placeholder-inner,
+    .hero-img-placeholder-inner,
+    .hero-img-placeholder span,
+    .hero-placeholder-label {
+      color: rgba(255,255,255,0.92) !important;
+      font-size: 0.82rem !important;
+      font-weight: 700 !important;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.4) !important;
+      background: rgba(0,0,0,0.18) !important;
+      padding: 8px 12px !important;
+      border-radius: 4px !important;
+    }
+    .doctor-photo-caption,
+    .doctor-photo-icon + *,
+    .doctor-photo-placeholder span {
+      color: #888 !important;
+      font-size: 0.72rem !important;
     }
   </style>
 </head>

@@ -14,14 +14,14 @@
     }
 
     :root {
-      --navy: #1a4a6e;
-      --navy-dark: #0f2d45;
-      --navy-light: #2a6496;
-      --accent: #e8f4fd;
-      --accent2: #f0f7ff;
+      --navy: #337AB7;
+      --navy-dark: #1a5a90;
+      --navy-light: #29B6F6;
+      --accent: #edf6fb;
+      --accent2: #f4f9fd;
       --text: #2c2c2c;
       --text-light: #555;
-      --border: #d0dce8;
+      --border: #b0cce8;
       --white: #ffffff;
       --bg: #f8fafc;
       --font: "Noto Sans JP", "Hiragino Kaku Gothic Pro", "ヒラギノ角ゴ Pro W3", "Meiryo", sans-serif;
@@ -249,7 +249,7 @@
     .hero-bg {
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, #1a4a6e 0%, #2a6496 40%, #3a7abf 70%, #5b9bd5 100%);
+      background: linear-gradient(135deg, #1a5a90 0%, #337AB7 40%, #29B6F6 70%, #5bc8f7 100%);
     }
 
     .hero-bg::after {
@@ -1361,6 +1361,32 @@
         font-size: 15px;
       }
     }
+
+    /* ===== プレースホルダー強調（仮素材明示） ===== */
+    .hero-placeholder,
+    .hero-img-placeholder,
+    .hero-placeholder-label {
+      border: 2px dashed rgba(255,255,255,0.55) !important;
+      border-radius: 6px;
+    }
+    .hero-placeholder-inner,
+    .hero-img-placeholder-inner,
+    .hero-img-placeholder span,
+    .hero-placeholder-label {
+      color: rgba(255,255,255,0.92) !important;
+      font-size: 0.82rem !important;
+      font-weight: 700 !important;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.4) !important;
+      background: rgba(0,0,0,0.18) !important;
+      padding: 8px 12px !important;
+      border-radius: 4px !important;
+    }
+    .doctor-photo-caption,
+    .doctor-photo-icon + *,
+    .doctor-photo-placeholder span {
+      color: #888 !important;
+      font-size: 0.72rem !important;
+    }
   </style>
 </head>
 <body>
@@ -1582,7 +1608,7 @@
       <div class="doctor-card">
         <div class="doctor-photo" aria-label="院長写真（イメージ）">
           <div class="doctor-photo-icon">👨‍⚕️</div>
-          <p class="doctor-photo-label">院長写真<br>（イメージ）</p>
+          <p class="doctor-photo-label">【院長写真〔仮〕】</p>
         </div>
         <div class="doctor-info">
           <p class="doctor-role">院長</p>

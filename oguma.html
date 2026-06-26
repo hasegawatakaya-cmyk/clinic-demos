@@ -21,16 +21,16 @@
 
     /* ===== カラー変数 ===== */
     :root {
-      --navy: #1a4a6e;
-      --navy-dark: #123452;
-      --navy-light: #2a6a9e;
-      --accent: #e8f4fd;
-      --accent2: #f0f8e8;
+      --navy: #c07820;
+      --navy-dark: #9f6010;
+      --navy-light: #E28F2E;
+      --accent: #fef5e8;
+      --accent2: #fffbf0;
       --text: #333;
       --text-light: #666;
-      --border: #dde8f0;
+      --border: #f0d8b0;
       --white: #fff;
-      --shadow: 0 2px 12px rgba(26,74,110,0.10);
+      --shadow: 0 2px 12px rgba(192,120,32,0.10);
     }
 
     /* ===== モック注意書き ===== */
@@ -181,7 +181,7 @@
     .hero-bg {
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, #1a4a6e 0%, #2a7ab8 45%, #4aa8d8 75%, #a8d8f0 100%);
+      background: linear-gradient(135deg, #9f6010 0%, #c07820 40%, #E28F2E 70%, #F29721 100%);
     }
     .hero-bg::after {
       content: "";
@@ -831,6 +831,32 @@
       .logo-main { font-size: 0.92rem; }
       .hero-title { font-size: 1.4rem; }
     }
+
+    /* ===== プレースホルダー強調（仮素材明示） ===== */
+    .hero-placeholder,
+    .hero-img-placeholder,
+    .hero-placeholder-label {
+      border: 2px dashed rgba(255,255,255,0.55) !important;
+      border-radius: 6px;
+    }
+    .hero-placeholder-inner,
+    .hero-img-placeholder-inner,
+    .hero-img-placeholder span,
+    .hero-placeholder-label {
+      color: rgba(255,255,255,0.92) !important;
+      font-size: 0.82rem !important;
+      font-weight: 700 !important;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.4) !important;
+      background: rgba(0,0,0,0.18) !important;
+      padding: 8px 12px !important;
+      border-radius: 4px !important;
+    }
+    .doctor-photo-caption,
+    .doctor-photo-icon + *,
+    .doctor-photo-placeholder span {
+      color: #888 !important;
+      font-size: 0.72rem !important;
+    }
   </style>
 </head>
 <body>
@@ -879,7 +905,7 @@
 <section class="hero" id="top">
   <div class="hero-bg"></div>
   <div class="hero-img-placeholder">
-    <span>[ クリニック外観・<br>スタッフ写真 ]</span>
+    <span>📷 【背景写真〔仮〕】<br>クリニック外観・スタッフ写真</span>
     <span style="font-size:0.65rem">※実装時に実写真に差し替え</span>
   </div>
   <div class="hero-content">

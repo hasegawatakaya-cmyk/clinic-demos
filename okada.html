@@ -16,10 +16,10 @@
     }
 
     :root {
-      --navy: #1a4a6e;
-      --navy-dark: #0f2e47;
-      --navy-light: #2a6496;
-      --accent: #e8a020;
+      --navy: #c87800;
+      --navy-dark: #9f6000;
+      --navy-light: #FFA200;
+      --accent: #fff8e8;
       --accent-light: #f5c060;
       --white: #ffffff;
       --gray-50: #f8f9fa;
@@ -259,7 +259,7 @@
     .hero-bg {
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, #1a4a6e 0%, #2a6496 40%, #1e7a8a 70%, #0f4c75 100%);
+      background: linear-gradient(135deg, #8a5500 0%, #c87800 40%, #FFA200 70%, #ffb730 100%);
     }
 
     .hero-bg::after {
@@ -1337,6 +1337,32 @@
         grid-template-columns: 1fr 1fr;
       }
     }
+
+    /* ===== プレースホルダー強調（仮素材明示） ===== */
+    .hero-placeholder,
+    .hero-img-placeholder,
+    .hero-placeholder-label {
+      border: 2px dashed rgba(255,255,255,0.55) !important;
+      border-radius: 6px;
+    }
+    .hero-placeholder-inner,
+    .hero-img-placeholder-inner,
+    .hero-img-placeholder span,
+    .hero-placeholder-label {
+      color: rgba(255,255,255,0.92) !important;
+      font-size: 0.82rem !important;
+      font-weight: 700 !important;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.4) !important;
+      background: rgba(0,0,0,0.18) !important;
+      padding: 8px 12px !important;
+      border-radius: 4px !important;
+    }
+    .doctor-photo-caption,
+    .doctor-photo-icon + *,
+    .doctor-photo-placeholder span {
+      color: #888 !important;
+      font-size: 0.72rem !important;
+    }
   </style>
 </head>
 <body>
@@ -1400,7 +1426,7 @@
       <div class="hero-deco hero-deco-1"></div>
       <div class="hero-deco hero-deco-2"></div>
       <div class="hero-img-placeholder" aria-hidden="true">
-        <span>[ クリニック外観・スタッフ写真 ]</span>
+        <span>📷 【背景写真〔仮〕】 クリニック外観・スタッフ写真</span>
       </div>
 
       <div class="hero-content">

@@ -22,13 +22,13 @@
 
     /* ===== カラー変数 ===== */
     :root {
-      --navy: #1a4a6e;
-      --navy-dark: #123350;
-      --navy-light: #2a6a9e;
-      --accent: #e8f4fd;
+      --navy: #3EB034;
+      --navy-dark: #2a8022;
+      --navy-light: #5acc4a;
+      --accent: #f0f9ef;
       --text: #333;
       --text-light: #666;
-      --border: #dde8f0;
+      --border: #c0e4b8;
       --white: #fff;
       --bg-gray: #f7f9fc;
     }
@@ -186,7 +186,7 @@
     .hero-bg {
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, #1a4a6e 0%, #2a6a9e 40%, #4a9fd4 70%, #a8d8f0 100%);
+      background: linear-gradient(135deg, #1a6012 0%, #2a8022 40%, #3EB034 70%, #5acc4a 100%);
       z-index: 0;
     }
     .hero-bg-pattern {
@@ -898,6 +898,32 @@
     .hero-desc { animation-delay: 0.2s; }
     .hero-cta-group { animation-delay: 0.3s; }
     .hero-tel-block { animation-delay: 0.4s; }
+
+    /* ===== プレースホルダー強調（仮素材明示） ===== */
+    .hero-placeholder,
+    .hero-img-placeholder,
+    .hero-placeholder-label {
+      border: 2px dashed rgba(255,255,255,0.55) !important;
+      border-radius: 6px;
+    }
+    .hero-placeholder-inner,
+    .hero-img-placeholder-inner,
+    .hero-img-placeholder span,
+    .hero-placeholder-label {
+      color: rgba(255,255,255,0.92) !important;
+      font-size: 0.82rem !important;
+      font-weight: 700 !important;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.4) !important;
+      background: rgba(0,0,0,0.18) !important;
+      padding: 8px 12px !important;
+      border-radius: 4px !important;
+    }
+    .doctor-photo-caption,
+    .doctor-photo-icon + *,
+    .doctor-photo-placeholder span {
+      color: #888 !important;
+      font-size: 0.72rem !important;
+    }
   </style>
 </head>
 <body>
@@ -952,7 +978,7 @@
     <div class="hero-img-placeholder">
       <div class="hero-img-placeholder-inner">
         <span class="ph-icon">🏥</span>
-        クリニック外観・<br>待合室イメージ写真
+        【背景写真〔仮〕】<br>クリニック外観・待合室写真<br>実装時に実写真へ差し替え
       </div>
     </div>
     <div class="hero-content">
@@ -1090,7 +1116,7 @@
       <div class="doctor-card">
         <div class="doctor-photo">
           <span class="ph-icon">👨‍⚕️</span>
-          院長写真<br>（イメージ）
+          【院長写真〔仮〕】
         </div>
         <div class="doctor-info">
           <p class="doctor-role">院長 / Director</p>

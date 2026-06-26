@@ -14,14 +14,14 @@
     }
 
     :root {
-      --navy: #1a4a6e;
-      --navy-dark: #123450;
-      --navy-light: #2a6a9e;
-      --accent: #e8f4fd;
-      --accent2: #f0f8e8;
+      --navy: #886B6C;
+      --navy-dark: #6a5050;
+      --navy-light: #CA6998;
+      --accent: #fdecf1;
+      --accent2: #fef5f8;
       --text-main: #222222;
       --text-sub: #555555;
-      --border: #d0dde8;
+      --border: #e8c0d0;
       --white: #ffffff;
       --bg: #f7fafd;
     }
@@ -270,7 +270,7 @@
     .hero-bg {
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, #1a4a6e 0%, #2a7ab8 40%, #4a9fd4 70%, #7ec8e3 100%);
+      background: linear-gradient(135deg, #6a5050 0%, #886B6C 40%, #CA6998 70%, #CE88AA 100%);
       z-index: 0;
     }
 
@@ -1221,6 +1221,32 @@
     .hero-content > *:nth-child(3) { animation-delay: 0.3s; }
     .hero-content > *:nth-child(4) { animation-delay: 0.4s; }
     .hero-content > *:nth-child(5) { animation-delay: 0.5s; }
+
+    /* ===== プレースホルダー強調（仮素材明示） ===== */
+    .hero-placeholder,
+    .hero-img-placeholder,
+    .hero-placeholder-label {
+      border: 2px dashed rgba(255,255,255,0.55) !important;
+      border-radius: 6px;
+    }
+    .hero-placeholder-inner,
+    .hero-img-placeholder-inner,
+    .hero-img-placeholder span,
+    .hero-placeholder-label {
+      color: rgba(255,255,255,0.92) !important;
+      font-size: 0.82rem !important;
+      font-weight: 700 !important;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.4) !important;
+      background: rgba(0,0,0,0.18) !important;
+      padding: 8px 12px !important;
+      border-radius: 4px !important;
+    }
+    .doctor-photo-caption,
+    .doctor-photo-icon + *,
+    .doctor-photo-placeholder span {
+      color: #888 !important;
+      font-size: 0.72rem !important;
+    }
   </style>
 </head>
 <body>

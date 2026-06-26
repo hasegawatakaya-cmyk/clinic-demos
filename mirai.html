@@ -14,16 +14,16 @@
     }
 
     :root {
-      --navy: #1a4a6e;
-      --navy-dark: #123550;
-      --navy-light: #2a6a9e;
-      --accent: #e8f4fd;
-      --accent2: #f0f8ff;
+      --navy: #288FBD;
+      --navy-dark: #1a6a90;
+      --navy-light: #32A1D2;
+      --accent: #e8f6fc;
+      --accent2: #f0f9ff;
       --text: #333333;
       --text-light: #666666;
       --white: #ffffff;
-      --border: #d0e4f0;
-      --shadow: 0 2px 12px rgba(26,74,110,0.10);
+      --border: #b0d8ee;
+      --shadow: 0 2px 12px rgba(40,143,189,0.10);
       --radius: 8px;
       --font: "Noto Sans JP", "Hiragino Kaku Gothic Pro", "Meiryo", sans-serif;
     }
@@ -260,7 +260,7 @@
     .hero-bg {
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, #1a4a6e 0%, #2a6a9e 40%, #4a9ade 70%, #87ceeb 100%);
+      background: linear-gradient(135deg, #1a6a90 0%, #288FBD 40%, #32A1D2 70%, #BFF0FB 100%);
       z-index: 0;
     }
 
@@ -1253,6 +1253,32 @@
         font-size: 22px;
       }
     }
+
+    /* ===== プレースホルダー強調（仮素材明示） ===== */
+    .hero-placeholder,
+    .hero-img-placeholder,
+    .hero-placeholder-label {
+      border: 2px dashed rgba(255,255,255,0.55) !important;
+      border-radius: 6px;
+    }
+    .hero-placeholder-inner,
+    .hero-img-placeholder-inner,
+    .hero-img-placeholder span,
+    .hero-placeholder-label {
+      color: rgba(255,255,255,0.92) !important;
+      font-size: 0.82rem !important;
+      font-weight: 700 !important;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.4) !important;
+      background: rgba(0,0,0,0.18) !important;
+      padding: 8px 12px !important;
+      border-radius: 4px !important;
+    }
+    .doctor-photo-caption,
+    .doctor-photo-icon + *,
+    .doctor-photo-placeholder span {
+      color: #888 !important;
+      font-size: 0.72rem !important;
+    }
   </style>
 </head>
 <body>
@@ -1461,7 +1487,7 @@
         <div class="doctor-photo">
           <div class="doctor-photo-placeholder" role="img" aria-label="院長写真プレースホルダー">
             <span class="photo-icon">&#128100;</span>
-            <span>院長写真<br>（イメージ）</span>
+            <span>【院長写真〔仮〕】</span>
           </div>
         </div>
         <div class="doctor-info">

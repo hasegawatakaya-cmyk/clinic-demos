@@ -21,13 +21,13 @@
 
     /* ===== カラー変数 ===== */
     :root {
-      --navy: #1a4a6e;
-      --navy-light: #2a6496;
+      --navy: #0E3C53;
+      --navy-light: #1a5a78;
       --navy-pale: #e8f0f7;
-      --accent: #c8a96e;
+      --accent: #edf7f7;
       --text: #333;
       --text-light: #666;
-      --border: #dde5ed;
+      --border: #b8d8e8;
       --white: #fff;
       --section-bg: #f7f9fc;
     }
@@ -180,7 +180,7 @@
     .hero-bg {
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, #1a4a6e 0%, #2a6496 40%, #3a7fbf 70%, #c8a96e 100%);
+      background: linear-gradient(135deg, #081e2a 0%, #0E3C53 40%, #1a5a78 70%, #3D9BE9 100%);
       z-index: 0;
     }
     .hero-bg::after {
@@ -889,6 +889,32 @@
       .logo-main { font-size: 1rem; }
       .hero-title { font-size: 1.4rem; }
     }
+
+    /* ===== プレースホルダー強調（仮素材明示） ===== */
+    .hero-placeholder,
+    .hero-img-placeholder,
+    .hero-placeholder-label {
+      border: 2px dashed rgba(255,255,255,0.55) !important;
+      border-radius: 6px;
+    }
+    .hero-placeholder-inner,
+    .hero-img-placeholder-inner,
+    .hero-img-placeholder span,
+    .hero-placeholder-label {
+      color: rgba(255,255,255,0.92) !important;
+      font-size: 0.82rem !important;
+      font-weight: 700 !important;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.4) !important;
+      background: rgba(0,0,0,0.18) !important;
+      padding: 8px 12px !important;
+      border-radius: 4px !important;
+    }
+    .doctor-photo-caption,
+    .doctor-photo-icon + *,
+    .doctor-photo-placeholder span {
+      color: #888 !important;
+      font-size: 0.72rem !important;
+    }
   </style>
 </head>
 <body>
@@ -934,7 +960,7 @@
   <section class="hero" aria-label="メインビジュアル">
     <div class="hero-bg" role="img" aria-label="クリニックイメージ（プレースホルダー）"></div>
     <div class="hero-placeholder-label">
-      ［ 写真プレースホルダー ］<br>クリニック外観・院内イメージ
+      📷 【背景写真〔仮〕】<br>クリニック外観・院内写真<br>実装時に実写真へ差し替え
     </div>
     <div class="hero-content">
       <span class="hero-badge">南草津の皮膚科・形成外科・美容皮膚科</span>
@@ -1069,7 +1095,7 @@
       <div class="doctor-card fade-in">
         <div class="doctor-photo" role="img" aria-label="院長写真プレースホルダー">
           <div class="doctor-photo-icon">👨‍⚕️</div>
-          写真<br>プレースホルダー<br>（院長）
+          【院長写真〔仮〕】
         </div>
         <div class="doctor-info">
           <p class="doctor-role">院長</p>

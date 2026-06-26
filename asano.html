@@ -21,13 +21,13 @@
 
     /* ===== カラー変数 ===== */
     :root {
-      --navy: #1a4a6e;
-      --navy-dark: #123450;
-      --navy-light: #2a6a9e;
-      --accent: #e8f4fd;
+      --navy: #2d7a10;
+      --navy-dark: #1a5a08;
+      --navy-light: #5aaa20;
+      --accent: #f0ffe0;
       --text: #333;
       --text-light: #666;
-      --border: #d0dde8;
+      --border: #c0e890;
       --white: #fff;
       --bg-light: #f7fafd;
     }
@@ -172,7 +172,7 @@
     .hero-bg {
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, #1a4a6e 0%, #2a6a9e 40%, #4a9fd4 70%, #a8d8f0 100%);
+      background: linear-gradient(135deg, #006950 0%, #2d7a10 40%, #5aaa20 70%, #90E424 100%);
       z-index: 0;
     }
     .hero-bg::after {
@@ -193,7 +193,7 @@
       z-index: 1;
     }
     .hero-img-placeholder::before {
-      content: "[ クリニック外観・診察室イメージ写真 ]";
+      content: "【背景写真〔仮〕】 クリニック外観・診察室イメージ";
       color: rgba(26,74,110,0.5);
       font-size: 0.78rem;
       text-align: center;
@@ -807,6 +807,32 @@
       .contact-btn-wrap { flex-direction: column; }
       .btn-call, .btn-form { width: 100%; justify-content: center; }
     }
+
+    /* ===== プレースホルダー強調（仮素材明示） ===== */
+    .hero-placeholder,
+    .hero-img-placeholder,
+    .hero-placeholder-label {
+      border: 2px dashed rgba(255,255,255,0.55) !important;
+      border-radius: 6px;
+    }
+    .hero-placeholder-inner,
+    .hero-img-placeholder-inner,
+    .hero-img-placeholder span,
+    .hero-placeholder-label {
+      color: rgba(255,255,255,0.92) !important;
+      font-size: 0.82rem !important;
+      font-weight: 700 !important;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.4) !important;
+      background: rgba(0,0,0,0.18) !important;
+      padding: 8px 12px !important;
+      border-radius: 4px !important;
+    }
+    .doctor-photo-caption,
+    .doctor-photo-icon + *,
+    .doctor-photo-placeholder span {
+      color: #888 !important;
+      font-size: 0.72rem !important;
+    }
   </style>
 </head>
 <body>
@@ -957,7 +983,7 @@
     </div>
     <div class="doctor-card">
       <div class="doctor-photo" aria-label="院長写真プレースホルダー">
-        [ 院長<br>写真<br>イメージ ]
+        【院長写真〔仮〕】
       </div>
       <div class="doctor-info">
         <p class="doctor-role">院長</p>

@@ -21,17 +21,17 @@
 
     /* ===== VARIABLES ===== */
     :root {
-      --navy: #1a4a6e;
-      --navy-dark: #123450;
-      --navy-light: #2a6a9e;
-      --accent: #e8f4fd;
-      --accent2: #f0f7ff;
-      --gold: #c8a84b;
+      --navy: #2BADA9;
+      --navy-dark: #1d8a86;
+      --navy-light: #3cc4bf;
+      --accent: #e0f7f6;
+      --accent2: #f0fafa;
+      --gold: #4E8DC9;
       --text: #222;
       --text-light: #555;
-      --border: #dde6ef;
+      --border: #b0e0de;
       --radius: 10px;
-      --shadow: 0 4px 20px rgba(26,74,110,0.10);
+      --shadow: 0 4px 20px rgba(43,173,169,0.10);
       --transition: 0.25s ease;
     }
 
@@ -210,7 +210,7 @@
       display: flex;
       align-items: center;
       overflow: hidden;
-      background: linear-gradient(135deg, #1a4a6e 0%, #2a6a9e 40%, #4a9fd4 70%, #7ec8e3 100%);
+      background: linear-gradient(135deg, #1d8a86 0%, #2BADA9 40%, #3cc4bf 70%, #7edcda 100%);
     }
     .hero-bg-pattern {
       position: absolute;
@@ -986,6 +986,32 @@
       opacity: 1;
       transform: translateY(0);
     }
+
+    /* ===== プレースホルダー強調（仮素材明示） ===== */
+    .hero-placeholder,
+    .hero-img-placeholder,
+    .hero-placeholder-label {
+      border: 2px dashed rgba(255,255,255,0.55) !important;
+      border-radius: 6px;
+    }
+    .hero-placeholder-inner,
+    .hero-img-placeholder-inner,
+    .hero-img-placeholder span,
+    .hero-placeholder-label {
+      color: rgba(255,255,255,0.92) !important;
+      font-size: 0.82rem !important;
+      font-weight: 700 !important;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.4) !important;
+      background: rgba(0,0,0,0.18) !important;
+      padding: 8px 12px !important;
+      border-radius: 4px !important;
+    }
+    .doctor-photo-caption,
+    .doctor-photo-icon + *,
+    .doctor-photo-placeholder span {
+      color: #888 !important;
+      font-size: 0.72rem !important;
+    }
   </style>
 </head>
 <body>
@@ -1047,7 +1073,7 @@
     <div class="hero-bg-pattern"></div>
     <div class="hero-placeholder" aria-hidden="true">
       <div class="hero-placeholder-inner">
-        📷<br>クリニック外観・<br>診察室イメージ<br>（写真プレースホルダー）
+        📷 【背景写真〔仮〕】<br>クリニック外観・院内写真<br>実装時に実写真へ差し替え
       </div>
     </div>
     <div class="hero-content">
@@ -1194,7 +1220,7 @@
       <div class="doctor-card fade-in">
         <div class="doctor-photo" aria-label="院長写真プレースホルダー">
           <div class="doctor-photo-circle">👨‍⚕️</div>
-          <div class="doctor-photo-caption">院長写真<br>（イメージ）</div>
+          <div class="doctor-photo-caption">【院長写真〔仮〕】</div>
         </div>
         <div class="doctor-info">
           <div class="doctor-title-label">院長・理事長</div>

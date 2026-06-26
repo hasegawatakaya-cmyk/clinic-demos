@@ -8,17 +8,17 @@
     /* ===== CSS Reset & Base ===== */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --navy: #1a4a6e;
-      --navy-dark: #123452;
-      --navy-light: #2a6496;
-      --accent: #e8f4fd;
+      --navy: #326EB6;
+      --navy-dark: #10218B;
+      --navy-light: #4a8fd4;
+      --accent: #edf2fa;
       --text: #2c2c2c;
       --text-light: #666;
-      --border: #dde6ef;
+      --border: #bfc3e3;
       --white: #ffffff;
       --bg: #f8fafc;
       --radius: 8px;
-      --shadow: 0 2px 12px rgba(26,74,110,0.10);
+      --shadow: 0 2px 12px rgba(50,110,182,0.10);
       --shadow-hover: 0 6px 24px rgba(26,74,110,0.18);
       --transition: 0.25s ease;
     }
@@ -205,7 +205,7 @@
 
     /* ===== Hero ===== */
     .hero {
-      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 40%, var(--navy-light) 70%, #3a8fc0 100%);
+      background: linear-gradient(135deg, #10218B 0%, #326EB6 40%, #4a8fd4 70%, #BFC3E3 100%);
       color: var(--white);
       padding: 72px 16px 64px;
       text-align: center;
@@ -692,6 +692,32 @@
     .fade-in.visible {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    /* ===== プレースホルダー強調（仮素材明示） ===== */
+    .hero-placeholder,
+    .hero-img-placeholder,
+    .hero-placeholder-label {
+      border: 2px dashed rgba(255,255,255,0.55) !important;
+      border-radius: 6px;
+    }
+    .hero-placeholder-inner,
+    .hero-img-placeholder-inner,
+    .hero-img-placeholder span,
+    .hero-placeholder-label {
+      color: rgba(255,255,255,0.92) !important;
+      font-size: 0.82rem !important;
+      font-weight: 700 !important;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.4) !important;
+      background: rgba(0,0,0,0.18) !important;
+      padding: 8px 12px !important;
+      border-radius: 4px !important;
+    }
+    .doctor-photo-caption,
+    .doctor-photo-icon + *,
+    .doctor-photo-placeholder span {
+      color: #888 !important;
+      font-size: 0.72rem !important;
     }
   </style>
 </head>
