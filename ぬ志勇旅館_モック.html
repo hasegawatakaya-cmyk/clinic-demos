@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="草津温泉 ぬ志勇旅館｜湯畑まで徒歩15秒。草津で唯一の湯畑展望露天風呂と名湯「白旗の湯」を源泉掛け流しで。予約不要の無料貸切風呂もご用意。">
+<title>草津温泉 ぬ志勇旅館｜湯畑展望露天の宿</title>
+<style>
+  :root{
+    --indigo:#1f2a44; --indigo-d:#162038; --beige:#f5efe6; --paper:#fbf8f3;
+    --gold:#b08d4f; --gold-d:#8f6f37; --verm:#b8462f; --ink:#2b2b2b; --muted:#6b6256;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;color:var(--ink);background:var(--paper);line-height:1.8}
+  .sans{font-family:"Yu Gothic","Hiragino Kaku Gothic ProN",sans-serif}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(31,42,68,.96);backdrop-filter:blur(6px);color:#fff}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{font-size:20px;letter-spacing:.12em}
+  .brand small{display:block;font-size:10px;letter-spacing:.3em;color:var(--gold);font-family:"Yu Gothic",sans-serif}
+  nav ul{display:flex;gap:26px;list-style:none;font-size:14px;font-family:"Yu Gothic",sans-serif}
+  nav a{opacity:.85;transition:.2s}
+  nav a:hover{opacity:1;color:var(--gold)}
+  .btn{display:inline-block;background:var(--verm);color:#fff;padding:10px 22px;border-radius:2px;font-family:"Yu Gothic",sans-serif;font-size:14px;letter-spacing:.08em;transition:.2s}
+  .btn:hover{background:#9c3826}
+  .navbtn{padding:9px 18px}
+  .menu-toggle{display:none;background:none;border:none;color:#fff;font-size:24px;cursor:pointer}
+
+  /* Hero */
+  .hero{position:relative;min-height:88vh;display:flex;align-items:center;
+    background:linear-gradient(rgba(22,32,56,.45),rgba(22,32,56,.55)),
+    linear-gradient(135deg,#2c3e63 0%,#46607f 40%,#7a8ba0 100%);color:#fff;text-align:center}
+  .hero .wrap{width:100%}
+  .hero .eyebrow{font-family:"Yu Gothic",sans-serif;letter-spacing:.4em;font-size:13px;color:var(--gold);margin-bottom:20px}
+  .hero h1{font-size:clamp(28px,5vw,52px);letter-spacing:.08em;line-height:1.5;text-shadow:0 2px 18px rgba(0,0,0,.3)}
+  .hero p{margin:22px auto 34px;font-size:clamp(14px,2.2vw,18px);max-width:620px;opacity:.95}
+  .hero .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn-ghost{border:1px solid rgba(255,255,255,.7);padding:10px 22px;border-radius:2px;font-family:"Yu Gothic",sans-serif;font-size:14px}
+  .badge{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-family:"Yu Gothic",sans-serif;font-size:12px;letter-spacing:.2em;opacity:.85}
+
+  /* Section base */
+  section{padding:74px 0}
+  .sec-head{text-align:center;margin-bottom:46px}
+  .sec-head .en{font-family:"Yu Gothic",sans-serif;letter-spacing:.35em;font-size:12px;color:var(--gold);display:block;margin-bottom:10px}
+  .sec-head h2{font-size:clamp(22px,3.4vw,32px);letter-spacing:.1em;color:var(--indigo)}
+  .lead{text-align:center;max-width:680px;margin:0 auto 10px;color:var(--muted)}
+
+  /* Reasons */
+  .reasons{background:var(--beige)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 6px 24px rgba(31,42,68,.07)}
+  .card .ph{height:172px;display:flex;align-items:flex-end;color:#fff;padding:16px;font-family:"Yu Gothic",sans-serif;font-size:13px;letter-spacing:.1em}
+  .ph1{background:linear-gradient(135deg,#3a5068,#6f8aa3)}
+  .ph2{background:linear-gradient(135deg,#7a6133,#b89455)}
+  .ph3{background:linear-gradient(135deg,#5a6b58,#8fa386)}
+  .card .body{padding:22px 22px 26px}
+  .card h3{font-size:19px;color:var(--indigo);margin-bottom:10px;letter-spacing:.06em}
+  .card p{font-size:14.5px;color:var(--muted)}
+
+  /* Feature split */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
+  .split.rev .txt{order:2}
+  .visual{height:340px;border-radius:6px;box-shadow:0 10px 30px rgba(31,42,68,.12);position:relative;overflow:hidden}
+  .v-onsen{background:linear-gradient(160deg,#2c4258,#5d7c93)}
+  .v-room{background:linear-gradient(160deg,#7a6133,#caa86a)}
+  .visual span{position:absolute;left:18px;bottom:14px;color:#fff;font-family:"Yu Gothic",sans-serif;font-size:12px;letter-spacing:.18em;opacity:.9}
+  .txt h3{font-size:clamp(20px,3vw,28px);color:var(--indigo);letter-spacing:.08em;margin-bottom:16px}
+  .txt p{color:#4a4538;margin-bottom:14px}
+  .txt .tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .tag{font-family:"Yu Gothic",sans-serif;font-size:12px;background:var(--beige);color:var(--gold-d);padding:6px 14px;border-radius:30px}
+
+  /* Price */
+  .price{background:var(--indigo);color:#fff}
+  .price .sec-head h2{color:#fff}
+  .ptable{max-width:720px;margin:0 auto;border-collapse:collapse;width:100%;font-family:"Yu Gothic",sans-serif}
+  .ptable th,.ptable td{border-bottom:1px solid rgba(255,255,255,.18);padding:18px 16px;text-align:left}
+  .ptable th{font-weight:normal;letter-spacing:.06em}
+  .ptable .yen{text-align:right;font-size:20px;color:var(--gold)}
+  .ptable td small{color:rgba(255,255,255,.6)}
+  .price .note{text-align:center;font-family:"Yu Gothic",sans-serif;font-size:12px;color:rgba(255,255,255,.6);margin-top:18px}
+
+  /* Access */
+  .access .split{align-items:stretch}
+  .map{background:linear-gradient(135deg,#dfe6ea,#c3d0d8);border-radius:6px;min-height:280px;display:flex;align-items:center;justify-content:center;color:#5a6b78;font-family:"Yu Gothic",sans-serif;letter-spacing:.1em}
+  .info dl{display:grid;grid-template-columns:96px 1fr;row-gap:14px;font-family:"Yu Gothic",sans-serif;font-size:14.5px}
+  .info dt{color:var(--gold-d)}
+  .info dd{color:#4a4538}
+
+  /* CTA band */
+  .cta{background:var(--beige);text-align:center}
+  .cta h2{font-size:clamp(22px,3.4vw,30px);color:var(--indigo);letter-spacing:.08em;margin-bottom:14px}
+  .cta p{color:var(--muted);margin-bottom:26px}
+  .cta .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .tel{font-family:"Yu Gothic",sans-serif;font-size:26px;color:var(--indigo);letter-spacing:.06em}
+
+  /* Footer */
+  footer{background:var(--indigo-d);color:rgba(255,255,255,.8);padding:48px 0 28px;font-family:"Yu Gothic",sans-serif}
+  .fgrid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;margin-bottom:28px}
+  footer h4{color:#fff;font-size:16px;letter-spacing:.1em;margin-bottom:10px}
+  footer p,footer li{font-size:13px;line-height:2;list-style:none}
+  .ssl{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#7fd0a3;margin-top:8px}
+  .copy{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;text-align:center;font-size:11px;color:rgba(255,255,255,.5)}
+  .demo-note{background:var(--verm);color:#fff;text-align:center;font-family:"Yu Gothic",sans-serif;font-size:12px;padding:8px;letter-spacing:.08em}
+
+  @media(max-width:820px){
+    nav ul{display:none}
+    .menu-toggle{display:block}
+    .cards{grid-template-columns:1fr}
+    .split{grid-template-columns:1fr;gap:24px}
+    .split.rev .txt{order:0}
+    .info dl{grid-template-columns:80px 1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-note sans">これは株式会社Weal Labによる改善イメージ（モック）です。掲載写真はイメージで、文章は公開情報に基づく仮テキストです。</div>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">ぬ志勇旅館<small>KUSATSU ONSEN</small></div>
+    <nav><ul>
+      <li><a href="#reasons">選ばれる理由</a></li>
+      <li><a href="#onsen">温泉</a></li>
+      <li><a href="#room">客室</a></li>
+      <li><a href="#price">料金</a></li>
+      <li><a href="#access">アクセス</a></li>
+    </ul></nav>
+    <a href="#cta" class="btn navbtn sans">ご予約・お問い合わせ</a>
+    <button class="menu-toggle sans" aria-label="メニュー">≡</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow sans">湯畑展望露天の宿</div>
+    <h1>湯畑まで、徒歩15秒。<br>名湯を、源泉のままに。</h1>
+    <p>草津で唯一の湯畑展望露天風呂と、名湯「白旗の湯」の源泉掛け流し。<br>昔ながらの湯宿で過ごす、静かなひととき。</p>
+    <div class="ctas">
+      <a href="#cta" class="btn sans">空室を確認する</a>
+      <a href="#onsen" class="btn-ghost sans">温泉を見る</a>
+    </div>
+  </div>
+  <div class="badge sans">SCROLL ↓</div>
+</section>
+
+<section class="reasons" id="reasons">
+  <div class="wrap">
+    <div class="sec-head"><span class="en">OUR FEATURES</span><h2>ぬ志勇旅館が選ばれる理由</h2></div>
+    <div class="cards">
+      <div class="card">
+        <div class="ph ph1 sans">湯畑展望露天風呂</div>
+        <div class="body"><h3>湯畑を望む露天風呂</h3><p>草津で唯一、湯畑を見下ろす展望露天風呂。湯けむりと夜の灯りを眺めながら、名湯に身をゆだねられます。</p></div>
+      </div>
+      <div class="card">
+        <div class="ph ph2 sans">白旗の湯 源泉掛け流し</div>
+        <div class="body"><h3>名湯「白旗の湯」</h3><p>草津でも10軒ほどの宿しか引いていない名湯を、加水なしの源泉掛け流しで。肌に触れる湯の鮮度が違います。</p></div>
+      </div>
+      <div class="card">
+        <div class="ph ph3 sans">無料貸切風呂</div>
+        <div class="body"><h3>予約不要の貸切風呂</h3><p>気兼ねなく楽しめる無料の貸切風呂をご用意。ご家族やカップルでの湯めぐりにも。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="onsen">
+  <div class="wrap">
+    <div class="split">
+      <div class="visual v-onsen"><span>湯畑展望露天風呂（イメージ）</span></div>
+      <div class="txt">
+        <h3>湯畑を独り占めする、源泉のぬくもり</h3>
+        <p>清掃時間を除き、いつでもご入浴いただけます。早朝の澄んだ空気の中、湯畑を眺めながら入る一番風呂は格別です。</p>
+        <p>白旗温泉の源泉をそのまま注ぐ、草津らしい湯づかい。長く愛される湯宿の自慢です。</p>
+        <div class="tags sans"><span class="tag">源泉掛け流し</span><span class="tag">湯畑展望</span><span class="tag">無料貸切風呂</span><span class="tag">白旗の湯</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="room" class="reasons">
+  <div class="wrap">
+    <div class="split rev">
+      <div class="txt">
+        <h3>湯畑を望む、なつかしの客室</h3>
+        <p>湯畑を一望できる「湯畑眺望二間客室」をはじめ、趣の異なるお部屋をご用意。木のぬくもりが残る、昔ながらの落ち着いた空間です。</p>
+        <p>湯畑の夜景を眺めながら、ゆっくりと旅の疲れを癒してください。</p>
+        <div class="tags sans"><span class="tag">湯畑眺望二間客室</span><span class="tag">ちょっぴり湯畑眺望</span><span class="tag">和室</span></div>
+      </div>
+      <div class="visual v-room"><span>湯畑眺望客室（イメージ）</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="price" class="price">
+  <div class="wrap">
+    <div class="sec-head"><span class="en">PRICE</span><h2>ご宿泊料金の目安</h2></div>
+    <table class="ptable">
+      <tr><th>素泊まり</th><td><small>お一人さま 1泊</small></td><td class="yen">¥10,000〜</td></tr>
+      <tr><th>2食付き</th><td><small>夕食・朝食付き 1泊</small></td><td class="yen">¥15,000〜</td></tr>
+    </table>
+    <p class="note">※ 料金は時期・客室タイプにより変動します。最新の空室・料金はお問い合わせください。</p>
+  </div>
+</section>
+
+<section id="access" class="access">
+  <div class="wrap">
+    <div class="sec-head"><span class="en">ACCESS</span><h2>アクセス</h2></div>
+    <div class="split">
+      <div class="map sans">地図エリア（Googleマップ埋め込み予定）</div>
+      <div class="info">
+        <dl>
+          <dt>住所</dt><dd>〒377-1711 群馬県吾妻郡草津町草津446</dd>
+          <dt>湯畑</dt><dd>徒歩約15秒</dd>
+          <dt>お電話</dt><dd>0279-88-2477</dd>
+          <dt>チェックイン</dt><dd>15:00／チェックアウト 10:00</dd>
+          <dt>お車</dt><dd>駐車場あり（事前にお問い合わせください）</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cta" class="cta">
+  <div class="wrap">
+    <h2>湯畑の宿で、静かな一夜を。</h2>
+    <p>空室状況・ご宿泊のご相談は、お電話または各予約サイトから承ります。</p>
+    <div class="tel">☎ 0279-88-2477</div>
+    <div class="ctas" style="margin-top:22px">
+      <a href="#" class="btn sans">予約サイトで空室を見る</a>
+      <a href="#" class="btn-ghost sans" style="color:var(--indigo);border-color:var(--indigo)">お問い合わせ</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h4>草津温泉 ぬ志勇旅館</h4>
+        <p>〒377-1711 群馬県吾妻郡草津町草津446<br>TEL 0279-88-2477</p>
+        <span class="ssl">🔒 常時SSL（https）対応・スマートフォン最適化</span>
+      </div>
+      <div>
+        <h4>メニュー</h4>
+        <ul>
+          <li><a href="#reasons">選ばれる理由</a></li>
+          <li><a href="#onsen">温泉</a></li>
+          <li><a href="#room">客室</a></li>
+          <li><a href="#price">料金</a></li>
+          <li><a href="#access">アクセス</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>ご予約</h4>
+        <ul>
+          <li><a href="#">公式・お電話でのご予約</a></li>
+          <li><a href="#">じゃらん / 楽天トラベル</a></li>
+          <li><a href="#">お問い合わせフォーム</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">© 草津温泉 ぬ志勇旅館　|　Mock design by 株式会社Weal Lab</div>
+  </div>
+</footer>
+
+</body>
+</html>
