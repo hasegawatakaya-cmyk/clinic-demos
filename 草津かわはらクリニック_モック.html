@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="医療法人碧河会 草津かわはらクリニック｜草津駅・南草津駅最寄りの総合内科クリニック。一般内科・血液疾患・循環器・呼吸器・消化器・糖尿病・発熱外来など幅広く対応。">
+  <title>医療法人碧河会 草津かわはらクリニック｜草津市の総合内科</title>
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: "Noto Sans JP", "Hiragino Kaku Gothic Pro", "Meiryo", sans-serif;
+      color: #222;
+      background: #fff;
+      line-height: 1.75;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    ul { list-style: none; }
+
+    /* ===== VARIABLES ===== */
+    :root {
+      --navy: #1a4a6e;
+      --navy-dark: #123450;
+      --navy-light: #2a6a9e;
+      --accent: #e8f4fd;
+      --accent2: #f0f7ff;
+      --gold: #c8a84b;
+      --text: #222;
+      --text-light: #555;
+      --border: #dde6ef;
+      --radius: 10px;
+      --shadow: 0 4px 20px rgba(26,74,110,0.10);
+      --transition: 0.25s ease;
+    }
+
+    /* ===== MOCK NOTICE BAR ===== */
+    .mock-notice {
+      background: #fff3cd;
+      border-bottom: 1px solid #ffc107;
+      text-align: center;
+      padding: 6px 16px;
+      font-size: 0.72rem;
+      color: #7a5c00;
+      line-height: 1.5;
+    }
+
+    /* ===== HEADER ===== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #fff;
+      border-bottom: 2px solid var(--navy);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .logo-area {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .logo-sub {
+      font-size: 0.65rem;
+      color: var(--navy);
+      letter-spacing: 0.04em;
+      font-weight: 500;
+    }
+    .logo-main {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .logo-main span {
+      color: var(--gold);
+    }
+
+    /* PC Nav */
+    .main-nav { display: flex; align-items: center; gap: 4px; }
+    .main-nav a {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: background var(--transition), color var(--transition);
+      white-space: nowrap;
+    }
+    .main-nav a:hover { background: var(--accent); color: var(--navy); }
+
+    .header-tel {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      white-space: nowrap;
+    }
+    .header-tel-label { font-size: 0.62rem; color: var(--text-light); }
+    .header-tel-num {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: 0.04em;
+    }
+    .header-tel-num::before { content: "☎ "; font-size: 0.9rem; }
+
+    .btn-web-reserve {
+      background: var(--navy);
+      color: #fff !important;
+      padding: 8px 14px !important;
+      border-radius: 6px !important;
+      font-size: 0.78rem !important;
+      font-weight: 700 !important;
+      transition: background var(--transition) !important;
+      white-space: nowrap;
+    }
+    .btn-web-reserve:hover { background: var(--navy-dark) !important; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 42px;
+      height: 42px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      gap: 5px;
+      padding: 4px;
+      border-radius: 6px;
+      transition: background var(--transition);
+    }
+    .hamburger:hover { background: var(--accent); }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--navy);
+      border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 70px;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-bottom: 2px solid var(--navy);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      z-index: 999;
+      padding: 16px 20px 24px;
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-menu a {
+      display: block;
+      padding: 12px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--navy);
+      border-bottom: 1px solid var(--border);
+      transition: background var(--transition);
+    }
+    .mobile-menu a:hover { background: var(--accent); }
+    .mobile-menu .mob-tel {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--navy);
+      padding: 12px;
+      background: var(--accent);
+      border-radius: var(--radius);
+    }
+    .mobile-menu .mob-tel::before { content: "☎ "; }
+    .mobile-menu .mob-reserve {
+      display: block;
+      margin-top: 10px;
+      text-align: center;
+      background: var(--navy);
+      color: #fff;
+      padding: 12px;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1a4a6e 0%, #2a6a9e 40%, #4a9fd4 70%, #7ec8e3 100%);
+    }
+    .hero-bg-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(255,255,255,0.06) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.08) 0%, transparent 40%),
+        radial-gradient(circle at 60% 80%, rgba(200,168,75,0.12) 0%, transparent 40%);
+    }
+    .hero-placeholder {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 45%;
+      background: linear-gradient(160deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.05em;
+      border-left: 1px solid rgba(255,255,255,0.1);
+    }
+    .hero-placeholder-inner {
+      text-align: center;
+      line-height: 2;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 60px 20px;
+      width: 100%;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(200,168,75,0.25);
+      border: 1px solid rgba(200,168,75,0.5);
+      color: #f0d080;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 20px;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+    }
+    .hero-title {
+      font-size: clamp(1.6rem, 4.5vw, 2.8rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.35;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .hero-title em {
+      font-style: normal;
+      color: #f0d080;
+    }
+    .hero-subtitle {
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      color: rgba(255,255,255,0.88);
+      margin-bottom: 28px;
+      max-width: 480px;
+      line-height: 1.8;
+    }
+    .hero-specialties {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+    .hero-specialties span {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 20px;
+      backdrop-filter: blur(4px);
+    }
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: #1a2a0e;
+      font-size: 1rem;
+      font-weight: 800;
+      padding: 14px 28px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 4px 16px rgba(200,168,75,0.4);
+      white-space: nowrap;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(200,168,75,0.5); }
+    .btn-secondary {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 8px;
+      border: 2px solid rgba(255,255,255,0.5);
+      cursor: pointer;
+      transition: background var(--transition);
+      white-space: nowrap;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.25); }
+    .hero-tel-block {
+      margin-top: 20px;
+      color: rgba(255,255,255,0.9);
+      font-size: 0.82rem;
+    }
+    .hero-tel-num {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 0.06em;
+    }
+    .hero-tel-num::before { content: "☎ "; font-size: 1.2rem; }
+
+    /* ===== SECTION COMMON ===== */
+    section { padding: 72px 20px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 48px; }
+    .section-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--navy);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+      color: var(--navy);
+      position: relative;
+      display: inline-block;
+      padding-bottom: 14px;
+    }
+    .section-title::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--navy), var(--gold));
+      border-radius: 2px;
+    }
+    .section-desc {
+      margin-top: 14px;
+      color: var(--text-light);
+      font-size: 0.92rem;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ===== FEATURES ===== */
+    .features-section { background: var(--accent2); }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .feature-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--navy);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .feature-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(26,74,110,0.15); }
+    .feature-num {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--accent);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 14px;
+    }
+    .feature-card h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .feature-card p {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      line-height: 1.75;
+    }
+
+    /* ===== MEDICAL MENU ===== */
+    .medical-section { background: #fff; }
+    .medical-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px;
+    }
+    .medical-card {
+      background: var(--accent2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 16px;
+      text-align: center;
+      transition: background var(--transition), border-color var(--transition), transform var(--transition);
+      cursor: default;
+    }
+    .medical-card:hover {
+      background: var(--navy);
+      border-color: var(--navy);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+    .medical-card:hover .medical-icon,
+    .medical-card:hover .medical-name,
+    .medical-card:hover .medical-name-en { color: #fff; }
+    .medical-icon { font-size: 1.8rem; margin-bottom: 10px; }
+    .medical-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+      transition: color var(--transition);
+    }
+    .medical-name-en {
+      font-size: 0.65rem;
+      color: var(--text-light);
+      letter-spacing: 0.04em;
+      transition: color var(--transition);
+    }
+
+    /* ===== DOCTOR ===== */
+    .doctor-section { background: var(--accent2); }
+    .doctor-card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 0;
+    }
+    .doctor-photo {
+      background: linear-gradient(160deg, #2a6a9e 0%, #1a4a6e 60%, #0d2a40 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+      min-height: 360px;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.72rem;
+      text-align: center;
+      gap: 12px;
+    }
+    .doctor-photo-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      border: 3px solid rgba(255,255,255,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      margin-bottom: 8px;
+    }
+    .doctor-photo-caption {
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.6;
+    }
+    .doctor-info { padding: 36px 36px 36px 32px; }
+    .doctor-title-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+    .doctor-name {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .doctor-name-ruby {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      margin-bottom: 20px;
+    }
+    .doctor-message {
+      font-size: 0.88rem;
+      color: var(--text);
+      line-height: 1.85;
+      margin-bottom: 24px;
+      border-left: 3px solid var(--navy);
+      padding-left: 16px;
+    }
+    .doctor-quals h4 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .doctor-quals ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .doctor-quals li {
+      background: var(--accent);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+    .doctor-career {
+      margin-top: 20px;
+    }
+    .doctor-career h4 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .career-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    .career-table td { padding: 5px 8px; vertical-align: top; }
+    .career-table td:first-child {
+      white-space: nowrap;
+      color: var(--navy);
+      font-weight: 700;
+      width: 60px;
+    }
+    .career-table tr:nth-child(even) td { background: var(--accent2); }
+
+    /* ===== HOURS ===== */
+    .hours-section { background: #fff; }
+    .hours-grid {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 32px;
+      align-items: start;
+    }
+    .hours-table-wrap { overflow-x: auto; }
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 460px;
+    }
+    .hours-table th, .hours-table td {
+      border: 1px solid var(--border);
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .hours-table thead th {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+    .hours-table thead th:first-child { background: var(--navy-dark); }
+    .hours-table tbody th {
+      background: var(--accent2);
+      color: var(--navy);
+      font-weight: 700;
+      text-align: left;
+      padding-left: 14px;
+      white-space: nowrap;
+    }
+    .hours-table .dot { color: var(--navy); font-size: 1.1rem; font-weight: 900; }
+    .hours-table .closed { color: #ccc; font-size: 1.1rem; }
+    .hours-table .holiday { background: #fff0f0; color: #c00; font-weight: 700; }
+    .hours-note {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--text-light);
+      line-height: 1.7;
+      background: var(--accent2);
+      border-left: 3px solid var(--navy);
+      padding: 10px 14px;
+      border-radius: 0 6px 6px 0;
+    }
+    .hours-info-card {
+      background: var(--accent2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .hours-info-card h3 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--navy);
+    }
+    .hours-info-item {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      align-items: flex-start;
+    }
+    .hours-info-label {
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+      min-width: 60px;
+    }
+    .hours-info-val { color: var(--text); line-height: 1.6; }
+    .reserve-btn-block {
+      margin-top: 20px;
+      text-align: center;
+    }
+    .btn-reserve {
+      display: inline-block;
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 8px;
+      transition: background var(--transition), transform var(--transition);
+      width: 100%;
+      text-align: center;
+    }
+    .btn-reserve:hover { background: var(--navy-dark); transform: translateY(-2px); }
+
+    /* ===== ACCESS ===== */
+    .access-section { background: var(--accent2); }
+    .access-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .map-placeholder {
+      background: linear-gradient(135deg, #c8d8e8 0%, #a8c0d8 50%, #88a8c8 100%);
+      border-radius: var(--radius);
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #4a6a8a;
+      font-size: 0.8rem;
+      text-align: center;
+      gap: 10px;
+      border: 1px solid #b0c8e0;
+      position: relative;
+      overflow: hidden;
+    }
+    .map-placeholder::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .map-icon { font-size: 2.5rem; position: relative; z-index: 1; }
+    .map-caption { position: relative; z-index: 1; font-weight: 600; line-height: 1.8; }
+    .map-link {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 6px;
+      margin-top: 8px;
+      transition: background var(--transition);
+    }
+    .map-link:hover { background: var(--navy-dark); }
+    .access-info h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 20px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--navy);
+    }
+    .access-item {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      align-items: flex-start;
+    }
+    .access-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--navy);
+      color: #fff;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .access-item-content strong {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--navy);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .access-item-content span { color: var(--text); line-height: 1.6; }
+    .partner-hospitals {
+      margin-top: 28px;
+      padding: 20px;
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .partner-hospitals h4 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .partner-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .partner-list li {
+      background: var(--accent);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    /* ===== CTA ===== */
+    .cta-section {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      padding: 72px 20px;
+      text-align: center;
+    }
+    .cta-section .section-title { color: #fff; }
+    .cta-section .section-title::after { background: linear-gradient(90deg, var(--gold), rgba(255,255,255,0.5)); }
+    .cta-section .section-desc { color: rgba(255,255,255,0.8); }
+    .cta-tel {
+      margin: 32px 0 16px;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 0.06em;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .cta-tel::before { content: "☎ "; font-size: 0.75em; }
+    .cta-tel-note {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 32px;
+    }
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-cta-primary {
+      background: var(--gold);
+      color: #1a2a0e;
+      font-size: 1rem;
+      font-weight: 800;
+      padding: 16px 36px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 4px 16px rgba(200,168,75,0.4);
+    }
+    .btn-cta-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(200,168,75,0.5); }
+    .btn-cta-secondary {
+      background: transparent;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 16px 36px;
+      border-radius: 8px;
+      border: 2px solid rgba(255,255,255,0.6);
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+    .btn-cta-secondary:hover { background: rgba(255,255,255,0.1); }
+
+    /* ===== NEWS TICKER ===== */
+    .news-bar {
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      overflow: hidden;
+    }
+    .news-label {
+      background: var(--gold);
+      color: #1a2a0e;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 3px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .news-text {
+      font-size: 0.82rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .news-date { font-size: 0.72rem; color: rgba(255,255,255,0.6); white-space: nowrap; flex-shrink: 0; }
+
+    /* ===== FOOTER ===== */
+    .site-footer {
+      background: #0d2a40;
+      color: rgba(255,255,255,0.85);
+      padding: 48px 20px 24px;
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-logo {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .footer-logo span { color: var(--gold); }
+    .footer-logo-sub {
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 14px;
+    }
+    .footer-address {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.8;
+    }
+    .footer-address a { color: rgba(255,255,255,0.85); text-decoration: underline; }
+    .footer-col h4 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer-col ul li {
+      margin-bottom: 8px;
+    }
+    .footer-col ul li a {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.7);
+      transition: color var(--transition);
+    }
+    .footer-col ul li a:hover { color: #fff; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .footer-copy {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.4);
+    }
+    .footer-bottom-note {
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .main-nav, .header-tel { display: none; }
+      .hamburger { display: flex; }
+      .doctor-card { grid-template-columns: 1fr; }
+      .doctor-photo { min-height: 200px; flex-direction: row; gap: 20px; padding: 24px; }
+      .doctor-photo-circle { width: 80px; height: 80px; font-size: 1.8rem; }
+      .hours-grid { grid-template-columns: 1fr; }
+      .access-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .header-inner { height: 58px; }
+      .logo-main { font-size: 0.95rem; }
+      .logo-sub { font-size: 0.58rem; }
+      section { padding: 52px 16px; }
+      .hero { min-height: 480px; }
+      .hero-placeholder { display: none; }
+      .hero-content { padding: 48px 16px; }
+      .hero-title { font-size: 1.5rem; }
+      .hero-cta { flex-direction: column; }
+      .btn-primary, .btn-secondary { width: 100%; text-align: center; }
+      .features-grid { grid-template-columns: 1fr; }
+      .medical-grid { grid-template-columns: repeat(2, 1fr); }
+      .doctor-info { padding: 20px 16px; }
+      .doctor-name { font-size: 1.3rem; }
+      .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .cta-buttons { flex-direction: column; align-items: stretch; }
+      .btn-cta-primary, .btn-cta-secondary { width: 100%; text-align: center; }
+    }
+    @media (max-width: 375px) {
+      .logo-main { font-size: 0.85rem; }
+      .medical-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ===== SCROLL ANIMATION ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mock Notice -->
+  <div class="mock-notice">
+    ⚠️ これは改善イメージ（モック）です。写真はイメージ、文章は公開情報に基づく仮テキストです。実際の診療内容等は公式サイトをご確認ください。
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="logo-area">
+        <span class="logo-sub">医療法人碧河会</span>
+        <span class="logo-main">草津<span>かわはら</span>クリニック</span>
+      </a>
+
+      <nav class="main-nav" aria-label="メインナビゲーション">
+        <a href="#features">当院の特徴</a>
+        <a href="#medical">診療内容</a>
+        <a href="#doctor">医師紹介</a>
+        <a href="#hours">診療時間</a>
+        <a href="#access">アクセス</a>
+        <a href="https://junnavi.com/kawahara/" class="btn-web-reserve" target="_blank" rel="noopener">WEB予約</a>
+      </nav>
+
+      <div class="header-tel" aria-label="電話番号">
+        <span class="header-tel-label">お電話でのご予約・お問い合わせ</span>
+        <a href="tel:0775980591" class="header-tel-num">077-598-0591</a>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="メニューを開く" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <nav class="mobile-menu" id="mobileMenu" aria-label="モバイルナビゲーション">
+    <a href="#features" onclick="closeMenu()">当院の特徴</a>
+    <a href="#medical" onclick="closeMenu()">診療内容</a>
+    <a href="#doctor" onclick="closeMenu()">医師紹介</a>
+    <a href="#hours" onclick="closeMenu()">診療時間</a>
+    <a href="#access" onclick="closeMenu()">アクセス</a>
+    <a href="#contact" onclick="closeMenu()">お問い合わせ</a>
+    <a href="tel:0775980591" class="mob-tel">077-598-0591</a>
+    <a href="https://junnavi.com/kawahara/" class="mob-reserve" target="_blank" rel="noopener">WEB予約はこちら</a>
+  </nav>
+
+  <!-- ===== NEWS BAR ===== -->
+  <div class="news-bar">
+    <span class="news-label">お知らせ</span>
+    <span class="news-text">【2026.05.07】 令和8年度6月から特定健診と保険診療は原則別日でのご案内となります。健診は事前予約制（電話・窓口のみ）です。</span>
+    <span class="news-date">2026.05.07</span>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" aria-label="メインビジュアル">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-placeholder" aria-hidden="true">
+      <div class="hero-placeholder-inner">
+        📷<br>クリニック外観・<br>診察室イメージ<br>（写真プレースホルダー）
+      </div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">草津駅・南草津駅最寄り ／ 総合内科クリニック</div>
+      <h1 class="hero-title">
+        患者さんの健康を<br>
+        <em>トータルで</em>サポートする<br>
+        「総合内科クリニック」
+      </h1>
+      <p class="hero-subtitle">
+        かかりつけ医として、外来から訪問診療まで。<br>
+        どんな症状でも、まずはお気軽にご相談ください。
+      </p>
+      <div class="hero-specialties" aria-label="主な診療科目">
+        <span>一般内科</span>
+        <span>血液疾患</span>
+        <span>循環器疾患</span>
+        <span>呼吸器疾患</span>
+        <span>消化器疾患</span>
+        <span>糖尿病</span>
+        <span>アレルギー疾患</span>
+        <span>発熱外来</span>
+        <span>予防接種・健診</span>
+      </div>
+      <div class="hero-cta">
+        <a href="https://junnavi.com/kawahara/" class="btn-primary" target="_blank" rel="noopener">WEB予約はこちら</a>
+        <a href="#hours" class="btn-secondary">診療時間を確認する</a>
+      </div>
+      <div class="hero-tel-block">
+        <div style="margin-bottom:4px;">お電話でのご予約・お問い合わせ</div>
+        <a href="tel:0775980591" class="hero-tel-num">077-598-0591</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="features-section" id="features">
+    <div class="section-inner">
+      <header class="section-header">
+        <div class="section-label">Feature</div>
+        <h2 class="section-title">当院の特徴</h2>
+        <p class="section-desc">地域の皆様の健康を支えるために、5つのポイントを大切にしています。</p>
+      </header>
+      <div class="features-grid">
+        <div class="feature-card fade-in">
+          <div class="feature-num">POINT 01</div>
+          <div class="feature-icon">🏥</div>
+          <h3>総合的な内科診療</h3>
+          <p>心臓疾患・糖尿病・呼吸器・消化器疾患など幅広く対応。「何科にかかればいいかわからない」という場合もまずはご来院ください。</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="feature-num">POINT 02</div>
+          <div class="feature-icon">🩺</div>
+          <h3>丁寧な診察・わかりやすい説明</h3>
+          <p>専門医資格をもつ医師が丁寧に診察。病気や検査についてご不安なことがあれば、何でもご相談ください。</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="feature-num">POINT 03</div>
+          <div class="feature-icon">🤝</div>
+          <h3>安心できる病診連携体制</h3>
+          <p>地域の基幹病院（滋賀医科大学附属病院・済生会滋賀県病院等）と連携し、先端医療への橋渡し役を積極的に担います。</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="feature-num">POINT 04</div>
+          <div class="feature-icon">🦠</div>
+          <h3>感染症対策の徹底</h3>
+          <p>発熱外来専用のお部屋をご用意。一般患者様と動線を分けることで、安心して診察を受けていただける環境を整えています。</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="feature-num">POINT 05</div>
+          <div class="feature-icon">🚗</div>
+          <h3>便利な立地・広い駐車場</h3>
+          <p>草津駅と南草津駅の中間地点、幹線道路沿い。草津市・大津市・栗東市・守山市からもアクセス良好。20台以上駐車可能。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MEDICAL MENU ===== -->
+  <section class="medical-section" id="medical">
+    <div class="section-inner">
+      <header class="section-header">
+        <div class="section-label">Medical</div>
+        <h2 class="section-title">診療内容</h2>
+        <p class="section-desc">内科全般を幅広くカバーしています。気になる症状があればお気軽にご相談ください。</p>
+      </header>
+      <div class="medical-grid">
+        <div class="medical-card fade-in">
+          <div class="medical-icon">🏥</div>
+          <div class="medical-name">一般内科</div>
+          <div class="medical-name-en">Internal Medicine</div>
+        </div>
+        <div class="medical-card fade-in">
+          <div class="medical-icon">🩸</div>
+          <div class="medical-name">血液疾患</div>
+          <div class="medical-name-en">Hematology</div>
+        </div>
+        <div class="medical-card fade-in">
+          <div class="medical-icon">🌿</div>
+          <div class="medical-name">アレルギー疾患</div>
+          <div class="medical-name-en">Allergy</div>
+        </div>
+        <div class="medical-card fade-in">
+          <div class="medical-icon">❤️</div>
+          <div class="medical-name">循環器疾患</div>
+          <div class="medical-name-en">Cardiology</div>
+        </div>
+        <div class="medical-card fade-in">
+          <div class="medical-icon">🫁</div>
+          <div class="medical-name">呼吸器疾患</div>
+          <div class="medical-name-en">Respiratory</div>
+        </div>
+        <div class="medical-card fade-in">
+          <div class="medical-icon">🫃</div>
+          <div class="medical-name">消化器疾患</div>
+          <div class="medical-name-en">Gastroenterology</div>
+        </div>
+        <div class="medical-card fade-in">
+          <div class="medical-icon">💉</div>
+          <div class="medical-name">糖尿病</div>
+          <div class="medical-name-en">Diabetes</div>
+        </div>
+        <div class="medical-card fade-in">
+          <div class="medical-icon">🌡️</div>
+          <div class="medical-name">発熱外来</div>
+          <div class="medical-name-en">Fever Clinic</div>
+        </div>
+        <div class="medical-card fade-in">
+          <div class="medical-icon">📋</div>
+          <div class="medical-name">予防接種・健診</div>
+          <div class="medical-name-en">Vaccination / Checkup</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DOCTOR ===== -->
+  <section class="doctor-section" id="doctor">
+    <div class="section-inner">
+      <header class="section-header">
+        <div class="section-label">Doctor</div>
+        <h2 class="section-title">医師紹介</h2>
+      </header>
+      <div class="doctor-card fade-in">
+        <div class="doctor-photo" aria-label="院長写真プレースホルダー">
+          <div class="doctor-photo-circle">👨‍⚕️</div>
+          <div class="doctor-photo-caption">院長写真<br>（イメージ）</div>
+        </div>
+        <div class="doctor-info">
+          <div class="doctor-title-label">院長・理事長</div>
+          <div class="doctor-name">河原 真大</div>
+          <div class="doctor-name-ruby">かわはら まさひろ</div>
+          <p class="doctor-message">
+            「かかりつけ医」として、患者さんの健康をトータルサポートすることをめざします。がんや血液の病気などの専門医療をなるべく仕事を休まずに受けたい、あるいは自宅で受けたいというご要望にも可能な限り対応してまいります。地域の皆様に貢献できる総合内科診療を、外来から訪問診療まで幅広く行っていきますので、どうぞお気軽にご相談ください。
+          </p>
+          <div class="doctor-quals">
+            <h4>資格・専門医</h4>
+            <ul>
+              <li>日本内科学会 総合内科専門医</li>
+              <li>日本血液学会 血液専門医</li>
+              <li>医学博士（京都大学大学院）</li>
+              <li>日本癌学会 所属</li>
+              <li>アメリカ血液学会 所属</li>
+            </ul>
+          </div>
+          <div class="doctor-career">
+            <h4>主な経歴</h4>
+            <table class="career-table">
+              <tbody>
+                <tr><td>1999年</td><td>京都府立医科大学医学部卒業・医師免許取得</td></tr>
+                <tr><td>2007年</td><td>京都大学大学院医学研究科 博士課程修了（医学博士）</td></tr>
+                <tr><td>2008年</td><td>アルバートアインシュタイン医科大学（米・NY）留学</td></tr>
+                <tr><td>2015年</td><td>滋賀医科大学血液内科 勤務</td></tr>
+                <tr><td>2023年</td><td>草津かわはらクリニック 開院</td></tr>
+                <tr><td>2025年</td><td>医療法人碧河会 設立・理事長就任</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOURS ===== -->
+  <section class="hours-section" id="hours">
+    <div class="section-inner">
+      <header class="section-header">
+        <div class="section-label">Hours</div>
+        <h2 class="section-title">診療時間・休診日</h2>
+      </header>
+      <div class="hours-grid">
+        <div>
+          <div class="hours-table-wrap">
+            <table class="hours-table">
+              <thead>
+                <tr>
+                  <th>診療時間</th>
+                  <th>月</th>
+                  <th>火</th>
+                  <th>水</th>
+                  <th>木</th>
+                  <th>金</th>
+                  <th>土</th>
+                  <th class="holiday">日・祝</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>午前<br><small>8:30〜12:30</small></th>
+                  <td class="dot">●</td>
+                  <td class="dot">●</td>
+                  <td class="dot">●</td>
+                  <td class="dot">●</td>
+                  <td class="dot">●</td>
+                  <td class="dot">●</td>
+                  <td class="closed holiday">休</td>
+                </tr>
+                <tr>
+                  <th>午後<br><small>16:00〜19:00</small></th>
+                  <td class="dot">●</td>
+                  <td class="dot">●</td>
+                  <td class="dot">●</td>
+                  <td class="closed">／</td>
+                  <td class="dot">●</td>
+                  <td class="closed">／</td>
+                  <td class="closed holiday">休</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="hours-note">
+            ● 診療あり　／ 休診　休 休診日<br>
+            ※ 受付終了は診療終了の30分前（午前：12:00まで、午後：18:30まで）<br>
+            ※ 木曜午後・土曜午後・日曜・祝日は休診<br>
+            ※ 予約患者優先。予約なしの場合は事前にお電話ください。
+          </div>
+        </div>
+        <div>
+          <div class="hours-info-card">
+            <h3>受診のご案内</h3>
+            <div class="hours-info-item">
+              <span class="hours-info-label">休診日</span>
+              <span class="hours-info-val">日曜日・祝日<br>（木曜午後・土曜午後も休診）</span>
+            </div>
+            <div class="hours-info-item">
+              <span class="hours-info-label">電話番号</span>
+              <span class="hours-info-val"><a href="tel:0775980591" style="color:var(--navy);font-weight:700;">077-598-0591</a></span>
+            </div>
+            <div class="hours-info-item">
+              <span class="hours-info-label">WEB予約</span>
+              <span class="hours-info-val">24時間受付（一部診療を除く）</span>
+            </div>
+            <div class="hours-info-item">
+              <span class="hours-info-label">発熱外来</span>
+              <span class="hours-info-val">専用室あり。事前にお電話ください。</span>
+            </div>
+            <div class="hours-info-item">
+              <span class="hours-info-label">駐車場</span>
+              <span class="hours-info-val">20台以上（無料）</span>
+            </div>
+            <div class="reserve-btn-block">
+              <a href="https://junnavi.com/kawahara/" class="btn-reserve" target="_blank" rel="noopener">WEB予約はこちら</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ACCESS ===== -->
+  <section class="access-section" id="access">
+    <div class="section-inner">
+      <header class="section-header">
+        <div class="section-label">Access</div>
+        <h2 class="section-title">アクセス</h2>
+      </header>
+      <div class="access-grid">
+        <div class="map-placeholder" aria-label="地図プレースホルダー">
+          <div class="map-icon">📍</div>
+          <div class="map-caption">
+            〒525-0036<br>
+            滋賀県草津市草津町1899<br>
+            <small>（地図プレースホルダー）</small>
+          </div>
+          <a href="https://www.google.com/maps/place/%E8%8D%89%E6%B4%A5%E3%81%8B%E3%82%8F%E3%81%AF%E3%82%89%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF/@35.0171889,135.9450034,17z" class="map-link" target="_blank" rel="noopener">Google マップで開く</a>
+        </div>
+        <div class="access-info">
+          <h3>所在地・交通案内</h3>
+          <div class="access-item">
+            <div class="access-icon">📍</div>
+            <div class="access-item-content">
+              <strong>住所</strong>
+              <span>〒525-0036<br>滋賀県草津市草津町1899</span>
+            </div>
+          </div>
+          <div class="access-item">
+            <div class="access-icon">📞</div>
+            <div class="access-item-content">
+              <strong>電話番号</strong>
+              <span><a href="tel:0775980591" style="color:var(--navy);font-weight:700;">077-598-0591</a></span>
+            </div>
+          </div>
+          <div class="access-item">
+            <div class="access-icon">🚃</div>
+            <div class="access-item-content">
+              <strong>最寄り駅</strong>
+              <span>JR琵琶湖線「草津駅」・「南草津駅」の中間地点<br>（両駅からバス・タクシーでアクセス可）</span>
+            </div>
+          </div>
+          <div class="access-item">
+            <div class="access-icon">🚗</div>
+            <div class="access-item-content">
+              <strong>お車でのアクセス</strong>
+              <span>幹線道路沿い。草津市・大津市・栗東市・守山市からもアクセス良好。駐車場20台以上（無料）</span>
+            </div>
+          </div>
+          <div class="partner-hospitals">
+            <h4>連携病院</h4>
+            <ul class="partner-list">
+              <li>誠光会淡海医療センター</li>
+              <li>済生会滋賀県病院</li>
+              <li>滋賀県立総合病院</li>
+              <li>滋賀医科大学医学部附属病院</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta-section" id="contact">
+    <div class="section-inner">
+      <header class="section-header">
+        <div class="section-label" style="color:rgba(255,255,255,0.6);">Contact</div>
+        <h2 class="section-title">お気軽にご相談ください</h2>
+        <p class="section-desc">どんな症状でも、まずはお電話またはWEB予約でご連絡ください。</p>
+      </header>
+      <div class="cta-tel">
+        <a href="tel:0775980591" style="color:#fff;">077-598-0591</a>
+      </div>
+      <div class="cta-tel-note">受付時間：午前 8:00〜12:00 ／ 午後 16:00〜18:30（木・土午後・日・祝を除く）</div>
+      <div class="cta-buttons">
+        <a href="https://junnavi.com/kawahara/" class="btn-cta-primary" target="_blank" rel="noopener">WEB予約はこちら（24時間受付）</a>
+        <a href="#hours" class="btn-cta-secondary">診療時間・休診日を確認する</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">医療法人碧河会 草津<span>かわはら</span>クリニック</div>
+          <div class="footer-logo-sub">KUSATSU KAWAHARA CLINIC</div>
+          <address class="footer-address" style="font-style:normal;">
+            〒525-0036 滋賀県草津市草津町1899<br>
+            TEL: <a href="tel:0775980591">077-598-0591</a><br>
+            <br>
+            草津駅・南草津駅最寄りの総合内科クリニック
+          </address>
+        </div>
+        <div class="footer-col">
+          <h4>診療内容</h4>
+          <ul>
+            <li><a href="#medical">一般内科</a></li>
+            <li><a href="#medical">血液疾患</a></li>
+            <li><a href="#medical">循環器疾患</a></li>
+            <li><a href="#medical">呼吸器疾患</a></li>
+            <li><a href="#medical">消化器疾患</a></li>
+            <li><a href="#medical">糖尿病</a></li>
+            <li><a href="#medical">発熱外来</a></li>
+            <li><a href="#medical">予防接種・健診</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>クリニック情報</h4>
+          <ul>
+            <li><a href="#features">当院の特徴</a></li>
+            <li><a href="#doctor">医師紹介</a></li>
+            <li><a href="#hours">診療時間・休診日</a></li>
+            <li><a href="#access">アクセス・地図</a></li>
+            <li><a href="https://junnavi.com/kawahara/" target="_blank" rel="noopener">WEB予約</a></li>
+          </ul>
+          <div style="margin-top:20px;">
+            <a href="https://junnavi.com/kawahara/" target="_blank" rel="noopener" style="display:inline-block;background:var(--gold);color:#1a2a0e;font-size:0.82rem;font-weight:700;padding:10px 18px;border-radius:6px;">WEB予約はこちら</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2023 医療法人碧河会 草津かわはらクリニック All Rights Reserved.</div>
+        <div class="footer-bottom-note">このページはデザインモックです。実際の情報は <a href="https://kk-gmclinic.com/" style="color:rgba(255,255,255,0.5);text-decoration:underline;" target="_blank" rel="noopener">公式サイト</a> をご確認ください。</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== HAMBURGER MENU =====
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', function () {
+      const isOpen = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    function closeMenu() {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    // Close menu on outside click
+    document.addEventListener('click', function (e) {
+      if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
+        closeMenu();
+      }
+    });
+
+    // ===== SCROLL FADE-IN =====
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    fadeEls.forEach(function (el) { observer.observe(el); });
+
+    // ===== SMOOTH SCROLL (fallback for older browsers) =====
+    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+      anchor.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const headerH = document.querySelector('.site-header').offsetHeight;
+          const top = target.getBoundingClientRect().top + window.scrollY - headerH - 8;
+          window.scrollTo({ top: top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // ===== ACTIVE NAV HIGHLIGHT =====
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.main-nav a[href^="#"]');
+
+    window.addEventListener('scroll', function () {
+      let current = '';
+      const headerH = document.querySelector('.site-header').offsetHeight + 20;
+      sections.forEach(function (section) {
+        if (window.scrollY >= section.offsetTop - headerH) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(function (link) {
+        link.style.background = '';
+        link.style.color = '';
+        if (link.getAttribute('href') === '#' + current) {
+          link.style.background = 'var(--accent)';
+          link.style.color = 'var(--navy)';
+        }
+      });
+    }, { passive: true });
+  </script>
+</body>
+</html>

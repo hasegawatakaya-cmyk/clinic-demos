@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="おかだ内科クリニック｜滋賀県草津市の糖尿病専門医・総合内科専門医。糖尿病・生活習慣病・一般内科。予約優先制。TEL 077-567-8111">
+  <title>おかだ内科クリニック｜草津市の糖尿病専門医・総合内科専門医</title>
+  <style>
+    /* ===========================
+       リセット・基本設定
+    =========================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy: #1a4a6e;
+      --navy-dark: #0f2e47;
+      --navy-light: #2a6496;
+      --accent: #e8a020;
+      --accent-light: #f5c060;
+      --white: #ffffff;
+      --gray-50: #f8f9fa;
+      --gray-100: #f1f3f5;
+      --gray-200: #e9ecef;
+      --gray-400: #adb5bd;
+      --gray-600: #6c757d;
+      --gray-800: #343a40;
+      --text: #2c3e50;
+      --font: "Noto Sans JP", "Hiragino Kaku Gothic Pro", "Yu Gothic", "Meiryo", sans-serif;
+      --radius: 8px;
+      --shadow: 0 2px 16px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 24px rgba(0,0,0,0.12);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* ===========================
+       モックバナー
+    =========================== */
+    .mock-banner {
+      background: #fff3cd;
+      border-bottom: 2px solid #ffc107;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 12px;
+      color: #856404;
+      line-height: 1.5;
+      position: relative;
+      z-index: 1000;
+    }
+
+    /* ===========================
+       ヘッダー
+    =========================== */
+    .site-header {
+      background: var(--white);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 900;
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .site-logo {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .logo-sub {
+      font-size: 10px;
+      color: var(--navy);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .logo-main {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .logo-main span {
+      color: var(--accent);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .header-tel {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .header-tel-label {
+      font-size: 10px;
+      color: var(--gray-600);
+    }
+
+    .header-tel-number {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--navy);
+      letter-spacing: 0.02em;
+    }
+
+    .header-tel-number::before {
+      content: "☎ ";
+      font-size: 16px;
+    }
+
+    /* デスクトップナビ */
+    .main-nav {
+      display: flex;
+      gap: 0;
+    }
+
+    .main-nav a {
+      display: block;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gray-800);
+      border-radius: var(--radius);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .main-nav a:hover {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    /* ハンバーガーボタン */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 44px;
+      height: 44px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      gap: 6px;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--navy);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+
+    /* モバイルメニュー */
+    .mobile-menu {
+      display: none;
+      background: var(--navy);
+      padding: 0;
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.3s ease;
+    }
+
+    .mobile-menu.open {
+      max-height: 400px;
+    }
+
+    .mobile-menu a {
+      display: block;
+      padding: 16px 24px;
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      transition: background 0.2s;
+    }
+
+    .mobile-menu a:hover {
+      background: var(--navy-light);
+    }
+
+    .mobile-menu-tel {
+      padding: 16px 24px;
+      color: var(--accent-light);
+      font-size: 18px;
+      font-weight: 900;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* ===========================
+       ヒーローセクション
+    =========================== */
+    .hero {
+      position: relative;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #1a4a6e 0%, #2a6496 40%, #1e7a8a 70%, #0f4c75 100%);
+    }
+
+    .hero-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 70% 50%, rgba(255,255,255,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 80%, rgba(232,160,32,0.15) 0%, transparent 50%);
+    }
+
+    /* 装飾的な円 */
+    .hero-deco {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.08;
+    }
+
+    .hero-deco-1 {
+      width: 400px;
+      height: 400px;
+      background: var(--white);
+      right: -80px;
+      top: -80px;
+    }
+
+    .hero-deco-2 {
+      width: 250px;
+      height: 250px;
+      background: var(--accent);
+      right: 120px;
+      bottom: -60px;
+    }
+
+    .hero-img-placeholder {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(42,100,150,0.5) 0%, rgba(30,122,138,0.3) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.05em;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 60px 20px;
+      width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-title {
+      font-size: clamp(26px, 5vw, 44px);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--accent-light);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(14px, 2.5vw, 18px);
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: var(--white);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 50px;
+      box-shadow: 0 4px 16px rgba(232,160,32,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(232,160,32,0.5);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.15);
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 13px 24px;
+      border-radius: 50px;
+      border: 2px solid rgba(255,255,255,0.4);
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.25);
+    }
+
+    .hero-tel-block {
+      display: inline-flex;
+      flex-direction: column;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: var(--radius);
+      padding: 12px 20px;
+    }
+
+    .hero-tel-label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 0.1em;
+    }
+
+    .hero-tel-number {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: 0.05em;
+    }
+
+    .hero-tel-note {
+      font-size: 11px;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* ===========================
+       共通セクション
+    =========================== */
+    .section {
+      padding: 72px 20px;
+    }
+
+    .section-alt {
+      background: var(--gray-50);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(22px, 4vw, 32px);
+      font-weight: 900;
+      color: var(--navy-dark);
+      line-height: 1.3;
+    }
+
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 48px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 2px;
+      margin: 12px auto 0;
+    }
+
+    .section-desc {
+      margin-top: 16px;
+      font-size: 15px;
+      color: var(--gray-600);
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ===========================
+       診療科目・特徴
+    =========================== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--navy);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      font-size: 24px;
+    }
+
+    .feature-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin-bottom: 10px;
+    }
+
+    .feature-desc {
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.7;
+    }
+
+    .feature-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .feature-list li {
+      font-size: 13px;
+      color: var(--gray-600);
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .feature-list li::before {
+      content: "・";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    /* クリニックの特徴バッジ */
+    .clinic-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    .clinic-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      border: 2px solid var(--navy);
+      border-radius: 50px;
+      padding: 8px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      box-shadow: var(--shadow);
+    }
+
+    .clinic-badge-icon {
+      font-size: 18px;
+    }
+
+    /* 院内検査 */
+    .exam-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 32px;
+    }
+
+    .exam-item {
+      background: var(--gray-50);
+      border-left: 3px solid var(--navy);
+      padding: 8px 14px;
+      font-size: 13px;
+      color: var(--gray-800);
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+
+    /* ===========================
+       医師紹介
+    =========================== */
+    .doctor-section {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+      color: var(--white);
+    }
+
+    .doctor-section .section-title {
+      color: var(--white);
+    }
+
+    .doctor-section .section-label {
+      color: var(--accent-light);
+    }
+
+    .doctor-section .section-title::after {
+      background: var(--accent-light);
+    }
+
+    .doctor-card {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 48px;
+      align-items: start;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .doctor-photo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .doctor-photo {
+      width: 220px;
+      height: 260px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2a6496 0%, #1e7a8a 50%, #1a4a6e 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.05em;
+      border: 3px solid rgba(255,255,255,0.15);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .doctor-photo::before {
+      content: "👨‍⚕️";
+      font-size: 64px;
+      opacity: 0.4;
+    }
+
+    .doctor-photo-caption {
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+    }
+
+    .doctor-name-block {
+      text-align: center;
+    }
+
+    .doctor-title {
+      font-size: 12px;
+      color: var(--accent-light);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .doctor-name {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--white);
+      margin-top: 4px;
+    }
+
+    .doctor-info {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .doctor-message {
+      font-size: 15px;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.8;
+      padding: 20px;
+      background: rgba(255,255,255,0.06);
+      border-left: 3px solid var(--accent-light);
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+
+    .doctor-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .doctor-detail-block h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-light);
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .doctor-detail-block ul {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .doctor-detail-block li {
+      font-size: 13px;
+      color: rgba(255,255,255,0.75);
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .doctor-detail-block li::before {
+      content: "●";
+      position: absolute;
+      left: 0;
+      font-size: 8px;
+      top: 4px;
+      color: var(--accent-light);
+    }
+
+    /* ===========================
+       診療時間
+    =========================== */
+    .schedule-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .schedule-notice {
+      background: linear-gradient(135deg, #fff8e1 0%, #fff3cd 100%);
+      border: 1px solid #ffc107;
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      font-size: 14px;
+      color: #856404;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .schedule-notice-icon {
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .schedule-table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      min-width: 480px;
+    }
+
+    .schedule-table th,
+    .schedule-table td {
+      padding: 14px 10px;
+      text-align: center;
+      font-size: 14px;
+      border: 1px solid var(--gray-200);
+    }
+
+    .schedule-table thead th {
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .schedule-table thead th:first-child {
+      background: var(--navy-dark);
+      min-width: 120px;
+    }
+
+    .schedule-table thead th.holiday {
+      background: #c0392b;
+    }
+
+    .schedule-table tbody tr:nth-child(even) {
+      background: var(--gray-50);
+    }
+
+    .schedule-table tbody td:first-child {
+      font-weight: 700;
+      background: var(--gray-100);
+      color: var(--navy-dark);
+      font-size: 13px;
+    }
+
+    .cell-open {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .cell-open::before {
+      content: "○";
+      font-size: 18px;
+    }
+
+    .cell-closed {
+      color: #c0392b;
+      font-weight: 700;
+    }
+
+    .cell-closed::before {
+      content: "✕";
+      font-size: 16px;
+    }
+
+    .cell-home {
+      color: #2e7d32;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .schedule-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--gray-600);
+    }
+
+    .schedule-legend span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .holiday-note {
+      margin-top: 20px;
+      padding: 14px 20px;
+      background: #fef2f2;
+      border-left: 4px solid #c0392b;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: #c0392b;
+    }
+
+    /* 予約優先バナー */
+    .reservation-banner {
+      margin-top: 32px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      border-radius: 12px;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .reservation-banner-text {
+      color: var(--white);
+    }
+
+    .reservation-banner-text strong {
+      display: block;
+      font-size: 18px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .reservation-banner-text p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.75);
+    }
+
+    .reservation-banner-tel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .reservation-banner-tel a {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--accent-light);
+      letter-spacing: 0.05em;
+    }
+
+    .reservation-banner-tel span {
+      font-size: 11px;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* ===========================
+       アクセス
+    =========================== */
+    .access-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .access-map-placeholder {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, #e8f4f8 0%, #d1ecf1 50%, #c3e6cb 100%);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--gray-600);
+      border: 2px dashed var(--gray-400);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .access-map-placeholder::before {
+      content: "📍";
+      font-size: 40px;
+    }
+
+    .access-map-placeholder-text {
+      font-size: 13px;
+      color: var(--gray-600);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .access-map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 20px;
+      margin-top: 8px;
+      transition: background 0.2s;
+    }
+
+    .access-map-link:hover {
+      background: var(--navy-light);
+    }
+
+    .access-info {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .access-info-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .access-info-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .access-info-body dt {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+
+    .access-info-body dd {
+      font-size: 15px;
+      color: var(--gray-800);
+      line-height: 1.6;
+    }
+
+    .parking-info {
+      margin-top: 8px;
+      padding: 14px 16px;
+      background: var(--gray-50);
+      border-radius: var(--radius);
+      font-size: 13px;
+      color: var(--gray-600);
+    }
+
+    .parking-info ul {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .parking-info li {
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .parking-info li::before {
+      content: "🅿";
+      position: absolute;
+      left: 0;
+      font-size: 10px;
+      top: 2px;
+    }
+
+    /* ===========================
+       お問い合わせCTA
+    =========================== */
+    .cta-section {
+      background: linear-gradient(135deg, #1a4a6e 0%, #0f2e47 100%);
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .cta-title {
+      font-size: clamp(22px, 4vw, 32px);
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .cta-desc {
+      font-size: 15px;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 40px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-tel-block {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(255,255,255,0.08);
+      border: 2px solid rgba(255,255,255,0.2);
+      border-radius: 16px;
+      padding: 28px 48px;
+      margin-bottom: 32px;
+      transition: background 0.2s;
+    }
+
+    .cta-tel-block:hover {
+      background: rgba(255,255,255,0.12);
+    }
+
+    .cta-tel-label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.15em;
+      margin-bottom: 8px;
+    }
+
+    .cta-tel-number {
+      font-size: clamp(32px, 6vw, 48px);
+      font-weight: 900;
+      color: var(--accent-light);
+      letter-spacing: 0.05em;
+      line-height: 1;
+    }
+
+    .cta-tel-number::before {
+      content: "☎ ";
+      font-size: 0.7em;
+    }
+
+    .cta-tel-hours {
+      font-size: 12px;
+      color: rgba(255,255,255,0.55);
+      margin-top: 8px;
+    }
+
+    .cta-note {
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 24px;
+    }
+
+    .cta-form-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 14px 32px;
+      border-radius: 50px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+    }
+
+    .cta-form-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* ===========================
+       フッター
+    =========================== */
+    .site-footer {
+      background: var(--gray-800);
+      color: rgba(255,255,255,0.7);
+      padding: 48px 20px 24px;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-logo {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .footer-logo span {
+      color: var(--accent-light);
+    }
+
+    .footer-tagline {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 16px;
+    }
+
+    .footer-address {
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .footer-nav h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .footer-nav ul {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-nav a {
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+      transition: color 0.2s;
+    }
+
+    .footer-nav a:hover {
+      color: var(--white);
+    }
+
+    .footer-contact h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .footer-tel {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--accent-light);
+      margin-bottom: 6px;
+    }
+
+    .footer-hours {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.7;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ===========================
+       スマホ対応（768px以下）
+    =========================== */
+    @media (max-width: 768px) {
+      /* ヘッダー */
+      .main-nav,
+      .header-tel {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .mobile-menu {
+        display: block;
+      }
+
+      .header-inner {
+        height: 60px;
+      }
+
+      .logo-main {
+        font-size: 18px;
+      }
+
+      /* ヒーロー */
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-img-placeholder {
+        display: none;
+      }
+
+      .hero-content {
+        padding: 48px 20px;
+      }
+
+      .hero-tel-number {
+        font-size: 22px;
+      }
+
+      /* 医師紹介 */
+      .doctor-card {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .doctor-photo-wrap {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .doctor-photo {
+        width: 120px;
+        height: 140px;
+        flex-shrink: 0;
+      }
+
+      .doctor-photo::before {
+        font-size: 40px;
+      }
+
+      .doctor-detail-grid {
+        grid-template-columns: 1fr;
+      }
+
+      /* アクセス */
+      .access-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      /* フッター */
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      /* CTA */
+      .cta-tel-block {
+        padding: 20px 28px;
+      }
+
+      .reservation-banner {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .section {
+        padding: 52px 16px;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-cta-group {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .clinic-badges {
+        gap: 8px;
+      }
+
+      .clinic-badge {
+        font-size: 13px;
+        padding: 7px 14px;
+      }
+
+      .exam-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- モックバナー -->
+  <div class="mock-banner" role="note">
+    ⚠ これは改善イメージ（モック）です。写真はイメージ、文章は公開情報に基づく仮テキストです。実際の診療内容等は必ず公式サイトをご確認ください。
+  </div>
+
+  <!-- ===========================
+       ヘッダー
+  =========================== -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <!-- ロゴ -->
+      <a href="#" class="site-logo" aria-label="おかだ内科クリニック トップページへ">
+        <span class="logo-sub">糖尿病専門医 ・ 総合内科専門医</span>
+        <span class="logo-main">おかだ<span>内科</span>クリニック</span>
+      </a>
+
+      <!-- デスクトップナビ + 電話番号 -->
+      <div class="header-right">
+        <nav class="main-nav" aria-label="メインナビゲーション">
+          <a href="#medical">診療案内</a>
+          <a href="#doctor">医師紹介</a>
+          <a href="#schedule">診療時間</a>
+          <a href="#access">アクセス</a>
+          <a href="#contact">お問い合わせ</a>
+        </nav>
+        <div class="header-tel">
+          <span class="header-tel-label">予約・お問い合わせ</span>
+          <a href="tel:0775678111" class="header-tel-number">077-567-8111</a>
+        </div>
+      </div>
+
+      <!-- ハンバーガーボタン -->
+      <button class="hamburger" id="hamburgerBtn" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <!-- モバイルメニュー -->
+    <nav class="mobile-menu" id="mobileMenu" aria-label="モバイルナビゲーション">
+      <div class="mobile-menu-tel">☎ 077-567-8111</div>
+      <a href="#medical" onclick="closeMenu()">診療案内</a>
+      <a href="#doctor" onclick="closeMenu()">医師紹介</a>
+      <a href="#schedule" onclick="closeMenu()">診療時間</a>
+      <a href="#access" onclick="closeMenu()">アクセス</a>
+      <a href="#contact" onclick="closeMenu()">お問い合わせ</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===========================
+         ヒーローセクション
+    =========================== -->
+    <section class="hero" aria-label="メインビジュアル">
+      <div class="hero-bg"></div>
+      <div class="hero-deco hero-deco-1"></div>
+      <div class="hero-deco hero-deco-2"></div>
+      <div class="hero-img-placeholder" aria-hidden="true">
+        <span>[ クリニック外観・スタッフ写真 ]</span>
+      </div>
+
+      <div class="hero-content">
+        <span class="hero-badge">予約優先制</span>
+        <h1 class="hero-title">
+          <em>糖尿病・生活習慣病</em>から<br>
+          一般内科まで
+        </h1>
+        <p class="hero-subtitle">
+          滋賀県草津市の内科クリニック。<br>
+          糖尿病専門医・総合内科専門医が、<br>
+          お一人おひとりに最適な治療を提案します。
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="tel:0775678111" class="btn-primary">
+            ☎ 今すぐ予約する
+          </a>
+          <a href="#medical" class="btn-secondary">
+            診療内容を見る →
+          </a>
+        </div>
+
+        <div class="hero-tel-block">
+          <span class="hero-tel-label">お電話でのご予約・お問い合わせ</span>
+          <a href="tel:0775678111" class="hero-tel-number">077-567-8111</a>
+          <span class="hero-tel-note">診療時間内にお電話ください</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===========================
+         診療科目・特徴
+    =========================== -->
+    <section class="section" id="medical" aria-labelledby="medical-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Medical</span>
+          <h2 class="section-title" id="medical-heading">診療科目・特徴</h2>
+          <p class="section-desc">
+            糖尿病をはじめとする生活習慣病の専門的な治療から、一般的な内科疾患まで幅広く対応しています。
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <!-- 糖尿病 -->
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🩺</div>
+            <h3 class="feature-title">糖尿病専門外来</h3>
+            <p class="feature-desc">
+              日本糖尿病学会認定の糖尿病専門医が、各患者さんの状態に合わせた最適な治療を提案します。
+            </p>
+            <ul class="feature-list">
+              <li>1型・2型糖尿病</li>
+              <li>境界型糖尿病・膵性糖尿病</li>
+              <li>肥満症（GLP-1自費診療は除く）</li>
+              <li>インスリン療法・経口薬治療</li>
+            </ul>
+          </div>
+
+          <!-- 生活習慣病 -->
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">💊</div>
+            <h3 class="feature-title">生活習慣病</h3>
+            <p class="feature-desc">
+              高血圧症・脂質異常症・高尿酸血症など、生活習慣病全般についてお気軽にご相談ください。
+            </p>
+            <ul class="feature-list">
+              <li>高血圧症</li>
+              <li>脂質異常症（高コレステロール血症）</li>
+              <li>高尿酸血症（痛風）</li>
+              <li>肥満症</li>
+            </ul>
+          </div>
+
+          <!-- 一般内科 -->
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🏥</div>
+            <h3 class="feature-title">一般内科・発熱外来</h3>
+            <p class="feature-desc">
+              風邪・発熱などの急性症状にも対応。発熱外来は当日電話予約制です。
+            </p>
+            <ul class="feature-list">
+              <li>発熱・風邪症状</li>
+              <li>腹痛・消化器症状</li>
+              <li>その他一般的な内科疾患</li>
+              <li>※発熱外来は当日電話予約のみ</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- クリニックの特徴バッジ -->
+        <div class="clinic-badges">
+          <div class="clinic-badge">
+            <span class="clinic-badge-icon">🅿</span>
+            駐車場完備（12台）
+          </div>
+          <div class="clinic-badge">
+            <span class="clinic-badge-icon">💊</span>
+            院内処方
+          </div>
+          <div class="clinic-badge">
+            <span class="clinic-badge-icon">🎓</span>
+            糖尿病療養指導士在籍
+          </div>
+          <div class="clinic-badge">
+            <span class="clinic-badge-icon">💳</span>
+            クレジットカード対応
+          </div>
+          <div class="clinic-badge">
+            <span class="clinic-badge-icon">📱</span>
+            マイナ保険証対応
+          </div>
+        </div>
+
+        <!-- 院内検査 -->
+        <div style="margin-top: 48px;">
+          <h3 style="font-size: 18px; font-weight: 800; color: var(--navy-dark); margin-bottom: 8px;">院内で可能な検査</h3>
+          <p style="font-size: 14px; color: var(--gray-600); margin-bottom: 0;">
+            院内で迅速に検査を実施し、当日中に結果をご説明します。
+          </p>
+          <div class="exam-grid">
+            <div class="exam-item">末梢血液検査一般</div>
+            <div class="exam-item">CRP（炎症マーカー）</div>
+            <div class="exam-item">血糖値</div>
+            <div class="exam-item">HbA1c</div>
+            <div class="exam-item">尿一般検査</div>
+            <div class="exam-item">心電図</div>
+            <div class="exam-item">動脈硬化検査</div>
+            <div class="exam-item">頸動脈エコー（予約制）</div>
+            <div class="exam-item">腹部エコー（予約制）</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===========================
+         医師紹介
+    =========================== -->
+    <section class="section doctor-section" id="doctor" aria-labelledby="doctor-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Doctor</span>
+          <h2 class="section-title" id="doctor-heading">医師紹介</h2>
+        </div>
+
+        <div class="doctor-card">
+          <!-- 写真 -->
+          <div class="doctor-photo-wrap">
+            <div>
+              <div class="doctor-photo" aria-label="院長写真（イメージ）">
+                <span class="doctor-photo-caption">[ 院長写真 ]</span>
+              </div>
+              <div class="doctor-name-block" style="margin-top: 12px;">
+                <div class="doctor-title">院長 ／ 医学博士</div>
+                <div class="doctor-name">岡田 貴司</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 情報 -->
+          <div class="doctor-info">
+            <p class="doctor-message">
+              糖尿病の治療目標は、血糖・体重・血圧・血清脂質の良好なコントロール状態を維持することで、合併症の発症・進展を阻止し、健康な人と変わらない日常生活の質（QOL）を確保することです。ライフステージにより目標は異なりますが、問診をしっかりと行い、個々人に最適な治療を提案いたします。糖尿病のみならず、生活習慣病全般についてもお気軽にご相談ください。
+            </p>
+
+            <div class="doctor-detail-grid">
+              <!-- 経歴 -->
+              <div class="doctor-detail-block">
+                <h4>経 歴</h4>
+                <ul>
+                  <li>和歌山県立医科大学医学部医学科</li>
+                  <li>滋賀医科大学大学院 博士課程</li>
+                  <li>2008年 滋賀医科大学附属病院 初期研修</li>
+                  <li>2010年 第二岡本総合病院 後期研修</li>
+                  <li>2012年 滋賀医科大学 糖尿病内分泌内科</li>
+                  <li>2017年 公立甲賀病院 糖尿病内科 医長</li>
+                  <li>2018年 済生会守山市民病院 糖尿病内科 医長</li>
+                  <li>2020年 おかだ内科クリニック 院長</li>
+                </ul>
+              </div>
+
+              <!-- 資格・所属 -->
+              <div class="doctor-detail-block">
+                <h4>資 格</h4>
+                <ul>
+                  <li>医学博士（滋賀医科大学）</li>
+                  <li>日本糖尿病学会認定 糖尿病専門医</li>
+                  <li>日本内科学会認定 総合内科専門医</li>
+                </ul>
+                <h4 style="margin-top: 16px;">所属学会</h4>
+                <ul>
+                  <li>日本糖尿病学会</li>
+                  <li>日本内科学会</li>
+                  <li>日本内分泌学会</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===========================
+         診療時間・休診日
+    =========================== -->
+    <section class="section section-alt" id="schedule" aria-labelledby="schedule-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Schedule</span>
+          <h2 class="section-title" id="schedule-heading">診療時間・休診日</h2>
+        </div>
+
+        <div class="schedule-wrap">
+          <div class="schedule-notice">
+            <span class="schedule-notice-icon">📢</span>
+            <span>
+              <strong>2025年6月より、夕診（17:00〜19:00）が「月・水・金」へ変更</strong>となりました。
+            </span>
+          </div>
+
+          <div class="schedule-table-wrap">
+            <table class="schedule-table">
+              <thead>
+                <tr>
+                  <th scope="col">診療時間</th>
+                  <th scope="col">月</th>
+                  <th scope="col">火</th>
+                  <th scope="col">水</th>
+                  <th scope="col" class="holiday">木</th>
+                  <th scope="col">金</th>
+                  <th scope="col">土</th>
+                  <th scope="col" class="holiday">日・祝</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>午前<br><small>8:30〜12:00</small></td>
+                  <td class="cell-open"></td>
+                  <td class="cell-open"></td>
+                  <td class="cell-open"></td>
+                  <td class="cell-closed"></td>
+                  <td class="cell-open"></td>
+                  <td class="cell-open"></td>
+                  <td class="cell-closed"></td>
+                </tr>
+                <tr>
+                  <td>夕診<br><small>17:00〜19:00</small></td>
+                  <td class="cell-open"></td>
+                  <td class="cell-home">在宅<br>診療</td>
+                  <td class="cell-open"></td>
+                  <td class="cell-closed"></td>
+                  <td class="cell-open"></td>
+                  <td class="cell-closed"></td>
+                  <td class="cell-closed"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="schedule-legend">
+            <span>○ = 診察あり</span>
+            <span>✕ = 休診</span>
+            <span>在宅診療 = 火曜夕診は在宅診療</span>
+          </div>
+
+          <div class="holiday-note">
+            休診日：木曜日・日曜日・祝日
+          </div>
+
+          <div class="reservation-banner">
+            <div class="reservation-banner-text">
+              <strong>当院は「予約優先制」で診療を行っております</strong>
+              <p>お電話にてご予約の上、ご来院ください。発熱・風邪症状の方は直接来院せず、当日電話にてご予約をお願いします。</p>
+            </div>
+            <div class="reservation-banner-tel">
+              <a href="tel:0775678111">☎ 077-567-8111</a>
+              <span>診療時間内にお電話ください</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===========================
+         アクセス
+    =========================== -->
+    <section class="section" id="access" aria-labelledby="access-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Access</span>
+          <h2 class="section-title" id="access-heading">アクセス</h2>
+        </div>
+
+        <div class="access-grid">
+          <!-- 地図プレースホルダー -->
+          <div>
+            <div class="access-map-placeholder" aria-label="地図（イメージ）">
+              <div class="access-map-placeholder-text">
+                <strong>おかだ内科クリニック</strong><br>
+                〒525-0071<br>
+                滋賀県草津市南笠東4丁目5-30<br>
+                <br>
+                [ 地図プレースホルダー ]
+              </div>
+              <a href="https://goo.gl/maps/Gb7Mv5rod6gXcGFG6" target="_blank" rel="noopener" class="access-map-link">
+                Google マップで開く →
+              </a>
+            </div>
+          </div>
+
+          <!-- アクセス情報 -->
+          <div class="access-info">
+            <div class="access-info-item">
+              <div class="access-info-icon" aria-hidden="true">📍</div>
+              <dl class="access-info-body">
+                <dt>住 所</dt>
+                <dd>
+                  〒525-0071<br>
+                  滋賀県草津市南笠東4丁目5-30
+                </dd>
+              </dl>
+            </div>
+
+            <div class="access-info-item">
+              <div class="access-info-icon" aria-hidden="true">☎</div>
+              <dl class="access-info-body">
+                <dt>電 話</dt>
+                <dd>
+                  <a href="tel:0775678111" style="font-size: 20px; font-weight: 900; color: var(--navy);">
+                    077-567-8111
+                  </a>
+                </dd>
+              </dl>
+            </div>
+
+            <div class="access-info-item">
+              <div class="access-info-icon" aria-hidden="true">🚌</div>
+              <dl class="access-info-body">
+                <dt>バスをご利用の場合</dt>
+                <dd>
+                  まめバス「草津駅医大線」乗車<br>
+                  → バス停「<strong>南笠東小学校</strong>」下車すぐ
+                </dd>
+              </dl>
+            </div>
+
+            <div class="access-info-item">
+              <div class="access-info-icon" aria-hidden="true">🅿</div>
+              <dl class="access-info-body">
+                <dt>駐車場</dt>
+                <dd>
+                  専用駐車場あり（合計12台）
+                  <div class="parking-info">
+                    <ul>
+                      <li>第1駐車場（クリニック横）…6台</li>
+                      <li>第2駐車場（徒歩1分）…6台</li>
+                    </ul>
+                  </div>
+                </dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===========================
+         お問い合わせCTA
+    =========================== -->
+    <section class="cta-section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <h2 class="cta-title" id="contact-heading">お気軽にご相談ください</h2>
+        <p class="cta-desc">
+          糖尿病・生活習慣病・一般内科のことなら、おかだ内科クリニックへ。<br>
+          まずはお電話でご予約ください。
+        </p>
+
+        <a href="tel:0775678111" class="cta-tel-block">
+          <span class="cta-tel-label">お電話でのご予約・お問い合わせ</span>
+          <span class="cta-tel-number">077-567-8111</span>
+          <span class="cta-tel-hours">
+            【診療時間】午前 8:30〜12:00 ／ 夕診 17:00〜19:00（月・水・金）<br>
+            【休診日】木曜・日曜・祝日
+          </span>
+        </a>
+
+        <p class="cta-note">※発熱・風邪症状の方は直接来院せず、当日電話にてご予約をお願いします。</p>
+
+        <a href="#" class="cta-form-btn" onclick="alert('お問い合わせフォームへの導線（実装時に設定）'); return false;">
+          ✉ お問い合わせフォームへ
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===========================
+       フッター
+  =========================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <!-- クリニック情報 -->
+        <div>
+          <div class="footer-logo">おかだ<span>内科</span>クリニック</div>
+          <p class="footer-tagline">糖尿病専門医 ・ 総合内科専門医</p>
+          <address class="footer-address" style="font-style: normal;">
+            〒525-0071<br>
+            滋賀県草津市南笠東4丁目5-30<br>
+            TEL: 077-567-8111
+          </address>
+        </div>
+
+        <!-- ナビ -->
+        <nav class="footer-nav" aria-label="フッターナビゲーション">
+          <h4>サイトマップ</h4>
+          <ul>
+            <li><a href="#">ホーム</a></li>
+            <li><a href="#medical">診療案内</a></li>
+            <li><a href="#doctor">医師紹介</a></li>
+            <li><a href="#schedule">診療時間</a></li>
+            <li><a href="#access">アクセス</a></li>
+            <li><a href="#contact">お問い合わせ</a></li>
+          </ul>
+        </nav>
+
+        <!-- 連絡先 -->
+        <div class="footer-contact">
+          <h4>お電話でのご予約</h4>
+          <div class="footer-tel">
+            <a href="tel:0775678111" style="color: inherit;">077-567-8111</a>
+          </div>
+          <p class="footer-hours">
+            【午前】8:30〜12:00（月〜土）<br>
+            【夕診】17:00〜19:00（月・水・金）<br>
+            【休診】木曜・日曜・祝日
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Copyright &copy; OKADA NAIKA CLINIC All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ページトップへ戻るボタン -->
+  <a href="#" id="pageTop" aria-label="ページトップへ戻る" style="
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 48px;
+    height: 48px;
+    background: var(--navy);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.2s;
+    z-index: 800;
+    text-decoration: none;
+  ">↑</a>
+
+  <script>
+    // ハンバーガーメニュー
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburgerBtn.addEventListener('click', function () {
+      const isOpen = mobileMenu.classList.toggle('open');
+      hamburgerBtn.classList.toggle('open', isOpen);
+      hamburgerBtn.setAttribute('aria-expanded', isOpen.toString());
+      hamburgerBtn.setAttribute('aria-label', isOpen ? 'メニューを閉じる' : 'メニューを開く');
+    });
+
+    function closeMenu() {
+      mobileMenu.classList.remove('open');
+      hamburgerBtn.classList.remove('open');
+      hamburgerBtn.setAttribute('aria-expanded', 'false');
+      hamburgerBtn.setAttribute('aria-label', 'メニューを開く');
+    }
+
+    // ページトップボタン
+    const pageTopBtn = document.getElementById('pageTop');
+
+    window.addEventListener('scroll', function () {
+      if (window.scrollY > 300) {
+        pageTopBtn.style.opacity = '1';
+        pageTopBtn.style.transform = 'translateY(0)';
+      } else {
+        pageTopBtn.style.opacity = '0';
+        pageTopBtn.style.transform = 'translateY(8px)';
+      }
+    });
+
+    // スムーズスクロール（ハンバーガーメニューのリンク）
+    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href === '#') return;
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          const headerHeight = document.querySelector('.site-header').offsetHeight;
+          const targetTop = target.getBoundingClientRect().top + window.scrollY - headerHeight - 8;
+          window.scrollTo({ top: targetTop, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // スクロール時のヘッダーシャドウ強調
+    const siteHeader = document.querySelector('.site-header');
+    window.addEventListener('scroll', function () {
+      if (window.scrollY > 10) {
+        siteHeader.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
+      } else {
+        siteHeader.style.boxShadow = '0 2px 8px rgba(0,0,0,0.1)';
+      }
+    });
+  </script>
+</body>
+</html>
