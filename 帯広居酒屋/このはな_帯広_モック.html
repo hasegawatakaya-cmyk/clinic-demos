@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>このはな 帯広駅前店 | 完全個室居酒屋</title>
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans JP", "Hiragino Kaku Gothic Pro", "Meiryo", sans-serif;
+      background-color: #1a1410;
+      color: #f0ece4;
+      line-height: 1.7;
+      font-size: 16px;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ===== MOCK NOTICE ===== */
+    .mock-notice {
+      background: #2c2520;
+      border-bottom: 1px solid #3d3028;
+      text-align: center;
+      padding: 6px 16px;
+      font-size: 11px;
+      color: #a89880;
+      letter-spacing: 0.03em;
+    }
+
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --bg-dark: #1a1410;
+      --bg-mid: #221c17;
+      --bg-card: #2c2520;
+      --bg-card2: #332a22;
+      --accent-gold: #c9a84c;
+      --accent-sakura: #e8a0a0;
+      --accent-gold-light: #e0c070;
+      --text-main: #f0ece4;
+      --text-sub: #c8b89a;
+      --text-muted: #8a7a6a;
+      --border: #3d3028;
+      --border-gold: rgba(201,168,76,0.3);
+    }
+
+    /* ===== SECTION COMMON ===== */
+    section { padding: 80px 0; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .section-title {
+      font-size: clamp(24px, 4vw, 38px);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+    .section-title span { color: var(--accent-gold); }
+    .section-desc {
+      font-size: 15px;
+      color: var(--text-sub);
+      max-width: 600px;
+      line-height: 1.8;
+    }
+    .divider {
+      width: 48px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-gold), transparent);
+      margin: 20px 0 40px;
+    }
+
+    /* ===== IMAGE PLACEHOLDER ===== */
+    .img-placeholder {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.5);
+      font-size: 13px;
+      text-align: center;
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .img-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: inherit;
+      opacity: 0.15;
+    }
+    .img-placeholder .ph-icon {
+      font-size: 28px;
+      opacity: 0.6;
+      position: relative;
+      z-index: 1;
+    }
+    .img-placeholder .ph-label {
+      position: relative;
+      z-index: 1;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== HEADER ===== */
+    #header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(26,20,16,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s;
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .logo-main {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: 0.05em;
+    }
+    .logo-main span { color: var(--accent-gold); }
+    .logo-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px;
+      color: var(--text-sub);
+      letter-spacing: 0.08em;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--accent-gold); }
+    .header-tel {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent-gold);
+      white-space: nowrap;
+    }
+    .header-tel .tel-icon { font-size: 14px; }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 6px;
+    }
+    .hamburger span {
+      display: block;
+      width: 100%;
+      height: 1.5px;
+      background: var(--text-sub);
+      transition: all 0.3s;
+    }
+
+    /* Mobile nav overlay */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(26,20,16,0.98);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-size: 20px;
+      color: var(--text-main);
+      letter-spacing: 0.1em;
+    }
+    .mobile-nav a:hover { color: var(--accent-gold); }
+    .mobile-nav-close {
+      position: absolute;
+      top: 20px; right: 24px;
+      font-size: 28px;
+      color: var(--text-sub);
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 68px;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg,
+        #0d0a08 0%,
+        #1a1008 20%,
+        #2a1a0a 40%,
+        #1a1410 60%,
+        #0f0c0a 100%
+      );
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 70%, rgba(232,160,160,0.05) 0%, transparent 60%);
+    }
+    /* Decorative lantern shapes */
+    .hero-deco {
+      position: absolute;
+      right: 8%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: min(45%, 480px);
+      aspect-ratio: 3/4;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .hero-deco-inner {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(160deg,
+        #3d2e1a 0%,
+        #2a1e10 30%,
+        #1a1208 60%,
+        #2c2010 100%
+      );
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border: 1px solid rgba(201,168,76,0.2);
+      position: relative;
+    }
+    .hero-deco-inner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 30px,
+          rgba(201,168,76,0.03) 30px,
+          rgba(201,168,76,0.03) 31px
+        );
+    }
+    .hero-deco-text {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      color: rgba(201,168,76,0.4);
+      font-size: 13px;
+      letter-spacing: 0.1em;
+    }
+    .hero-deco-jp {
+      font-size: 48px;
+      color: rgba(201,168,76,0.15);
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      writing-mode: vertical-rl;
+      line-height: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 60px 24px;
+      width: 100%;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--accent-gold);
+      padding: 6px 16px;
+      border-radius: 2px;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--accent-gold);
+      margin-bottom: 28px;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--accent-gold);
+      border-radius: 50%;
+    }
+    .hero-title {
+      font-size: clamp(32px, 6vw, 64px);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+    .hero-title .line2 {
+      color: var(--accent-gold);
+      display: block;
+    }
+    .hero-subtitle {
+      font-size: clamp(14px, 2vw, 18px);
+      color: var(--text-sub);
+      margin-bottom: 40px;
+      max-width: 480px;
+      line-height: 1.8;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 56px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--accent-gold), #a8863a);
+      color: #1a1410;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 16px 32px;
+      border-radius: 2px;
+      letter-spacing: 0.08em;
+      transition: opacity 0.2s, transform 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--text-main);
+      font-weight: 500;
+      font-size: 15px;
+      padding: 15px 32px;
+      border-radius: 2px;
+      border: 1px solid rgba(240,236,228,0.3);
+      letter-spacing: 0.08em;
+      transition: border-color 0.2s, color 0.2s;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+    .hero-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .hero-stat-num {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--accent-gold);
+      line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+    }
+
+    /* ===== FEATURE / KODAWARI ===== */
+    #kodawari {
+      background: var(--bg-mid);
+      position: relative;
+      overflow: hidden;
+    }
+    #kodawari::before {
+      content: 'このはな';
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      font-size: 160px;
+      font-weight: 900;
+      color: rgba(201,168,76,0.03);
+      letter-spacing: -0.05em;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .kodawari-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .kodawari-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--accent-gold);
+      padding: 32px 28px;
+      position: relative;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .kodawari-card:hover { transform: translateY(-4px); border-color: var(--accent-gold); }
+    .kodawari-num {
+      font-size: 48px;
+      font-weight: 900;
+      color: rgba(201,168,76,0.12);
+      line-height: 1;
+      margin-bottom: 16px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kodawari-icon {
+      font-size: 32px;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .kodawari-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .kodawari-card p {
+      font-size: 14px;
+      color: var(--text-sub);
+      line-height: 1.8;
+    }
+
+    /* ===== MENU ===== */
+    #menu { background: var(--bg-dark); }
+    .menu-tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 40px;
+      overflow-x: auto;
+    }
+    .menu-tab {
+      padding: 12px 24px;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: color 0.2s, border-color 0.2s;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+    }
+    .menu-tab.active {
+      color: var(--accent-gold);
+      border-bottom-color: var(--accent-gold);
+    }
+    .menu-tab:hover { color: var(--text-main); }
+    .menu-panel { display: none; }
+    .menu-panel.active { display: block; }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .menu-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: transform 0.2s;
+    }
+    .menu-card:hover { transform: translateY(-3px); }
+    .menu-card-img {
+      height: 180px;
+    }
+    .menu-card-body { padding: 20px; }
+    .menu-card-tag {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      color: var(--accent-sakura);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .menu-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .menu-card p {
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+    .menu-price {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent-gold);
+    }
+    .menu-price span { font-size: 12px; font-weight: 400; color: var(--text-muted); }
+
+    /* Course table */
+    .course-table-wrap { overflow-x: auto; }
+    .course-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .course-table th {
+      background: var(--bg-card2);
+      color: var(--accent-gold);
+      padding: 14px 16px;
+      text-align: left;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .course-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-sub);
+      vertical-align: top;
+    }
+    .course-table tr:hover td { background: rgba(201,168,76,0.04); }
+    .course-table .price-cell {
+      color: var(--accent-gold);
+      font-weight: 700;
+      font-size: 16px;
+      white-space: nowrap;
+    }
+    .course-table .name-cell {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+    .badge-nomihoudai {
+      display: inline-block;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.3);
+      color: var(--accent-gold);
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 2px;
+      letter-spacing: 0.1em;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    /* ===== PRIVATE ROOMS ===== */
+    #rooms { background: var(--bg-mid); }
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .room-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      position: relative;
+    }
+    .room-card-img { height: 200px; }
+    .room-card-body { padding: 24px; }
+    .room-card-type {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent-gold), #a8863a);
+      color: #1a1410;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 10px;
+      letter-spacing: 0.15em;
+      margin-bottom: 12px;
+    }
+    .room-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+    .room-card p {
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    .room-capacity {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+    .room-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .room-feature-tag {
+      font-size: 11px;
+      padding: 3px 10px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 2px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== HOURS / PRICE ===== */
+    #hours { background: var(--bg-dark); }
+    .hours-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 48px;
+    }
+    .info-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 32px;
+    }
+    .info-block h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-gold);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .info-table tr { border-bottom: 1px solid var(--border); }
+    .info-table tr:last-child { border-bottom: none; }
+    .info-table th {
+      padding: 12px 0;
+      text-align: left;
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      width: 40%;
+      vertical-align: top;
+      font-weight: 500;
+    }
+    .info-table td {
+      padding: 12px 0;
+      font-size: 14px;
+      color: var(--text-sub);
+      line-height: 1.7;
+    }
+    .info-table td strong { color: var(--text-main); }
+
+    /* ===== ACCESS ===== */
+    #access { background: var(--bg-mid); }
+    .access-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 48px;
+      align-items: start;
+    }
+    .map-placeholder {
+      height: 320px;
+      background: linear-gradient(135deg, #1a2030 0%, #0d1520 50%, #1a2030 100%);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .map-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255,255,255,0.02) 40px, rgba(255,255,255,0.02) 41px),
+        repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,255,255,0.02) 40px, rgba(255,255,255,0.02) 41px);
+    }
+    .map-pin {
+      font-size: 40px;
+      position: relative;
+      z-index: 1;
+    }
+    .map-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      position: relative;
+      z-index: 1;
+    }
+    .map-address {
+      font-size: 12px;
+      color: rgba(201,168,76,0.6);
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      line-height: 1.6;
+    }
+    .access-info { display: flex; flex-direction: column; gap: 20px; }
+    .access-item {
+      display: flex;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .access-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .access-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .access-item-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+    .access-item-value {
+      font-size: 15px;
+      color: var(--text-main);
+      font-weight: 500;
+      line-height: 1.5;
+    }
+    .access-item-sub {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    /* ===== CTA SECTION ===== */
+    #cta {
+      background: linear-gradient(135deg, #1a1008 0%, #2a1a08 50%, #1a1410 100%);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    #cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(201,168,76,0.07) 0%, transparent 70%);
+    }
+    .cta-content { position: relative; z-index: 1; }
+    .cta-tel {
+      font-size: clamp(32px, 6vw, 56px);
+      font-weight: 900;
+      color: var(--accent-gold);
+      letter-spacing: 0.05em;
+      margin: 24px 0 8px;
+      display: block;
+    }
+    .cta-tel-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+    .cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+      margin-top: 16px;
+    }
+    .btn-cta-web {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--accent-gold), #a8863a);
+      color: #1a1410;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 18px 40px;
+      border-radius: 2px;
+      letter-spacing: 0.08em;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .btn-cta-web:hover { opacity: 0.9; transform: translateY(-2px); }
+    .btn-cta-tel {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 16px;
+      padding: 17px 40px;
+      border-radius: 2px;
+      border: 1px solid rgba(240,236,228,0.3);
+      letter-spacing: 0.08em;
+      transition: border-color 0.2s;
+    }
+    .btn-cta-tel:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
+    .cta-note {
+      margin-top: 24px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #0f0c0a;
+      border-top: 1px solid var(--border);
+      padding: 48px 0 24px;
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .footer-logo-main {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+    .footer-logo-main span { color: var(--accent-gold); }
+    .footer-logo-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.15em;
+      margin-bottom: 16px;
+    }
+    .footer-tagline {
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.8;
+    }
+    .footer-col h4 {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--accent-gold);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+    .footer-col ul li a {
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--text-main); }
+    .footer-address {
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.9;
+    }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .footer-copy {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== SCROLL INDICATOR ===== */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--accent-gold), transparent);
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .header-tel { display: none; }
+      .hamburger { display: flex; }
+      .hero-deco { display: none; }
+      .kodawari-grid { grid-template-columns: 1fr; }
+      .hours-grid { grid-template-columns: 1fr; }
+      .access-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 60px 0; }
+      .rooms-grid { grid-template-columns: 1fr; }
+      .hero-cta { flex-direction: column; }
+      .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+      .cta-buttons { flex-direction: column; align-items: center; }
+      .btn-cta-web, .btn-cta-tel { width: 100%; max-width: 360px; justify-content: center; }
+      .hero-stats { gap: 20px; }
+    }
+    @media (max-width: 375px) {
+      .container { padding: 0 16px; }
+      .header-inner { padding: 0 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== MOCK NOTICE ===== -->
+<div class="mock-notice">
+  ※ これは改善イメージ（モック）です。写真はイメージ（CSSプレースホルダー）、文章は公開情報に基づく仮テキストです。実際の店舗情報と異なる場合があります。
+</div>
+
+<!-- ===== MOBILE NAV ===== -->
+<nav class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" id="mobileNavClose" aria-label="閉じる">✕</button>
+  <a href="#kodawari" onclick="closeMobileNav()">こだわり</a>
+  <a href="#menu" onclick="closeMobileNav()">メニュー</a>
+  <a href="#rooms" onclick="closeMobileNav()">個室・席</a>
+  <a href="#hours" onclick="closeMobileNav()">営業時間</a>
+  <a href="#access" onclick="closeMobileNav()">アクセス</a>
+  <a href="#cta" onclick="closeMobileNav()" style="color: #c9a84c; font-weight: 700;">ご予約</a>
+</nav>
+
+<!-- ===== HEADER ===== -->
+<header id="header">
+  <div class="header-inner">
+    <a href="#hero" class="logo">
+      <span class="logo-main"><span>このはな</span></span>
+      <span class="logo-sub">Konohana Obihiro Ekimae</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#kodawari">こだわり</a></li>
+      <li><a href="#menu">メニュー</a></li>
+      <li><a href="#rooms">個室・席</a></li>
+      <li><a href="#hours">営業時間</a></li>
+      <li><a href="#access">アクセス</a></li>
+    </ul>
+    <a href="tel:0505459-6215" class="header-tel">
+      <span class="tel-icon">&#9990;</span>
+      050-5459-6215
+    </a>
+    <button class="hamburger" id="hamburgerBtn" aria-label="メニューを開く">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-deco">
+    <div class="hero-deco-inner">
+      <div class="hero-deco-jp">このはな</div>
+      <div class="hero-deco-text">
+        &#9675; 完全個室居酒屋 &#9675;<br>
+        <small style="font-size:11px; letter-spacing:0.15em;">PRIVATE ROOM IZAKAYA</small>
+      </div>
+    </div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">完全個室完備 &#8212; 帯広駅前</div>
+    <h1 class="hero-title">
+      十勝の恵みを、<br>
+      <span class="line2">大人の個室で。</span>
+    </h1>
+    <p class="hero-subtitle">
+      料理長考案の創作料理と市場直送の鮮魚。<br>
+      北海道・十勝が誇る食材を、完全個室の落ち着いた空間でご堪能ください。
+    </p>
+    <div class="hero-cta">
+      <a href="#cta" class="btn-primary">
+        &#9670; ご予約はこちら
+      </a>
+      <a href="#menu" class="btn-secondary">
+        &#9671; メニューを見る
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num">122</span>
+        <span class="hero-stat-label">総席数</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">60</span>
+        <span class="hero-stat-label">最大宴会人数</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">8</span>
+        <span class="hero-stat-label">コース種類</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">年中</span>
+        <span class="hero-stat-label">無休営業</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ===== KODAWARI ===== -->
+<section id="kodawari">
+  <div class="container">
+    <span class="section-label">Our Commitment</span>
+    <h2 class="section-title">このはなの<span>こだわり</span></h2>
+    <div class="divider"></div>
+    <p class="section-desc">
+      帯広・十勝の豊かな食材と、料理長が磨き続ける技。<br>
+      完全個室の上質な空間で、特別なひとときをお届けします。
+    </p>
+    <div class="kodawari-grid">
+      <div class="kodawari-card">
+        <div class="kodawari-num">01</div>
+        <span class="kodawari-icon">&#127869;</span>
+        <h3>十勝食材への<br>こだわり</h3>
+        <p>
+          「桃花豚」「男爵いも」「ラム肉」など、北海道・十勝が誇る厳選食材を使用。
+          料理長考案の創作料理で、素材本来の旨みを最大限に引き出します。
+          市場直送の鮮魚も毎日仕入れ、鮮度抜群の一皿をご提供します。
+        </p>
+      </div>
+      <div class="kodawari-card">
+        <div class="kodawari-num">02</div>
+        <span class="kodawari-icon">&#127968;</span>
+        <h3>完全個室の<br>上質な空間</h3>
+        <p>
+          ゆったりとした完全個室を多数完備。2名様のデートから最大60名様の宴会まで、
+          あらゆるシーンに対応します。和モダンを基調とした落ち着いた空間で、
+          周りを気にせずお食事をお楽しみいただけます。
+        </p>
+      </div>
+      <div class="kodawari-card">
+        <div class="kodawari-num">03</div>
+        <span class="kodawari-icon">&#127862;</span>
+        <h3>店長厳選の<br>地酒・ドリンク</h3>
+        <p>
+          日本酒・焼酎・カクテル・ワインを豊富に取り揃え。
+          店長が厳選した北海道の地酒や全国の銘柄をご用意しています。
+          コースじゃなくてもアラカルトで飲み放題が可能です。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MENU ===== -->
+<section id="menu">
+  <div class="container">
+    <span class="section-label">Menu</span>
+    <h2 class="section-title">おすすめ<span>メニュー</span></h2>
+    <div class="divider"></div>
+    <p class="section-desc">
+      十勝の食材を活かした創作料理から、市場直送の鮮魚、充実の宴会コースまで。
+    </p>
+
+    <div class="menu-tabs">
+      <button class="menu-tab active" onclick="switchTab(event, 'tab-osusume')">おすすめ一品</button>
+      <button class="menu-tab" onclick="switchTab(event, 'tab-course')">宴会コース</button>
+    </div>
+
+    <!-- おすすめ一品 -->
+    <div class="menu-panel active" id="tab-osusume">
+      <div class="menu-grid">
+
+        <div class="menu-card">
+          <div class="menu-card-img img-placeholder" style="background: linear-gradient(135deg, #3d2010 0%, #2a1a08 50%, #1a1005 100%);">
+            <span class="ph-icon">&#127859;</span>
+            <span class="ph-label">カマンベールチーズ鉄板焼き<br>イメージ</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-tag">人気 No.1</div>
+            <h3>とろ～りカマンベールチーズの鉄板焼き ～メイプルナッツ～</h3>
+            <p>チーズ×メイプル×ナッツの三位一体が鉄板の上で旨味を発揮。お酒に良く合う逸品です。</p>
+            <div class="menu-price">858<span>円（税込）</span></div>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div class="menu-card-img img-placeholder" style="background: linear-gradient(135deg, #1a2030 0%, #0d1a28 50%, #0a1520 100%);">
+            <span class="ph-icon">&#127841;</span>
+            <span class="ph-label">市場直送 鮮魚盛り合わせ<br>イメージ</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-tag">鮮魚</div>
+            <h3>市場直送 鮮魚の刺身盛り合わせ</h3>
+            <p>毎日仕入れる新鮮な魚介類を豪快に盛り付け。北海道の海の幸をそのままお届けします。</p>
+            <div class="menu-price">時価</div>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div class="menu-card-img img-placeholder" style="background: linear-gradient(135deg, #2a1a10 0%, #3d2010 50%, #2a1808 100%);">
+            <span class="ph-icon">&#127830;</span>
+            <span class="ph-label">桃花豚 料理<br>イメージ</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-tag">十勝食材</div>
+            <h3>桃花豚の創作料理</h3>
+            <p>北海道が誇るブランド豚「桃花豚」を使用した料理長こだわりの一品。素材の旨みを最大限に引き出します。</p>
+            <div class="menu-price">要確認</div>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div class="menu-card-img img-placeholder" style="background: linear-gradient(135deg, #1a1a2a 0%, #101020 50%, #1a1a30 100%);">
+            <span class="ph-icon">&#127866;</span>
+            <span class="ph-label">もつ鍋<br>イメージ</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-tag">鍋</div>
+            <h3>当店自慢！極上のもつ鍋</h3>
+            <p>コクのあるスープに新鮮なもつが絡み合う、当店自慢の一品。〆まで飽きずにお楽しみいただけます。</p>
+            <div class="menu-price">コース内提供</div>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div class="menu-card-img img-placeholder" style="background: linear-gradient(135deg, #2a2010 0%, #1a1808 50%, #2a2010 100%);">
+            <span class="ph-icon">&#127859;</span>
+            <span class="ph-label">熟成ローストポーク<br>イメージ</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-tag">肉料理</div>
+            <h3>熟成ローストポーク</h3>
+            <p>じっくり低温調理で仕上げた熟成ローストポーク。しっとりとした食感と深い旨みが特徴です。</p>
+            <div class="menu-price">コース内提供</div>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div class="menu-card-img img-placeholder" style="background: linear-gradient(135deg, #1a1010 0%, #2a1010 50%, #1a1010 100%);">
+            <span class="ph-icon">&#127843;</span>
+            <span class="ph-label">牛紅肉の漬け丼<br>イメージ</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-tag">〆料理</div>
+            <h3>牛紅肉の漬け丼</h3>
+            <p>宴会の〆にぴったり。厳選した牛肉をタレに漬け込み、ご飯の上に豪快に盛り付けた一品。</p>
+            <div class="menu-price">コース内提供</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 宴会コース -->
+    <div class="menu-panel" id="tab-course">
+      <div class="course-table-wrap">
+        <table class="course-table">
+          <thead>
+            <tr>
+              <th>コース名</th>
+              <th>料金（税込）</th>
+              <th>品数</th>
+              <th>人数</th>
+              <th>特徴</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="name-cell">
+                【平日限定定番コース】<br>
+                <small style="color:var(--text-muted); font-size:12px;">熟成ローストポークと牛紅肉の漬け丼付き</small>
+                <span class="badge-nomihoudai">2時間飲み放題</span>
+              </td>
+              <td class="price-cell">3,500円</td>
+              <td>6品</td>
+              <td>3名〜</td>
+              <td style="font-size:13px;">平日限定。定番の人気コース</td>
+            </tr>
+            <tr>
+              <td class="name-cell">
+                【平日限定お手軽コース】<br>
+                <small style="color:var(--text-muted); font-size:12px;">当店自慢！極上のもつ鍋付き</small>
+                <span class="badge-nomihoudai">2時間飲み放題</span>
+              </td>
+              <td class="price-cell">3,500円</td>
+              <td>6品</td>
+              <td>3名〜</td>
+              <td style="font-size:13px;">平日限定。もつ鍋が自慢</td>
+            </tr>
+            <tr>
+              <td class="name-cell">
+                【吟味コース】<br>
+                <small style="color:var(--text-muted); font-size:12px;">彩りちらし寿司に自家製チキン南蛮</small>
+                <span class="badge-nomihoudai">2時間飲み放題</span>
+              </td>
+              <td class="price-cell">4,000円</td>
+              <td>7品</td>
+              <td>3名〜</td>
+              <td style="font-size:13px;">彩り豊かな吟味の一品</td>
+            </tr>
+            <tr>
+              <td class="name-cell">
+                【夏彩和華コース】<br>
+                <small style="color:var(--text-muted); font-size:12px;">鮮魚二種盛りに夏の旨辛！麻辣鍋</small>
+                <span class="badge-nomihoudai">2時間飲み放題</span>
+              </td>
+              <td class="price-cell">4,000円</td>
+              <td>7品</td>
+              <td>3名〜</td>
+              <td style="font-size:13px;">季節の鮮魚と麻辣鍋</td>
+            </tr>
+            <tr>
+              <td class="name-cell">
+                【魚三昧コース】<br>
+                <small style="color:var(--text-muted); font-size:12px;">市場直送の海鮮を様々な調理法で</small>
+                <span class="badge-nomihoudai">2時間飲み放題</span>
+              </td>
+              <td class="price-cell">4,500円</td>
+              <td>8品</td>
+              <td>3名〜</td>
+              <td style="font-size:13px;">海鮮好きにおすすめ</td>
+            </tr>
+            <tr>
+              <td class="name-cell">
+                【肉三昧コース】<br>
+                <small style="color:var(--text-muted); font-size:12px;">豪快に炙った肉、低温調理の肉</small>
+                <span class="badge-nomihoudai">2時間飲み放題</span>
+              </td>
+              <td class="price-cell">4,500円</td>
+              <td>8品</td>
+              <td>3名〜</td>
+              <td style="font-size:13px;">肉好きにおすすめ</td>
+            </tr>
+            <tr>
+              <td class="name-cell">
+                【満喫コース】<br>
+                <small style="color:var(--text-muted); font-size:12px;">帯広グルメを満喫！地域限定の特別コース</small>
+                <span class="badge-nomihoudai">2時間飲み放題</span>
+              </td>
+              <td class="price-cell">5,000円</td>
+              <td>8品</td>
+              <td>2〜70名</td>
+              <td style="font-size:13px;">大人数の宴会に最適</td>
+            </tr>
+            <tr>
+              <td class="name-cell">
+                【ご馳走コース】<br>
+                <small style="color:var(--text-muted); font-size:12px;">刺身三種・サーモンレアカツ・鰻玉丼など</small>
+                <span class="badge-nomihoudai">3時間飲み放題</span>
+              </td>
+              <td class="price-cell">6,000円</td>
+              <td>8品</td>
+              <td>3名〜</td>
+              <td style="font-size:13px;">接待・特別な席に</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:16px; font-size:12px; color:var(--text-muted);">
+        &#9670; 8名様以上のご予約で、幹事様1名分のコース代金が無料になります。<br>
+        &#9670; 誕生日・記念日・歓送迎会にはメッセージ入りAnniversaryプレートをご用意します（要事前連絡）。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ROOMS ===== -->
+<section id="rooms">
+  <div class="container">
+    <span class="section-label">Private Rooms</span>
+    <h2 class="section-title">個室・<span>お席のご案内</span></h2>
+    <div class="divider"></div>
+    <p class="section-desc">
+      2名様のご利用から最大60名様の宴会まで、多彩な個室・お席をご用意しています。
+      接待・女子会・誕生日・歓送迎会など、あらゆるシーンに対応します。
+    </p>
+    <div class="rooms-grid">
+
+      <div class="room-card">
+        <div class="room-card-img img-placeholder" style="background: linear-gradient(160deg, #2a1a0a 0%, #1a1008 60%, #2c1e10 100%);">
+          <span class="ph-icon">&#127968;</span>
+          <span class="ph-label">完全個室 イメージ</span>
+        </div>
+        <div class="room-card-body">
+          <span class="room-card-type">完全個室</span>
+          <h3>完全個室席</h3>
+          <p>周りを気にせずゆったりとお過ごしいただける完全個室。デート・接待・記念日など特別なシーンに最適です。</p>
+          <div class="room-capacity">&#9670; 2名〜8名様</div>
+          <div class="room-features">
+            <span class="room-feature-tag">接待対応</span>
+            <span class="room-feature-tag">記念日</span>
+            <span class="room-feature-tag">女子会</span>
+            <span class="room-feature-tag">デート</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="room-card">
+        <div class="room-card-img img-placeholder" style="background: linear-gradient(160deg, #1a1a0a 0%, #0d1008 60%, #1a1a10 100%);">
+          <span class="ph-icon">&#127867;</span>
+          <span class="ph-label">掘りごたつ個室 イメージ</span>
+        </div>
+        <div class="room-card-body">
+          <span class="room-card-type">掘りごたつ</span>
+          <h3>掘りごたつ個室</h3>
+          <p>和の趣あふれる掘りごたつ席。足を伸ばしてゆったりとお食事いただけます。グループでの飲み会にも最適です。</p>
+          <div class="room-capacity">&#9670; 4名〜12名様</div>
+          <div class="room-features">
+            <span class="room-feature-tag">グループ</span>
+            <span class="room-feature-tag">飲み会</span>
+            <span class="room-feature-tag">和の雰囲気</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="room-card">
+        <div class="room-card-img img-placeholder" style="background: linear-gradient(160deg, #1a1020 0%, #0d0818 60%, #1a1020 100%);">
+          <span class="ph-icon">&#127881;</span>
+          <span class="ph-label">宴会フロア イメージ</span>
+        </div>
+        <div class="room-card-body">
+          <span class="room-card-type">大宴会場</span>
+          <h3>団体・宴会フロア</h3>
+          <p>最大60名様まで対応可能な大宴会場。歓送迎会・忘年会・新年会など大人数のご宴会に最適です。貸切も承ります。</p>
+          <div class="room-capacity">&#9670; 最大60名様</div>
+          <div class="room-features">
+            <span class="room-feature-tag">歓送迎会</span>
+            <span class="room-feature-tag">忘年会</span>
+            <span class="room-feature-tag">貸切可</span>
+            <span class="room-feature-tag">昼宴会</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="margin-top: 40px; background: var(--bg-card); border: 1px solid var(--border-gold); padding: 24px 28px; display: flex; align-items: flex-start; gap: 16px;">
+      <span style="font-size: 24px; flex-shrink: 0;">&#9888;</span>
+      <div>
+        <p style="font-size: 14px; color: var(--text-sub); line-height: 1.8;">
+          <strong style="color: var(--accent-gold);">総席数 122席 &#8226; 完全個室完備 &#8226; 貸切対応可</strong><br>
+          お席のご要望・人数・ご利用シーンに合わせて最適なお席をご案内いたします。
+          お気軽にお電話またはWebよりご予約ください。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOURS ===== -->
+<section id="hours">
+  <div class="container">
+    <span class="section-label">Hours &amp; Info</span>
+    <h2 class="section-title">営業時間・<span>ご利用案内</span></h2>
+    <div class="divider"></div>
+    <div class="hours-grid">
+      <div class="info-block">
+        <h3>営業時間</h3>
+        <table class="info-table">
+          <tr>
+            <th>営業時間</th>
+            <td><strong>17:00 〜 翌0:00</strong></td>
+          </tr>
+          <tr>
+            <th>料理 L.O.</th>
+            <td>23:00</td>
+          </tr>
+          <tr>
+            <th>ドリンク L.O.</th>
+            <td>23:30</td>
+          </tr>
+          <tr>
+            <th>定休日</th>
+            <td><strong>年中無休</strong>（月〜日・祝日・祝前日）</td>
+          </tr>
+        </table>
+      </div>
+      <div class="info-block">
+        <h3>料金・お支払い</h3>
+        <table class="info-table">
+          <tr>
+            <th>平均予算（夜）</th>
+            <td><strong>3,001〜4,000円</strong></td>
+          </tr>
+          <tr>
+            <th>コース料金</th>
+            <td>3,500円〜6,000円（税込）</td>
+          </tr>
+          <tr>
+            <th>クレジットカード</th>
+            <td>VISA・Master・AMEX・JCB ほか</td>
+          </tr>
+          <tr>
+            <th>QRコード決済</th>
+            <td>PayPay・d払い・au PAY</td>
+          </tr>
+          <tr>
+            <th>電子マネー</th>
+            <td>利用不可</td>
+          </tr>
+        </table>
+      </div>
+      <div class="info-block">
+        <h3>各種サービス</h3>
+        <table class="info-table">
+          <tr>
+            <th>飲み放題</th>
+            <td><strong>あり</strong>（コース・アラカルト両対応）</td>
+          </tr>
+          <tr>
+            <th>幹事様特典</th>
+            <td>8名以上で1名分コース代無料</td>
+          </tr>
+          <tr>
+            <th>お祝い対応</th>
+            <td>Anniversaryプレート贈呈（要事前連絡）</td>
+          </tr>
+          <tr>
+            <th>貸切</th>
+            <td>可（要相談）</td>
+          </tr>
+          <tr>
+            <th>喫煙</th>
+            <td>全席喫煙可</td>
+          </tr>
+        </table>
+      </div>
+      <div class="info-block">
+        <h3>キャンセル規定</h3>
+        <table class="info-table">
+          <tr>
+            <th>コース予約</th>
+            <td>来店7日前0時以降：コース料金の100%（1名あたり）</td>
+          </tr>
+          <tr>
+            <th>席のみ予約</th>
+            <td>来店7日前0時以降：3,000円（1名あたり）</td>
+          </tr>
+          <tr>
+            <th>変更・取消</th>
+            <td>期限前までにご連絡ください</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ACCESS ===== -->
+<section id="access">
+  <div class="container">
+    <span class="section-label">Access</span>
+    <h2 class="section-title">アクセス・<span>店舗情報</span></h2>
+    <div class="divider"></div>
+    <div class="access-grid">
+      <div class="map-placeholder">
+        <div class="map-pin">&#128205;</div>
+        <div class="map-label">地図プレースホルダー</div>
+        <div class="map-address">
+          北海道帯広市西２条南１０丁目7-1 2F<br>
+          <small style="color:rgba(201,168,76,0.4);">Google Maps 埋め込み予定</small>
+        </div>
+      </div>
+      <div class="access-info">
+        <div class="access-item">
+          <div class="access-icon">&#127968;</div>
+          <div>
+            <div class="access-item-label">店舗名</div>
+            <div class="access-item-value">このはな 帯広駅前店</div>
+            <div class="access-item-sub">完全個室居酒屋</div>
+          </div>
+        </div>
+        <div class="access-item">
+          <div class="access-icon">&#128205;</div>
+          <div>
+            <div class="access-item-label">住所</div>
+            <div class="access-item-value">北海道帯広市西２条南１０丁目7-1 2F</div>
+          </div>
+        </div>
+        <div class="access-item">
+          <div class="access-icon">&#128652;</div>
+          <div>
+            <div class="access-item-label">最寄り駅</div>
+            <div class="access-item-value">JR根室本線 帯広駅 北口より</div>
+            <div class="access-item-sub" style="color: var(--accent-gold); font-weight: 700;">徒歩 約6分</div>
+          </div>
+        </div>
+        <div class="access-item">
+          <div class="access-icon">&#9990;</div>
+          <div>
+            <div class="access-item-label">電話番号</div>
+            <div class="access-item-value">
+              <a href="tel:0505459-6215" style="color: var(--accent-gold); font-weight: 700; font-size: 18px;">050-5459-6215</a>
+            </div>
+          </div>
+        </div>
+        <div class="access-item">
+          <div class="access-icon">&#128336;</div>
+          <div>
+            <div class="access-item-label">営業時間</div>
+            <div class="access-item-value">17:00 〜 翌0:00</div>
+            <div class="access-item-sub">年中無休（祝日・祝前日も営業）</div>
+          </div>
+        </div>
+        <div class="access-item">
+          <div class="access-icon">&#128663;</div>
+          <div>
+            <div class="access-item-label">駐車場</div>
+            <div class="access-item-value">なし</div>
+            <div class="access-item-sub">近隣のコインパーキングをご利用ください</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section id="cta">
+  <div class="container">
+    <div class="cta-content">
+      <span class="section-label" style="display:block; text-align:center;">Reservation</span>
+      <h2 class="section-title" style="text-align:center;">
+        ご予約・<span>お問い合わせ</span>
+      </h2>
+      <div class="divider" style="margin: 20px auto 32px;"></div>
+      <p style="text-align:center; color:var(--text-sub); font-size:15px; line-height:1.8; max-width:520px; margin:0 auto 8px;">
+        お電話またはWebからご予約いただけます。<br>
+        宴会・貸切のご相談もお気軽にどうぞ。
+      </p>
+      <a href="tel:0505459-6215" class="cta-tel">050-5459-6215</a>
+      <p class="cta-tel-note">受付時間：17:00〜翌0:00（年中無休）</p>
+      <div class="cta-buttons">
+        <a href="https://www.hotpepper.jp/strJ004005604/yoyaku/" target="_blank" class="btn-cta-web">
+          &#9670; Web予約はこちら（ホットペッパー）
+        </a>
+        <a href="tel:0505459-6215" class="btn-cta-tel">
+          &#9990; 電話で予約する
+        </a>
+      </div>
+      <p class="cta-note">
+        &#9670; 8名様以上のご予約で幹事様1名分のコース代金が無料になります。<br>
+        &#9670; 誕生日・記念日・歓送迎会など特別なシーンのご相談もお気軽に。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo-main"><span>このはな</span> 帯広駅前店</div>
+        <div class="footer-logo-sub">Konohana Obihiro Ekimae</div>
+        <p class="footer-tagline">
+          十勝の恵みを、大人の個室で。<br>
+          料理長考案の創作料理と市場直送の鮮魚を、<br>
+          完全個室の上質な空間でご堪能ください。
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#kodawari">こだわり</a></li>
+          <li><a href="#menu">メニュー・コース</a></li>
+          <li><a href="#rooms">個室・お席案内</a></li>
+          <li><a href="#hours">営業時間・料金</a></li>
+          <li><a href="#access">アクセス</a></li>
+          <li><a href="#cta">ご予約</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Store Info</h4>
+        <div class="footer-address">
+          北海道帯広市西２条南１０丁目7-1 2F<br>
+          JR帯広駅北口より徒歩約6分<br><br>
+          <a href="tel:0505459-6215" style="color: var(--accent-gold); font-weight: 700;">050-5459-6215</a><br><br>
+          営業時間：17:00〜翌0:00<br>
+          定休日：年中無休
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">
+        &copy; 2025 このはな 帯広駅前店. All rights reserved.
+      </p>
+      <p style="font-size:10px; color:var(--text-muted);">
+        ※ このページは改善イメージ（モック）です
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ===== HAMBURGER MENU =====
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  const mobileNavClose = document.getElementById('mobileNavClose');
+
+  hamburgerBtn.addEventListener('click', function() {
+    mobileNav.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+
+  mobileNavClose.addEventListener('click', function() {
+    closeMobileNav();
+  });
+
+  function closeMobileNav() {
+    mobileNav.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // Close on outside click
+  mobileNav.addEventListener('click', function(e) {
+    if (e.target === mobileNav) closeMobileNav();
+  });
+
+  // ===== MENU TABS =====
+  function switchTab(event, panelId) {
+    // Remove active from all tabs and panels
+    document.querySelectorAll('.menu-tab').forEach(function(t) { t.classList.remove('active'); });
+    document.querySelectorAll('.menu-panel').forEach(function(p) { p.classList.remove('active'); });
+    // Activate clicked
+    event.currentTarget.classList.add('active');
+    document.getElementById(panelId).classList.add('active');
+  }
+
+  // ===== HEADER SCROLL EFFECT =====
+  var header = document.getElementById('header');
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 60) {
+      header.style.background = 'rgba(26,20,16,0.98)';
+      header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.4)';
+    } else {
+      header.style.background = 'rgba(26,20,16,0.95)';
+      header.style.boxShadow = 'none';
+    }
+  });
+
+  // ===== SMOOTH SCROLL for anchor links =====
+  document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+    anchor.addEventListener('click', function(e) {
+      var target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        var offset = 68; // header height
+        var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // ===== INTERSECTION OBSERVER for fade-in =====
+  var style = document.createElement('style');
+  style.textContent = '.fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; } .fade-in.visible { opacity: 1; transform: none; }';
+  document.head.appendChild(style);
+
+  var fadeTargets = document.querySelectorAll('.kodawari-card, .menu-card, .room-card, .info-block, .access-item');
+  fadeTargets.forEach(function(el) { el.classList.add('fade-in'); });
+
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    fadeTargets.forEach(function(el) { observer.observe(el); });
+  } else {
+    fadeTargets.forEach(function(el) { el.classList.add('visible'); });
+  }
+</script>
+
+</body>
+</html>

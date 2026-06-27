@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>くつろぎ居酒家 ここから｜帯広市</title>
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: "Noto Sans JP", "Hiragino Kaku Gothic Pro", "Yu Gothic", sans-serif;
+      background-color: #1e1a14;
+      color: #f0e8d8;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ===== VARIABLES ===== */
+    :root {
+      --bg-dark:    #1e1a14;
+      --bg-mid:     #2d2820;
+      --bg-card:    #352e22;
+      --accent:     #c47a1a;
+      --accent-lt:  #d4914a;
+      --text-main:  #f0e8d8;
+      --text-sub:   #b8a88a;
+      --border:     rgba(196,122,26,0.3);
+      --radius:     8px;
+      --transition: 0.3s ease;
+    }
+
+    /* ===== MOCK NOTICE BANNER ===== */
+    .mock-notice {
+      background: #7c2d12;
+      color: #fef3c7;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 1.5;
+      border-bottom: 2px solid #f97316;
+      position: relative;
+      z-index: 1000;
+    }
+
+    /* ===== HEADER ===== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(30,26,20,0.97);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .site-logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .site-logo .logo-ja {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent-lt);
+      letter-spacing: 0.08em;
+    }
+    .site-logo .logo-en {
+      font-size: 0.62rem;
+      color: var(--text-sub);
+      letter-spacing: 0.12em;
+    }
+    .header-tel {
+      font-size: 0.85rem;
+      color: var(--accent-lt);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .header-tel span {
+      font-size: 0.68rem;
+      color: var(--text-sub);
+      display: block;
+      font-weight: 400;
+    }
+    .site-nav {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+    .site-nav a {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      letter-spacing: 0.06em;
+      transition: color var(--transition);
+      white-space: nowrap;
+    }
+    .site-nav a:hover { color: var(--accent-lt); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--accent-lt);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav drawer */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(30,26,20,0.98);
+      z-index: 800;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-size: 1.2rem;
+      color: var(--text-main);
+      letter-spacing: 0.1em;
+      transition: color var(--transition);
+    }
+    .mobile-nav a:hover { color: var(--accent-lt); }
+    .mobile-nav-close {
+      position: absolute;
+      top: 20px; right: 20px;
+      background: none;
+      border: none;
+      color: var(--accent-lt);
+      font-size: 2rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 30% 60%, rgba(196,122,26,0.18) 0%, transparent 55%),
+        radial-gradient(ellipse at 75% 30%, rgba(212,145,74,0.10) 0%, transparent 50%),
+        linear-gradient(160deg, #0e0c09 0%, #1e1a14 40%, #2d2820 100%);
+    }
+    /* Decorative lantern shapes */
+    .hero-bg::before {
+      content: "";
+      position: absolute;
+      top: 8%; right: 8%;
+      width: 60px; height: 90px;
+      background: radial-gradient(ellipse, rgba(196,122,26,0.55) 0%, rgba(196,122,26,0.08) 70%);
+      border-radius: 50%;
+      filter: blur(12px);
+    }
+    .hero-bg::after {
+      content: "";
+      position: absolute;
+      bottom: 15%; left: 6%;
+      width: 40px; height: 60px;
+      background: radial-gradient(ellipse, rgba(212,145,74,0.45) 0%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(10px);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 40px 24px;
+      max-width: 700px;
+    }
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid var(--accent);
+      color: var(--accent-lt);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    .hero-title {
+      font-size: clamp(2rem, 8vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--text-main);
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    .hero-title .accent { color: var(--accent-lt); }
+    .hero-subtitle {
+      font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+      color: var(--text-sub);
+      margin-bottom: 36px;
+      letter-spacing: 0.06em;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-lt) 100%);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 14px 32px;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.06em;
+      transition: opacity var(--transition), transform var(--transition);
+      box-shadow: 0 4px 20px rgba(196,122,26,0.4);
+    }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--accent-lt);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 13px 32px;
+      border-radius: var(--radius);
+      border: 1.5px solid var(--accent);
+      cursor: pointer;
+      letter-spacing: 0.06em;
+      transition: background var(--transition), color var(--transition), transform var(--transition);
+    }
+    .btn-outline:hover {
+      background: rgba(196,122,26,0.12);
+      transform: translateY(-2px);
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-sub);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      animation: bounce 2s infinite;
+    }
+    .hero-scroll::after {
+      content: "";
+      display: block;
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ===== SECTION COMMON ===== */
+    section { padding: 80px 24px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: 0.04em;
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+    .section-desc {
+      color: var(--text-sub);
+      font-size: 0.92rem;
+      max-width: 560px;
+      margin-bottom: 48px;
+      line-height: 1.9;
+    }
+    .divider {
+      width: 48px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-lt));
+      border-radius: 2px;
+      margin-bottom: 24px;
+    }
+
+    /* ===== PLACEHOLDER IMAGE ===== */
+    .ph {
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+      color: rgba(240,232,216,0.55);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-align: center;
+      padding: 12px;
+    }
+    .ph-icon {
+      font-size: 2rem;
+      opacity: 0.5;
+    }
+
+    /* ===== SECTION: KODAWARI ===== */
+    .kodawari { background: var(--bg-mid); }
+    .kodawari-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .kodawari-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .kodawari-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(196,122,26,0.15);
+    }
+    .kodawari-icon {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-lt) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+    }
+    .kodawari-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
+    }
+    .kodawari-card p {
+      font-size: 0.84rem;
+      color: var(--text-sub);
+      line-height: 1.85;
+    }
+
+    /* ===== SECTION: MENU ===== */
+    .menu-section { background: var(--bg-dark); }
+    .menu-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      font-size: 0.82rem;
+      padding: 8px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: inherit;
+      letter-spacing: 0.06em;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-lt) 100%);
+      color: #fff;
+      border-color: transparent;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .menu-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .menu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 28px rgba(196,122,26,0.18);
+    }
+    .menu-ph {
+      height: 140px;
+    }
+    .menu-card-body { padding: 14px 16px 18px; }
+    .menu-card-body h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+    .menu-card-body p {
+      font-size: 0.76rem;
+      color: var(--text-sub);
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+    .menu-price {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent-lt);
+    }
+    .menu-price span { font-size: 0.7rem; color: var(--text-sub); margin-left: 2px; }
+
+    /* ===== SECTION: SEATS ===== */
+    .seats { background: var(--bg-mid); }
+    .seats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .seat-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    .seat-ph { height: 180px; }
+    .seat-card-body { padding: 20px; }
+    .seat-card-body h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+    .seat-card-body p {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      line-height: 1.8;
+    }
+    .seat-tag {
+      display: inline-block;
+      background: rgba(196,122,26,0.18);
+      border: 1px solid var(--accent);
+      color: var(--accent-lt);
+      font-size: 0.68rem;
+      padding: 3px 10px;
+      border-radius: 12px;
+      margin-top: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    /* ===== SECTION: HOURS ===== */
+    .hours { background: var(--bg-dark); }
+    .hours-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .hours-table th, .hours-table td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .hours-table th {
+      color: var(--accent-lt);
+      font-weight: 700;
+      width: 40%;
+    }
+    .hours-table td { color: var(--text-sub); }
+    .hours-table tr:last-child th,
+    .hours-table tr:last-child td { border-bottom: none; }
+    .closed { color: #e57373 !important; font-weight: 700; }
+    .hours-note {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .hours-note h3 {
+      font-size: 0.9rem;
+      color: var(--accent-lt);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+    .hours-note p {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      line-height: 1.9;
+    }
+    .anniversary-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-lt) 100%);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      letter-spacing: 0.06em;
+    }
+
+    /* ===== SECTION: ACCESS ===== */
+    .access { background: var(--bg-mid); }
+    .access-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .access-map-ph {
+      height: 300px;
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, #1a2a1a 0%, #1e2e1e 50%, #141e14 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+      border: 1px solid rgba(196,122,26,0.25);
+      color: rgba(240,232,216,0.5);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      position: relative;
+      overflow: hidden;
+    }
+    .access-map-ph::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(0deg, transparent, transparent 29px, rgba(196,122,26,0.06) 30px),
+        repeating-linear-gradient(90deg, transparent, transparent 29px, rgba(196,122,26,0.06) 30px);
+    }
+    .access-map-ph .map-pin {
+      position: relative;
+      z-index: 1;
+      font-size: 2.4rem;
+    }
+    .access-map-ph .map-label {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      line-height: 1.6;
+    }
+    .access-info { display: flex; flex-direction: column; gap: 20px; }
+    .access-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .access-item-icon {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: rgba(196,122,26,0.15);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .access-item-text h4 {
+      font-size: 0.78rem;
+      color: var(--accent-lt);
+      font-weight: 700;
+      margin-bottom: 3px;
+      letter-spacing: 0.06em;
+    }
+    .access-item-text p {
+      font-size: 0.86rem;
+      color: var(--text-sub);
+      line-height: 1.7;
+    }
+
+    /* ===== SECTION: CTA ===== */
+    .cta-section {
+      background: linear-gradient(160deg, #1a1208 0%, #2d2010 50%, #1a1208 100%);
+      text-align: center;
+      padding: 100px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(196,122,26,0.15) 0%, transparent 65%);
+    }
+    .cta-section .section-inner { position: relative; z-index: 1; }
+    .cta-tel {
+      font-size: clamp(2rem, 8vw, 3.4rem);
+      font-weight: 900;
+      color: var(--accent-lt);
+      letter-spacing: 0.06em;
+      margin: 16px 0;
+      display: block;
+    }
+    .cta-tel-note {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      margin-bottom: 32px;
+      letter-spacing: 0.06em;
+    }
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-tel {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-lt) 100%);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 16px 40px;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.06em;
+      box-shadow: 0 6px 28px rgba(196,122,26,0.45);
+      transition: opacity var(--transition), transform var(--transition);
+    }
+    .btn-tel:hover { opacity: 0.88; transform: translateY(-2px); }
+
+    /* ===== FOOTER ===== */
+    .site-footer {
+      background: #0e0c09;
+      border-top: 1px solid var(--border);
+      padding: 48px 24px 32px;
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-brand .logo-ja {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent-lt);
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+    .footer-brand p {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      line-height: 1.8;
+    }
+    .footer-col h4 {
+      font-size: 0.78rem;
+      color: var(--accent-lt);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-col ul a {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      transition: color var(--transition);
+    }
+    .footer-col ul a:hover { color: var(--accent-lt); }
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 0 auto;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom p {
+      font-size: 0.72rem;
+      color: var(--text-sub);
+      letter-spacing: 0.06em;
+    }
+    .footer-sns {
+      display: flex;
+      gap: 12px;
+    }
+    .sns-link {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      transition: all var(--transition);
+    }
+    .sns-link:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .kodawari-grid { grid-template-columns: 1fr 1fr; }
+      .menu-grid { grid-template-columns: 1fr 1fr; }
+      .seats-grid { grid-template-columns: 1fr 1fr; }
+      .hours-wrap { grid-template-columns: 1fr; }
+      .access-wrap { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .site-nav { display: none; }
+      .header-tel { display: none; }
+      .hamburger { display: flex; }
+      .kodawari-grid { grid-template-columns: 1fr; }
+      .menu-grid { grid-template-columns: 1fr 1fr; }
+      .seats-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+      section { padding: 60px 20px; }
+    }
+    @media (max-width: 400px) {
+      .menu-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== MOCK NOTICE ===== -->
+  <div class="mock-notice">
+    ⚠️ これは新規Webサイト開設の提案モックです。実際には存在しないページです。文章・情報は仮テキストです。
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="site-logo">
+        <span class="logo-ja">くつろぎ居酒家 ここから</span>
+        <span class="logo-en">IZAKAYA KOKOKARA / OBIHIRO</span>
+      </a>
+      <nav>
+        <ul class="site-nav">
+          <li><a href="#kodawari">こだわり</a></li>
+          <li><a href="#menu">メニュー</a></li>
+          <li><a href="#seats">お席</a></li>
+          <li><a href="#hours">営業時間</a></li>
+          <li><a href="#access">アクセス</a></li>
+          <li><a href="#reserve">ご予約</a></li>
+        </ul>
+      </nav>
+      <div class="header-tel">
+        <span>お電話でのご予約</span>
+        0155-28-7077
+      </div>
+      <button class="hamburger" id="hamburgerBtn" aria-label="メニューを開く">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Nav -->
+  <ul class="mobile-nav" id="mobileNav">
+    <button class="mobile-nav-close" id="mobileNavClose" aria-label="閉じる">✕</button>
+    <li><a href="#kodawari" class="nav-link-mobile">こだわり</a></li>
+    <li><a href="#menu" class="nav-link-mobile">メニュー</a></li>
+    <li><a href="#seats" class="nav-link-mobile">お席</a></li>
+    <li><a href="#hours" class="nav-link-mobile">営業時間</a></li>
+    <li><a href="#access" class="nav-link-mobile">アクセス</a></li>
+    <li><a href="#reserve" class="nav-link-mobile">ご予約</a></li>
+  </ul>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="top">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-badge">帯広 西2条 ／ 創業2016年</div>
+      <h1 class="hero-title">
+        今夜は、<span class="accent">ここから</span><br>はじめよう。
+      </h1>
+      <p class="hero-subtitle">
+        帯広の夜に溶け込む、アットホームなくつろぎ空間。<br>
+        地元の旨いものと、温かいスタッフが待っています。
+      </p>
+      <div class="hero-cta">
+        <a href="#reserve" class="btn-primary">ご予約・お問い合わせ</a>
+        <a href="#menu" class="btn-outline">メニューを見る</a>
+      </div>
+    </div>
+    <div class="hero-scroll">SCROLL</div>
+  </section>
+
+  <!-- ===== KODAWARI ===== -->
+  <section class="kodawari" id="kodawari">
+    <div class="section-inner">
+      <p class="section-label">Our Story</p>
+      <div class="divider"></div>
+      <h2 class="section-title">ここからの、こだわり</h2>
+      <p class="section-desc">
+        2016年の創業から9年。帯広の地で愛され続けてきた「ここから」には、
+        変わらない3つの想いがあります。
+      </p>
+      <div class="kodawari-grid">
+        <div class="kodawari-card">
+          <div class="kodawari-icon">🏮</div>
+          <h3>アットホームな雰囲気</h3>
+          <p>
+            初めてのお客様も、常連さんも。扉を開けた瞬間から「ただいま」と言いたくなる、
+            温かみのある空間づくりを大切にしています。肩の力を抜いて、ゆっくりとお過ごしください。
+          </p>
+        </div>
+        <div class="kodawari-card">
+          <div class="kodawari-icon">🍶</div>
+          <h3>地元客に愛される居酒屋</h3>
+          <p>
+            帯広の食材と北海道の地酒を中心に、地元の旬を食卓へ。
+            長年通い続けてくださる常連のお客様が証明する、変わらぬ味と品質へのこだわりです。
+          </p>
+        </div>
+        <div class="kodawari-card">
+          <div class="kodawari-icon">😊</div>
+          <h3>スタッフとのふれあい</h3>
+          <p>
+            お客様の顔と好みを覚えたスタッフが、今日も笑顔でお迎えします。
+            会話を楽しみながら、一杯の時間を特別なものに。それが「ここから」流のおもてなしです。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MENU ===== -->
+  <section class="menu-section" id="menu">
+    <div class="section-inner">
+      <p class="section-label">Menu</p>
+      <div class="divider"></div>
+      <h2 class="section-title">おすすめメニュー</h2>
+      <p class="section-desc">
+        北海道の食材を活かした定番から、お酒が進む一品まで。
+        季節のおすすめは店頭でご確認ください。
+      </p>
+      <div class="menu-tabs">
+        <button class="tab-btn active">すべて</button>
+        <button class="tab-btn">おつまみ</button>
+        <button class="tab-btn">焼き鳥</button>
+        <button class="tab-btn">刺身・魚介</button>
+        <button class="tab-btn">ドリンク</button>
+      </div>
+      <div class="menu-grid">
+        <!-- card 1 -->
+        <div class="menu-card">
+          <div class="menu-ph ph" style="background: linear-gradient(135deg,#3d2010 0%,#5c3018 60%,#7a4020 100%);">
+            <div class="ph-icon">🍗</div>
+            <div>焼き鳥 盛り合わせ</div>
+          </div>
+          <div class="menu-card-body">
+            <h4>焼き鳥 盛り合わせ</h4>
+            <p>タレ・塩お選びいただけます。5本盛り。</p>
+            <div class="menu-price">880<span>円（税込）</span></div>
+          </div>
+        </div>
+        <!-- card 2 -->
+        <div class="menu-card">
+          <div class="menu-ph ph" style="background: linear-gradient(135deg,#0d2a3d 0%,#103550 60%,#0a2030 100%);">
+            <div class="ph-icon">🐟</div>
+            <div>本日の刺身盛り</div>
+          </div>
+          <div class="menu-card-body">
+            <h4>本日の刺身盛り合わせ</h4>
+            <p>北海道直送の鮮魚を毎日仕入れ。内容は日替わり。</p>
+            <div class="menu-price">1,280<span>円（税込）〜</span></div>
+          </div>
+        </div>
+        <!-- card 3 -->
+        <div class="menu-card">
+          <div class="menu-ph ph" style="background: linear-gradient(135deg,#2a1a08 0%,#3d2810 60%,#2a1a08 100%);">
+            <div class="ph-icon">🥔</div>
+            <div>十勝産 じゃがバター</div>
+          </div>
+          <div class="menu-card-body">
+            <h4>十勝産 じゃがバター</h4>
+            <p>帯広の大地が育てた十勝産じゃがいも使用。</p>
+            <div class="menu-price">480<span>円（税込）</span></div>
+          </div>
+        </div>
+        <!-- card 4 -->
+        <div class="menu-card">
+          <div class="menu-ph ph" style="background: linear-gradient(135deg,#1a0d0d 0%,#2d1010 60%,#3d1515 100%);">
+            <div class="ph-icon">🍖</div>
+            <div>豚バラ串焼き</div>
+          </div>
+          <div class="menu-card-body">
+            <h4>豚バラ串焼き</h4>
+            <p>ジューシーな豚バラをこんがりと。ビールとの相性抜群。</p>
+            <div class="menu-price">220<span>円（税込）／本</span></div>
+          </div>
+        </div>
+        <!-- card 5 -->
+        <div class="menu-card">
+          <div class="menu-ph ph" style="background: linear-gradient(135deg,#0d1a2a 0%,#10253d 60%,#081520 100%);">
+            <div class="ph-icon">🍺</div>
+            <div>生ビール</div>
+          </div>
+          <div class="menu-card-body">
+            <h4>生ビール（中）</h4>
+            <p>キンキンに冷えた一杯でスタート。</p>
+            <div class="menu-price">550<span>円（税込）</span></div>
+          </div>
+        </div>
+        <!-- card 6 -->
+        <div class="menu-card">
+          <div class="menu-ph ph" style="background: linear-gradient(135deg,#1a2a0d 0%,#253d10 60%,#152008 100%);">
+            <div class="ph-icon">🥗</div>
+            <div>北海道産 枝豆</div>
+          </div>
+          <div class="menu-card-body">
+            <h4>北海道産 枝豆</h4>
+            <p>旬の時期は産地直送。ほくほくの甘みをどうぞ。</p>
+            <div class="menu-price">380<span>円（税込）</span></div>
+          </div>
+        </div>
+        <!-- card 7 -->
+        <div class="menu-card">
+          <div class="menu-ph ph" style="background: linear-gradient(135deg,#2a1a0d 0%,#3d2810 60%,#201008 100%);">
+            <div class="ph-icon">🍜</div>
+            <div>〆の焼きそば</div>
+          </div>
+          <div class="menu-card-body">
+            <h4>〆の焼きそば</h4>
+            <p>帯広名物・豚丼風ソースで仕上げた一品。</p>
+            <div class="menu-price">680<span>円（税込）</span></div>
+          </div>
+        </div>
+        <!-- card 8 -->
+        <div class="menu-card">
+          <div class="menu-ph ph" style="background: linear-gradient(135deg,#1a0d2a 0%,#2d1040 60%,#150820 100%);">
+            <div class="ph-icon">🍶</div>
+            <div>北海道地酒 各種</div>
+          </div>
+          <div class="menu-card-body">
+            <h4>北海道地酒 各種</h4>
+            <p>道内蔵元のこだわり日本酒をラインナップ。</p>
+            <div class="menu-price">550<span>円（税込）〜</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SEATS ===== -->
+  <section class="seats" id="seats">
+    <div class="section-inner">
+      <p class="section-label">Seating</p>
+      <div class="divider"></div>
+      <h2 class="section-title">席・空間のご案内</h2>
+      <p class="section-desc">
+        おひとりさまから宴会まで、さまざまなシーンに対応した席をご用意しています。
+      </p>
+      <div class="seats-grid">
+        <div class="seat-card">
+          <div class="seat-ph ph" style="background: linear-gradient(135deg,#1e1208 0%,#2d1e10 50%,#3d2a18 100%);">
+            <div class="ph-icon">🪑</div>
+            <div>カウンター席</div>
+          </div>
+          <div class="seat-card-body">
+            <h3>カウンター席</h3>
+            <p>
+              おひとりさまやカップルに人気のカウンター。
+              スタッフとの会話を楽しみながら、ゆったりとした時間をお過ごしください。
+            </p>
+            <span class="seat-tag">1〜2名様向け</span>
+          </div>
+        </div>
+        <div class="seat-card">
+          <div class="seat-ph ph" style="background: linear-gradient(135deg,#0d1a0d 0%,#102010 50%,#182818 100%);">
+            <div class="ph-icon">🪵</div>
+            <div>テーブル席</div>
+          </div>
+          <div class="seat-card-body">
+            <h3>テーブル席</h3>
+            <p>
+              グループでのご利用に最適なテーブル席。
+              仲間との語らいや、仕事帰りの一杯など、さまざまなシーンでご利用いただけます。
+            </p>
+            <span class="seat-tag">2〜6名様向け</span>
+          </div>
+        </div>
+        <div class="seat-card">
+          <div class="seat-ph ph" style="background: linear-gradient(135deg,#1a0d1a 0%,#2d1030 50%,#1a0820 100%);">
+            <div class="ph-icon">🎉</div>
+            <div>宴会・貸切</div>
+          </div>
+          <div class="seat-card-body">
+            <h3>宴会・貸切対応</h3>
+            <p>
+              歓送迎会・忘年会・新年会など各種宴会に対応。
+              コース料理のご用意もございます。詳細はお電話にてご相談ください。
+            </p>
+            <span class="seat-tag">〜20名様程度（要相談）</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOURS ===== -->
+  <section class="hours" id="hours">
+    <div class="section-inner">
+      <p class="section-label">Hours &amp; Info</p>
+      <div class="divider"></div>
+      <h2 class="section-title">営業時間・定休日</h2>
+      <div class="hours-wrap">
+        <div>
+          <div class="anniversary-badge">🎊 2025年9月 創業9周年</div>
+          <table class="hours-table">
+            <tbody>
+              <tr>
+                <th>月曜日</th>
+                <td>17:00 〜 24:00</td>
+              </tr>
+              <tr>
+                <th>火曜日</th>
+                <td>17:00 〜 24:00</td>
+              </tr>
+              <tr>
+                <th>水曜日</th>
+                <td>17:00 〜 24:00</td>
+              </tr>
+              <tr>
+                <th>木曜日</th>
+                <td>17:00 〜 24:00</td>
+              </tr>
+              <tr>
+                <th>金曜日</th>
+                <td>17:00 〜 翌1:00</td>
+              </tr>
+              <tr>
+                <th>土曜日</th>
+                <td>17:00 〜 翌1:00</td>
+              </tr>
+              <tr>
+                <th>日曜日</th>
+                <td class="closed">定休日</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="hours-note">
+          <h3>📌 ご来店前にご確認ください</h3>
+          <p>
+            ※ 上記は仮の営業時間です。実際の営業時間・定休日は公式SNSまたはお電話にてご確認ください。<br><br>
+            ※ 年末年始・GW・お盆期間は営業時間が変更になる場合がございます。<br><br>
+            ※ 宴会・貸切のご予約は3日前までにお電話にてお問い合わせください。<br><br>
+            ※ ラストオーダーは閉店30分前となります。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ACCESS ===== -->
+  <section class="access" id="access">
+    <div class="section-inner">
+      <p class="section-label">Access</p>
+      <div class="divider"></div>
+      <h2 class="section-title">アクセス</h2>
+      <div class="access-wrap">
+        <div class="access-map-ph">
+          <div class="map-pin">📍</div>
+          <div class="map-label">
+            地図プレースホルダー<br>
+            <small>（実装時はGoogle Mapsを埋め込み）</small>
+          </div>
+        </div>
+        <div class="access-info">
+          <div class="access-item">
+            <div class="access-item-icon">📍</div>
+            <div class="access-item-text">
+              <h4>住所</h4>
+              <p>〒080-0012<br>北海道帯広市西2条南11丁目1番地<br>清水ビル 1F</p>
+            </div>
+          </div>
+          <div class="access-item">
+            <div class="access-item-icon">📞</div>
+            <div class="access-item-text">
+              <h4>電話番号</h4>
+              <p>0155-28-7077</p>
+            </div>
+          </div>
+          <div class="access-item">
+            <div class="access-item-icon">🚃</div>
+            <div class="access-item-text">
+              <h4>最寄り駅</h4>
+              <p>JR帯広駅より徒歩約5〜7分<br>（仮テキスト・要確認）</p>
+            </div>
+          </div>
+          <div class="access-item">
+            <div class="access-item-icon">🚗</div>
+            <div class="access-item-text">
+              <h4>駐車場</h4>
+              <p>近隣コインパーキングをご利用ください<br>（仮テキスト・要確認）</p>
+            </div>
+          </div>
+          <div class="access-item">
+            <div class="access-item-icon">💳</div>
+            <div class="access-item-text">
+              <h4>お支払い</h4>
+              <p>現金・各種クレジットカード対応<br>（仮テキスト・要確認）</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA / RESERVE ===== -->
+  <section class="cta-section" id="reserve">
+    <div class="section-inner">
+      <p class="section-label">Reservation &amp; Contact</p>
+      <div class="divider" style="margin: 0 auto 24px;"></div>
+      <h2 class="section-title" style="text-align:center;">ご予約・お問い合わせ</h2>
+      <p style="text-align:center; color:var(--text-sub); font-size:0.9rem; margin-bottom:8px;">
+        お電話にてお気軽にどうぞ。宴会・貸切のご相談もお待ちしております。
+      </p>
+      <a href="tel:0155287077" class="cta-tel">0155-28-7077</a>
+      <p class="cta-tel-note">受付時間：営業時間内（17:00〜）／ 日曜定休</p>
+      <div class="cta-buttons">
+        <a href="tel:0155287077" class="btn-tel">
+          <span>📞</span> 今すぐ電話する
+        </a>
+        <a href="https://www.facebook.com/kutsurogi0kokokara/" target="_blank" rel="noopener" class="btn-outline" style="display:inline-flex;align-items:center;gap:8px;padding:14px 32px;">
+          <span>f</span> Facebookで問い合わせる
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo-ja">くつろぎ居酒家 ここから</div>
+        <p>
+          〒080-0012<br>
+          北海道帯広市西2条南11丁目1番地<br>
+          清水ビル 1F<br>
+          TEL：0155-28-7077
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="#kodawari">こだわり</a></li>
+          <li><a href="#menu">おすすめメニュー</a></li>
+          <li><a href="#seats">席・空間のご案内</a></li>
+          <li><a href="#hours">営業時間・定休日</a></li>
+          <li><a href="#access">アクセス</a></li>
+          <li><a href="#reserve">ご予約・お問い合わせ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>SNS</h4>
+        <ul>
+          <li>
+            <a href="https://www.facebook.com/kutsurogi0kokokara/" target="_blank" rel="noopener">
+              Facebook（公式）
+            </a>
+          </li>
+        </ul>
+        <p style="font-size:0.75rem;color:var(--text-sub);margin-top:16px;line-height:1.7;">
+          最新情報はFacebook<br>にて随時更新中です。
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2016–2025 くつろぎ居酒家 ここから. All rights reserved.</p>
+      <div class="footer-sns">
+        <a href="https://www.facebook.com/kutsurogi0kokokara/" target="_blank" rel="noopener" class="sns-link" aria-label="Facebook">f</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // Hamburger menu
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mobileNav    = document.getElementById('mobileNav');
+    const mobileNavClose = document.getElementById('mobileNavClose');
+
+    function openMobileNav() {
+      hamburgerBtn.classList.add('open');
+      mobileNav.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMobileNav() {
+      hamburgerBtn.classList.remove('open');
+      mobileNav.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    hamburgerBtn.addEventListener('click', function() {
+      if (mobileNav.classList.contains('open')) {
+        closeMobileNav();
+      } else {
+        openMobileNav();
+      }
+    });
+    mobileNavClose.addEventListener('click', closeMobileNav);
+
+    // Close mobile nav when a link is clicked
+    document.querySelectorAll('.nav-link-mobile').forEach(function(link) {
+      link.addEventListener('click', closeMobileNav);
+    });
+
+    // Menu tabs (visual only)
+    document.querySelectorAll('.tab-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.tab-btn').forEach(function(b) {
+          b.classList.remove('active');
+        });
+        this.classList.add('active');
+      });
+    });
+
+    // Scroll-triggered fade-in animation
+    const observerOptions = {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    };
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    // Apply initial styles and observe
+    const animTargets = document.querySelectorAll(
+      '.kodawari-card, .menu-card, .seat-card, .access-item'
+    );
+    animTargets.forEach(function(el, i) {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(24px)';
+      el.style.transition = 'opacity 0.55s ease ' + (i * 0.07) + 's, transform 0.55s ease ' + (i * 0.07) + 's';
+      observer.observe(el);
+    });
+
+    // Header active state on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks  = document.querySelectorAll('.site-nav a');
+    window.addEventListener('scroll', function() {
+      let current = '';
+      sections.forEach(function(section) {
+        const sectionTop = section.offsetTop - 80;
+        if (window.scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(function(link) {
+        link.style.color = '';
+        if (link.getAttribute('href') === '#' + current) {
+          link.style.color = 'var(--accent-lt)';
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
