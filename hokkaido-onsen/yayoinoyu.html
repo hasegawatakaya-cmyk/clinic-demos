@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="天然温泉 やよい乃湯｜北海道帯広市の日帰り天然温泉。料金・営業時間・アクセスをご確認ください。">
+  <title>天然温泉 やよい乃湯｜帯広市の日帰り天然温泉</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: "Noto Sans JP", "Hiragino Kaku Gothic Pro", "Meiryo", sans-serif;
+      color: #333;
+      background: #fff;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    :root {
+      --green: #1a4a3e;
+      --green-dark: #0f2e25;
+      --green-light: #2d7a64;
+      --green-pale: #e8f5f1;
+      --accent: #d4703a;
+      --text: #333;
+      --text-light: #666;
+      --border: #c5e0d8;
+      --white: #fff;
+      --bg-light: #f8fbf9;
+    }
+
+    .mock-banner {
+      background: #fff3cd;
+      border-bottom: 1px solid #ffc107;
+      text-align: center;
+      padding: 6px 16px;
+      font-size: 0.72rem;
+      color: #856404;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--white);
+      box-shadow: 0 2px 8px rgba(26,74,62,0.12);
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .header-logo .logo-main { font-size: 1.1rem; font-weight: 700; color: var(--green); }
+    .header-logo .logo-sub { font-size: 0.65rem; color: var(--text-light); }
+    .header-tel { display: flex; align-items: center; gap: 6px; color: var(--green); font-weight: 600; }
+    .header-tel .tel-number { font-size: 1.05rem; letter-spacing: 0.04em; }
+    .header-nav { display: flex; gap: 20px; }
+    .header-nav a { font-size: 0.82rem; color: var(--text); font-weight: 500; transition: color .2s; }
+    .header-nav a:hover { color: var(--green); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--green); }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 64px;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      box-shadow: 0 4px 12px rgba(0,0,0,.12);
+      z-index: 999;
+      padding: 16px 20px;
+    }
+    .mobile-nav.open { display: block; }
+    .mobile-nav a { display: block; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    .mobile-nav .tel-block { margin-top: 12px; text-align: center; font-size: 1.1rem; font-weight: 700; color: var(--green); }
+
+    /* ヒーロー */
+    .hero {
+      background: linear-gradient(160deg, #0f2e25 0%, #1a4a3e 50%, #2d6a50 100%);
+      color: var(--white);
+      padding: 80px 20px 72px;
+      text-align: center;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(212,112,58,0.25);
+      border: 1px solid rgba(212,112,58,0.5);
+      color: #ffb07a;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      padding: 4px 16px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(1.7rem, 5vw, 2.7rem);
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 14px;
+    }
+    .hero-sub { font-size: clamp(0.87rem, 2vw, 1.02rem); opacity: 0.87; margin-bottom: 32px; max-width: 560px; margin-left: auto; margin-right: auto; }
+    .hero-quick {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 600px;
+      margin: 0 auto 36px;
+      text-align: left;
+    }
+    .hero-quick-item {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .hero-quick-item .q-label { font-size: 0.7rem; opacity: 0.75; margin-bottom: 4px; }
+    .hero-quick-item .q-value { font-size: 0.95rem; font-weight: 700; }
+    .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-main { background: var(--accent); color: var(--white); padding: 14px 28px; border-radius: 4px; font-weight: 700; font-size: 0.92rem; }
+    .btn-sub { border: 2px solid rgba(255,255,255,0.5); color: var(--white); padding: 14px 28px; border-radius: 4px; font-weight: 600; font-size: 0.92rem; }
+
+    /* セクション共通 */
+    section { padding: 68px 20px; }
+    .section-inner { max-width: 960px; margin: 0 auto; }
+    .section-title { text-align: center; font-size: clamp(1.3rem, 3vw, 1.7rem); font-weight: 700; color: var(--green-dark); margin-bottom: 10px; }
+    .section-divider { width: 48px; height: 3px; background: var(--accent); margin: 12px auto 44px; border-radius: 2px; }
+
+    /* 特徴 */
+    .features { background: var(--bg-light); }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .feature-card {
+      background: var(--white);
+      border-radius: 8px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(26,74,62,0.07);
+      border-bottom: 4px solid var(--green-light);
+    }
+    .feature-icon { font-size: 2rem; margin-bottom: 12px; }
+    .feature-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--green); margin-bottom: 8px; }
+    .feature-card p { font-size: 0.83rem; color: var(--text-light); line-height: 1.7; }
+
+    /* 料金メイン */
+    .pricing { background: var(--white); }
+    .pricing-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 28px; }
+    .price-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .price-table th { background: var(--green); color: var(--white); padding: 12px 16px; text-align: center; font-weight: 600; }
+    .price-table td { padding: 11px 16px; border: 1px solid var(--border); text-align: center; }
+    .price-table tr:nth-child(even) td { background: var(--green-pale); }
+    .price-table .highlight { font-weight: 700; color: var(--green); }
+    .hours-card {
+      background: var(--bg-light);
+      border-radius: 8px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      height: fit-content;
+    }
+    .hours-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--green-dark); margin-bottom: 16px; }
+    .hours-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+    .hours-row:last-child { border-bottom: none; }
+    .pricing-note { margin-top: 16px; font-size: 0.78rem; color: var(--text-light); }
+
+    /* 泉質 */
+    .onsen { background: var(--bg-light); }
+    .onsen-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .onsen-table th { background: var(--green-pale); color: var(--green-dark); padding: 10px 14px; border: 1px solid var(--border); width: 30%; font-weight: 600; }
+    .onsen-table td { padding: 10px 14px; border: 1px solid var(--border); }
+
+    /* 施設 */
+    .facility { background: var(--white); }
+    .facility-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .facility-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 16px;
+      background: var(--bg-light);
+      border-radius: 6px;
+      border-left: 3px solid var(--green-light);
+    }
+    .facility-item .icon { font-size: 1.4rem; flex-shrink: 0; }
+    .facility-item h4 { font-size: 0.88rem; font-weight: 700; color: var(--green-dark); margin-bottom: 3px; }
+    .facility-item p { font-size: 0.8rem; color: var(--text-light); }
+
+    /* アクセス */
+    .access { background: var(--bg-light); }
+    .access-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .map-placeholder {
+      height: 260px;
+      background: linear-gradient(135deg, #e8f5f1, #c5e0d8);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--green);
+      font-size: 0.85rem;
+    }
+    .access-info h3 { font-size: 1rem; font-weight: 700; color: var(--green-dark); margin-bottom: 18px; }
+    .access-row { display: flex; gap: 12px; margin-bottom: 12px; font-size: 0.86rem; }
+    .access-row .label { color: var(--green); font-weight: 600; min-width: 72px; flex-shrink: 0; }
+
+    /* CTA */
+    .cta-section {
+      background: linear-gradient(135deg, var(--green-dark), var(--green));
+      color: var(--white);
+      text-align: center;
+      padding: 68px 20px;
+    }
+    .cta-section h2 { font-size: clamp(1.2rem, 3vw, 1.6rem); font-weight: 700; margin-bottom: 10px; }
+    .cta-section p { opacity: 0.85; margin-bottom: 26px; }
+    .cta-tel { font-size: clamp(1.4rem, 4vw, 1.85rem); font-weight: 700; color: #ffb07a; display: block; margin-bottom: 8px; }
+    .cta-hours { font-size: 0.82rem; opacity: 0.7; }
+
+    footer { background: var(--green-dark); color: rgba(255,255,255,0.75); text-align: center; padding: 28px 20px; font-size: 0.82rem; }
+    footer .footer-name { font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+
+    @media (max-width: 768px) {
+      .header-nav, .header-tel { display: none; }
+      .hamburger { display: flex; }
+      .hero-quick { grid-template-columns: 1fr; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .facility-list { grid-template-columns: 1fr; }
+      .access-grid { grid-template-columns: 1fr; }
+    }
+    @media (min-width: 769px) { .hamburger { display: none; } }
+  </style>
+</head>
+<body>
+
+<div class="mock-banner">
+  これは改善イメージ（モック）です。写真はイメージ、文章は公開情報に基づく仮テキストです｜株式会社Weal Lab 制作
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-logo">
+      <span class="logo-main">天然温泉 やよい乃湯</span>
+      <span class="logo-sub">帯広市の日帰り天然温泉</span>
+    </div>
+    <nav class="header-nav">
+      <a href="#pricing">料金・営業時間</a>
+      <a href="#onsen">温泉について</a>
+      <a href="#facility">施設案内</a>
+      <a href="#access">アクセス</a>
+    </nav>
+    <div class="header-tel">
+      <span>📞</span>
+      <div>
+        <div style="font-size:0.7rem;color:var(--text-light);">お問い合わせ</div>
+        <div class="tel-number">0155-66-4126</div>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="メニュー">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobileNav">
+  <a href="#pricing">料金・営業時間</a>
+  <a href="#onsen">温泉について</a>
+  <a href="#facility">施設案内</a>
+  <a href="#access">アクセス</a>
+  <div class="tel-block">📞 0155-66-4126</div>
+</nav>
+
+<section class="hero">
+  <div class="hero-tag">北海道・帯広 ｜ 天然温泉</div>
+  <h1>毎日通いたくなる<br>地元帯広の天然温泉</h1>
+  <p class="hero-sub">地元の方々に長く愛される帯広の日帰り天然温泉。<br>気軽に立ち寄れる料金と充実の設備で、毎日の疲れをリセット。</p>
+  <div class="hero-quick">
+    <div class="hero-quick-item">
+      <div class="q-label">大人料金</div>
+      <div class="q-value">480円〜</div>
+    </div>
+    <div class="hero-quick-item">
+      <div class="q-label">営業時間</div>
+      <div class="q-value">9:00〜23:00</div>
+    </div>
+    <div class="hero-quick-item">
+      <div class="q-label">定休日</div>
+      <div class="q-value">無休（要確認）</div>
+    </div>
+  </div>
+  <div class="hero-btns">
+    <a href="#pricing" class="btn-main">料金・営業時間を詳しく見る</a>
+    <a href="#access" class="btn-sub">アクセスを確認する</a>
+  </div>
+</section>
+
+<section class="features">
+  <div class="section-inner">
+    <h2 class="section-title">やよい乃湯 3つの魅力</h2>
+    <div class="section-divider"></div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">♨️</div>
+        <h3>天然温泉かけ流し</h3>
+        <p>帯広の大地から湧き出す天然温泉。毎日通いたくなるとろっとした湯触りが自慢です。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💰</div>
+        <h3>気軽な料金設定</h3>
+        <p>地元の方の毎日の湯として長く親しまれてきた料金設定。家族みんなで気軽にご利用いただけます。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌙</div>
+        <h3>夜遅くまで営業</h3>
+        <p>仕事帰りやお出かけ帰りにも立ち寄れる夜遅くまでの営業時間。帯広市内からのアクセスも便利です。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="section-inner">
+    <h2 class="section-title">料金・営業時間</h2>
+    <div class="section-divider"></div>
+    <div class="pricing-grid">
+      <div>
+        <table class="price-table">
+          <thead>
+            <tr><th>区分</th><th>料金</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>大人（中学生以上）</td><td class="highlight">480円</td></tr>
+            <tr><td>子ども（小学生）</td><td class="highlight">200円</td></tr>
+            <tr><td>幼児（3歳〜未就学）</td><td class="highlight">無料</td></tr>
+            <tr><td>シャンプー・ボディソープ</td><td>設置あり</td></tr>
+            <tr><td>タオル</td><td>レンタル・販売あり</td></tr>
+          </tbody>
+        </table>
+        <p class="pricing-note">※ 料金は変更になる場合があります。最新情報は公式サイト・電話にてご確認ください。</p>
+      </div>
+      <div class="hours-card">
+        <h3>🕐 営業時間</h3>
+        <div class="hours-row"><span>営業時間</span><span style="font-weight:700;">9:00〜23:00</span></div>
+        <div class="hours-row"><span>最終受付</span><span>22:30</span></div>
+        <div class="hours-row"><span>定休日</span><span>無休（年末年始等要確認）</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="onsen" id="onsen">
+  <div class="section-inner">
+    <h2 class="section-title">温泉について</h2>
+    <div class="section-divider"></div>
+    <table class="onsen-table">
+      <tr><th>泉質</th><td>ナトリウム塩化物泉（天然温泉）</td></tr>
+      <tr><th>特徴</th><td>とろっとしたなめらかな湯触り。肌への刺激が少なく、お肌をしっとりと潤します。</td></tr>
+      <tr><th>効能</th><td>疲労回復・肩こり・腰痛・冷え性・美肌効果</td></tr>
+      <tr><th>浴槽</th><td>大浴場・露天風呂・サウナ（施設確認要）</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="facility" id="facility">
+  <div class="section-inner">
+    <h2 class="section-title">施設案内</h2>
+    <div class="section-divider"></div>
+    <div class="facility-list">
+      <div class="facility-item"><div class="icon">🏊</div><div><h4>大浴場</h4><p>広々とした大浴場でゆっくりお湯に浸かれます。</p></div></div>
+      <div class="facility-item"><div class="icon">🌿</div><div><h4>露天風呂</h4><p>外気を感じながら気持ちよくお湯を楽しめます。</p></div></div>
+      <div class="facility-item"><div class="icon">🔥</div><div><h4>サウナ</h4><p>高温サウナで芯からポカポカ。水風呂との交互浴もおすすめです。</p></div></div>
+      <div class="facility-item"><div class="icon">🛁</div><div><h4>シャンプー・ボディソープ完備</h4><p>手ぶらでも気軽にご利用いただけます。</p></div></div>
+      <div class="facility-item"><div class="icon">🅿️</div><div><h4>無料駐車場</h4><p>広い駐車場を完備。お車でのお越しも安心です。</p></div></div>
+      <div class="facility-item"><div class="icon">👨‍👩‍👧‍👦</div><div><h4>お子様連れ歓迎</h4><p>幼児無料で、ご家族みんなでお楽しみいただけます。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="access" id="access">
+  <div class="section-inner">
+    <h2 class="section-title">アクセス</h2>
+    <div class="section-divider"></div>
+    <div class="access-grid">
+      <div class="map-placeholder">
+        <div style="font-size:2.5rem;">🗺️</div>
+        <div>Googleマップ 埋め込みエリア</div>
+        <div style="font-size:0.75rem; opacity:0.7;">北海道帯広市西18条南2丁目5−32</div>
+      </div>
+      <div class="access-info">
+        <h3>所在地・交通案内</h3>
+        <div class="access-row"><span class="label">住所</span><span>〒080-0028<br>北海道帯広市西18条南2丁目5−32</span></div>
+        <div class="access-row"><span class="label">電話</span><span>0155-66-4126</span></div>
+        <div class="access-row"><span class="label">お車</span><span>帯広駅より約10分<br>西18条南2丁目交差点そば</span></div>
+        <div class="access-row"><span class="label">バス</span><span>市内路線バスをご利用ください<br>最寄りバス停より徒歩数分</span></div>
+        <div class="access-row"><span class="label">駐車場</span><span>無料駐車場完備</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>お問い合わせ・詳細はお電話で</h2>
+  <p>料金・営業時間・設備などご不明な点はお気軽にお電話ください</p>
+  <a href="tel:0155664126" class="cta-tel">📞 0155-66-4126</a>
+  <div class="cta-hours">営業時間：9:00〜23:00（最終受付 22:30）</div>
+</section>
+
+<footer>
+  <div class="footer-name">天然温泉 やよい乃湯</div>
+  <div>〒080-0028 北海道帯広市西18条南2丁目5−32　TEL：0155-66-4126</div>
+  <div style="margin-top:8px; font-size:0.75rem; opacity:0.5;">© やよい乃湯. All Rights Reserved.</div>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  hamburger.addEventListener('click', () => mobileNav.classList.toggle('open'));
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileNav.classList.remove('open')));
+</script>
+</body>
+</html>

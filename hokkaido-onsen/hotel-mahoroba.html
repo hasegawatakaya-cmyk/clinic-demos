@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="登別温泉 ホテルまほろば｜北海道・登別温泉の大型温泉ホテル。9種類の源泉と充実した設備でご滞在をお楽しみください。">
+  <title>登別温泉 ホテルまほろば｜登別の温泉ホテル</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: "Noto Sans JP", "Hiragino Kaku Gothic Pro", "Meiryo", sans-serif;
+      color: #333;
+      background: #fff;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    :root {
+      --brown: #4a2a1a;
+      --brown-dark: #2e1a0e;
+      --brown-light: #7a4a2a;
+      --brown-pale: #f5ede6;
+      --accent: #c8a030;
+      --text: #333;
+      --text-light: #666;
+      --border: #ddc8b8;
+      --white: #fff;
+      --bg-light: #faf6f3;
+    }
+
+    .mock-banner {
+      background: #fff3cd;
+      border-bottom: 1px solid #ffc107;
+      text-align: center;
+      padding: 6px 16px;
+      font-size: 0.72rem;
+      color: #856404;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--white);
+      box-shadow: 0 2px 8px rgba(74,42,26,0.10);
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .header-logo .logo-main { font-size: 1.05rem; font-weight: 700; color: var(--brown); letter-spacing: 0.04em; }
+    .header-logo .logo-sub { font-size: 0.65rem; color: var(--text-light); }
+    .header-reserve {
+      background: var(--accent);
+      color: #1a1000;
+      padding: 8px 22px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .header-tel { display: flex; align-items: center; gap: 6px; color: var(--brown); font-weight: 600; font-size: 0.82rem; }
+    .header-tel .tel-number { font-size: 1.05rem; }
+    .header-nav { display: flex; gap: 18px; }
+    .header-nav a { font-size: 0.82rem; color: var(--text); font-weight: 500; transition: color .2s; }
+    .header-nav a:hover { color: var(--brown); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--brown); }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 64px;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      box-shadow: 0 4px 12px rgba(0,0,0,.12);
+      z-index: 999;
+      padding: 16px 20px;
+    }
+    .mobile-nav.open { display: block; }
+    .mobile-nav a { display: block; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    .mobile-nav .tel-block { margin-top: 12px; text-align: center; font-size: 1.1rem; font-weight: 700; color: var(--brown); }
+    .mobile-nav .reserve-block { margin-top: 10px; text-align: center; background: var(--accent); color: #1a1000; padding: 12px; border-radius: 4px; font-weight: 700; }
+
+    /* ヒーロー */
+    .hero {
+      background: linear-gradient(160deg, #2e1a0e 0%, #4a2a1a 40%, #7a4a2a 75%, #9a6040 100%);
+      color: var(--white);
+      padding: 100px 20px 90px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 75% 25%, rgba(200,160,48,0.18) 0%, transparent 55%);
+    }
+    .hero-label {
+      display: inline-block;
+      background: rgba(200,160,48,0.25);
+      border: 1px solid rgba(200,160,48,0.5);
+      color: #f5d080;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      padding: 5px 20px;
+      border-radius: 20px;
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-size: clamp(1.7rem, 5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 16px;
+      letter-spacing: 0.04em;
+    }
+    .hero-sub { font-size: clamp(0.88rem, 2vw, 1.05rem); opacity: 0.88; margin-bottom: 16px; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .hero-onsen-types {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .onsen-type-chip {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: rgba(255,255,255,0.9);
+      font-size: 0.75rem;
+      padding: 4px 12px;
+      border-radius: 14px;
+    }
+    .hero-img-placeholder {
+      width: 100%;
+      max-width: 700px;
+      height: 220px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 40px;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.85rem;
+    }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-reserve { background: var(--accent); color: #1a1000; padding: 16px 36px; border-radius: 4px; font-weight: 700; font-size: 0.95rem; }
+    .btn-info { border: 2px solid rgba(255,255,255,0.5); color: var(--white); padding: 16px 36px; border-radius: 4px; font-weight: 600; font-size: 0.95rem; }
+
+    /* セクション共通 */
+    section { padding: 80px 20px; }
+    .section-inner { max-width: 1000px; margin: 0 auto; }
+    .section-title { text-align: center; font-size: clamp(1.3rem, 3vw, 1.8rem); font-weight: 700; color: var(--brown-dark); margin-bottom: 10px; }
+    .section-divider { width: 48px; height: 3px; background: var(--accent); margin: 12px auto 48px; border-radius: 2px; }
+    .section-lead { text-align: center; font-size: 0.9rem; color: var(--text-light); margin-bottom: 48px; line-height: 1.9; }
+
+    /* 魅力3点 */
+    .appeal { background: var(--bg-light); }
+    .appeal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .appeal-card {
+      background: var(--white);
+      border-radius: 8px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(74,42,26,0.08);
+      border-top: 4px solid var(--brown-light);
+    }
+    .appeal-icon { font-size: 2.2rem; margin-bottom: 14px; }
+    .appeal-card h3 { font-size: 1rem; font-weight: 700; color: var(--brown); margin-bottom: 10px; }
+    .appeal-card p { font-size: 0.85rem; color: var(--text-light); line-height: 1.8; }
+
+    /* 温泉9種 */
+    .onsen-section { background: var(--white); }
+    .onsen-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-bottom: 48px; }
+    .onsen-img-placeholder {
+      height: 300px;
+      background: linear-gradient(135deg, #2e1a0e, #7a4a2a);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.65);
+      font-size: 0.85rem;
+    }
+    .onsen-text h3 { font-size: 1.2rem; font-weight: 700; color: var(--brown-dark); margin-bottom: 12px; }
+    .onsen-text p { font-size: 0.88rem; color: var(--text); line-height: 1.9; margin-bottom: 16px; }
+    .onsen-types-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .onsen-type-card {
+      background: var(--brown-pale);
+      border-radius: 6px;
+      padding: 12px;
+      text-align: center;
+    }
+    .onsen-type-card .type-icon { font-size: 1.5rem; margin-bottom: 4px; }
+    .onsen-type-card .type-name { font-size: 0.78rem; font-weight: 700; color: var(--brown); }
+    .onsen-type-card .type-note { font-size: 0.7rem; color: var(--text-light); }
+
+    /* お風呂・施設 */
+    .baths { background: var(--bg-light); }
+    .bath-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .bath-card {
+      background: var(--white);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(74,42,26,0.07);
+    }
+    .bath-img {
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.65);
+    }
+    .bath-img.outdoor { background: linear-gradient(135deg, #4a2a1a, #7a4a2a); }
+    .bath-img.indoor { background: linear-gradient(135deg, #2e1a0e, #5a3a1e); }
+    .bath-img.family { background: linear-gradient(135deg, #3a2a1a, #6a5a2a); }
+    .bath-img.hall { background: linear-gradient(135deg, #1a2a3a, #2a4a5a); }
+    .bath-body { padding: 18px; }
+    .bath-body h4 { font-size: 0.92rem; font-weight: 700; color: var(--brown-dark); margin-bottom: 6px; }
+    .bath-body p { font-size: 0.82rem; color: var(--text-light); line-height: 1.7; }
+
+    /* 料金 */
+    .pricing { background: var(--white); }
+    .pricing-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .pricing-table th { background: var(--brown); color: var(--white); padding: 12px 16px; text-align: center; font-weight: 600; }
+    .pricing-table td { padding: 12px 16px; border: 1px solid var(--border); text-align: center; }
+    .pricing-table tr:nth-child(even) td { background: var(--brown-pale); }
+    .pricing-table .price-val { font-weight: 700; color: var(--brown); }
+    .pricing-note { margin-top: 14px; font-size: 0.78rem; color: var(--text-light); }
+
+    /* アクセス */
+    .access { background: var(--bg-light); }
+    .access-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    .map-placeholder {
+      height: 280px;
+      background: linear-gradient(135deg, #f5ede6, #ddc8b8);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--brown);
+      font-size: 0.85rem;
+    }
+    .access-info h3 { font-size: 1rem; font-weight: 700; color: var(--brown-dark); margin-bottom: 20px; }
+    .access-row { display: flex; gap: 12px; margin-bottom: 14px; font-size: 0.86rem; }
+    .access-row .label { color: var(--brown); font-weight: 600; min-width: 72px; flex-shrink: 0; }
+
+    /* CTA */
+    .cta-section {
+      background: linear-gradient(160deg, var(--brown-dark), var(--brown));
+      color: var(--white);
+      text-align: center;
+      padding: 80px 20px;
+    }
+    .cta-section h2 { font-size: clamp(1.3rem, 3vw, 1.8rem); font-weight: 700; margin-bottom: 14px; }
+    .cta-section p { opacity: 0.85; margin-bottom: 32px; font-size: 0.95rem; line-height: 1.8; }
+    .cta-reserve-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #1a1000;
+      padding: 18px 48px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 24px;
+    }
+    .cta-tel { font-size: clamp(1.4rem, 4vw, 1.9rem); font-weight: 700; color: #f5d080; display: block; margin-bottom: 6px; }
+    .cta-hours { font-size: 0.82rem; opacity: 0.7; }
+
+    footer { background: var(--brown-dark); color: rgba(255,255,255,0.75); text-align: center; padding: 32px 20px; font-size: 0.82rem; }
+    footer .footer-name { font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+
+    @media (max-width: 768px) {
+      .header-nav, .header-reserve, .header-tel { display: none; }
+      .hamburger { display: flex; }
+      .appeal-grid { grid-template-columns: 1fr; }
+      .onsen-intro { grid-template-columns: 1fr; }
+      .onsen-types-grid { grid-template-columns: repeat(3, 1fr); }
+      .bath-grid { grid-template-columns: 1fr; }
+      .access-grid { grid-template-columns: 1fr; }
+    }
+    @media (min-width: 769px) { .hamburger { display: none; } }
+  </style>
+</head>
+<body>
+
+<div class="mock-banner">
+  これは改善イメージ（モック）です。写真はイメージ、文章は公開情報に基づく仮テキストです｜株式会社Weal Lab 制作
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-logo">
+      <span class="logo-main">登別温泉 ホテルまほろば</span>
+      <span class="logo-sub">北海道・登別温泉の大型温泉ホテル</span>
+    </div>
+    <nav class="header-nav">
+      <a href="#onsen">温泉</a>
+      <a href="#baths">お風呂・施設</a>
+      <a href="#pricing">料金</a>
+      <a href="#access">アクセス</a>
+    </nav>
+    <div class="header-tel">
+      <span>📞</span>
+      <div>
+        <div style="font-size:0.7rem;color:var(--text-light);">ご予約・お問い合わせ</div>
+        <div class="tel-number">0143-84-2211</div>
+      </div>
+    </div>
+    <a href="#cta" class="header-reserve">ご予約はこちら</a>
+    <button class="hamburger" id="hamburger" aria-label="メニュー">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobileNav">
+  <a href="#onsen">温泉について</a>
+  <a href="#baths">お風呂・施設案内</a>
+  <a href="#pricing">料金</a>
+  <a href="#access">アクセス</a>
+  <div class="tel-block">📞 0143-84-2211</div>
+  <div class="reserve-block">ご予約はこちら</div>
+</nav>
+
+<section class="hero">
+  <div class="hero-label">北海道・登別温泉 ｜ 9種の源泉</div>
+  <h1>日本屈指の温泉地で<br>極上の湯めぐりを。</h1>
+  <p class="hero-sub">登別温泉に湧く9種類の源泉を一つのホテルで体験できる贅沢。<br>大自然に抱かれた温泉と北海道の食で、非日常の時間をお届けします。</p>
+  <div class="hero-onsen-types">
+    <span class="onsen-type-chip">硫黄泉</span>
+    <span class="onsen-type-chip">食塩泉</span>
+    <span class="onsen-type-chip">重曹泉</span>
+    <span class="onsen-type-chip">明礬泉</span>
+    <span class="onsen-type-chip">鉄泉</span>
+    <span class="onsen-type-chip">酸性泉</span>
+    <span class="onsen-type-chip">芒硝泉</span>
+    <span class="onsen-type-chip">重硫酸塩泉</span>
+    <span class="onsen-type-chip">緑礬泉</span>
+  </div>
+  <div class="hero-img-placeholder">[ 大浴場・露天風呂 イメージ写真 ]</div>
+  <div class="hero-btns">
+    <a href="#cta" class="btn-reserve">ご宿泊のご予約</a>
+    <a href="#onsen" class="btn-info">温泉を詳しく見る</a>
+  </div>
+</section>
+
+<section class="appeal">
+  <div class="section-inner">
+    <h2 class="section-title">ホテルまほろば 3つの魅力</h2>
+    <div class="section-divider"></div>
+    <div class="appeal-grid">
+      <div class="appeal-card">
+        <div class="appeal-icon">♨️</div>
+        <h3>9種類の源泉を楽しめる</h3>
+        <p>登別温泉に湧く9種類もの異なる泉質を一つのホテルでご体験。日本でも類を見ない贅沢な湯めぐりをお楽しみください。</p>
+      </div>
+      <div class="appeal-card">
+        <div class="appeal-icon">🍽️</div>
+        <h3>北海道の食を堪能</h3>
+        <p>北海道の豊かな食材を活かした料理の数々。新鮮な海産物や地元野菜を使った料理でおもてなしします。</p>
+      </div>
+      <div class="appeal-card">
+        <div class="appeal-icon">🏔️</div>
+        <h3>登別温泉の大自然</h3>
+        <p>地獄谷を擁する登別温泉の豊かな自然に囲まれた立地。観光拠点としても最高のロケーションです。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="onsen-section" id="onsen">
+  <div class="section-inner">
+    <h2 class="section-title">9種の源泉が織りなす湯の世界</h2>
+    <div class="section-divider"></div>
+    <div class="onsen-intro">
+      <div class="onsen-img-placeholder">[ 大浴場・露天風呂 イメージ写真 ]</div>
+      <div class="onsen-text">
+        <h3>日本でも稀な「9種の源泉」</h3>
+        <p>登別温泉は日本有数の温泉地として知られ、地獄谷から湧き出す豊富な湯量と多様な泉質が自慢です。ホテルまほろばでは、その登別温泉に湧く9種類の源泉を一度にお楽しみいただけます。</p>
+        <p>それぞれの源泉が持つ異なる効能・泉質・湯色を、大浴場・露天風呂でご体験ください。</p>
+      </div>
+    </div>
+    <div class="onsen-types-grid">
+      <div class="onsen-type-card"><div class="type-icon">🌋</div><div class="type-name">硫黄泉</div><div class="type-note">神経痛・筋肉痛</div></div>
+      <div class="onsen-type-card"><div class="type-icon">🌊</div><div class="type-name">食塩泉</div><div class="type-note">冷え性・疲労回復</div></div>
+      <div class="onsen-type-card"><div class="type-icon">💧</div><div class="type-name">重曹泉</div><div class="type-note">美肌・皮膚疾患</div></div>
+      <div class="onsen-type-card"><div class="type-icon">🔴</div><div class="type-name">鉄泉</div><div class="type-note">貧血・婦人病</div></div>
+      <div class="onsen-type-card"><div class="type-icon">⚗️</div><div class="type-name">明礬泉</div><div class="type-note">慢性皮膚病</div></div>
+      <div class="onsen-type-card"><div class="type-icon">🌿</div><div class="type-name">芒硝泉</div><div class="type-note">動脈硬化</div></div>
+      <div class="onsen-type-card"><div class="type-icon">💚</div><div class="type-name">緑礬泉</div><div class="type-note">疲労回復</div></div>
+      <div class="onsen-type-card"><div class="type-icon">🫧</div><div class="type-name">重硫酸塩泉</div><div class="type-note">高血圧・動脈硬化</div></div>
+      <div class="onsen-type-card"><div class="type-icon">⚡</div><div class="type-name">酸性泉</div><div class="type-note">慢性皮膚疾患</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="baths" id="baths">
+  <div class="section-inner">
+    <h2 class="section-title">お風呂・施設のご案内</h2>
+    <div class="section-divider"></div>
+    <div class="bath-grid">
+      <div class="bath-card">
+        <div class="bath-img outdoor">[ 露天風呂 イメージ ]</div>
+        <div class="bath-body">
+          <h4>露天風呂</h4>
+          <p>北海道の大自然を眺めながら湯に浸かる開放感。四季折々の景色とともにお楽しみください。</p>
+        </div>
+      </div>
+      <div class="bath-card">
+        <div class="bath-img indoor">[ 大浴場 イメージ ]</div>
+        <div class="bath-body">
+          <h4>大浴場</h4>
+          <p>広大な大浴場で複数の源泉をご体験。9種の泉質を一度にお楽しみいただける贅沢な空間です。</p>
+        </div>
+      </div>
+      <div class="bath-card">
+        <div class="bath-img family">[ 家族風呂 イメージ ]</div>
+        <div class="bath-body">
+          <h4>家族風呂・貸切風呂</h4>
+          <p>ご家族やカップルでプライベートな湯時間をお楽しみいただける貸切風呂をご用意しています。（要予約）</p>
+        </div>
+      </div>
+      <div class="bath-card">
+        <div class="bath-img hall">[ 宴会場・食事処 イメージ ]</div>
+        <div class="bath-body">
+          <h4>宴会場・食事処</h4>
+          <p>グループ・ご家族の宴会やお食事に対応した広い宴会場・食事処を完備しています。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="section-inner">
+    <h2 class="section-title">料金のご案内（日帰り入浴）</h2>
+    <div class="section-divider"></div>
+    <table class="pricing-table">
+      <thead>
+        <tr><th>区分</th><th>料金</th><th>備考</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>大人（中学生以上）</td><td class="price-val">1,200円</td><td>バスタオル・フェイスタオル込み</td></tr>
+        <tr><td>子ども（小学生）</td><td class="price-val">600円</td><td>同上</td></tr>
+        <tr><td>幼児（3歳〜未就学）</td><td class="price-val">無料</td><td>要保護者同伴</td></tr>
+        <tr><td>日帰り入浴 受付時間</td><td class="price-val" colspan="2">10:00〜15:00（最終受付 14:00）</td></tr>
+      </tbody>
+    </table>
+    <p class="pricing-note">※ 宿泊料金はプラン・時期により異なります。お電話またはウェブにてご確認ください。<br>※ 料金・受付時間は変更になる場合があります。最新情報は公式サイト・電話にてご確認ください。</p>
+  </div>
+</section>
+
+<section class="access" id="access">
+  <div class="section-inner">
+    <h2 class="section-title">アクセス</h2>
+    <div class="section-divider"></div>
+    <div class="access-grid">
+      <div class="map-placeholder">
+        <div style="font-size:2.5rem;">🗺️</div>
+        <div>Googleマップ 埋め込みエリア</div>
+        <div style="font-size:0.75rem; opacity:0.7;">北海道登別市登別温泉町65</div>
+      </div>
+      <div class="access-info">
+        <h3>所在地・交通案内</h3>
+        <div class="access-row"><span class="label">住所</span><span>〒059-0551<br>北海道登別市登別温泉町65</span></div>
+        <div class="access-row"><span class="label">電話</span><span>0143-84-2211</span></div>
+        <div class="access-row"><span class="label">電車</span><span>JR登別駅よりバスで約15分<br>「登別温泉」バス停より徒歩すぐ</span></div>
+        <div class="access-row"><span class="label">お車</span><span>道央自動車道「登別東IC」より約10分<br>または「登別室蘭IC」より約15分</span></div>
+        <div class="access-row"><span class="label">送迎</span><span>JR登別駅より送迎あり（要予約・有料）</span></div>
+        <div class="access-row"><span class="label">駐車場</span><span>無料駐車場完備</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="cta">
+  <h2>ご宿泊・お問い合わせはこちら</h2>
+  <p>プランのご相談・ご予約はお気軽にお電話ください。<br>団体・ご宴会のご相談も承っております。</p>
+  <a href="#" class="cta-reserve-btn">ご宿泊のご予約はこちら</a><br>
+  <a href="tel:0143842211" class="cta-tel">📞 0143-84-2211</a>
+  <div class="cta-hours">受付時間：9:00〜20:00</div>
+</section>
+
+<footer>
+  <div class="footer-name">登別温泉 ホテルまほろば</div>
+  <div>〒059-0551 北海道登別市登別温泉町65　TEL：0143-84-2211</div>
+  <div style="margin-top:8px; font-size:0.75rem; opacity:0.5;">© ホテルまほろば. All Rights Reserved.</div>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  hamburger.addEventListener('click', () => mobileNav.classList.toggle('open'));
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileNav.classList.remove('open')));
+</script>
+</body>
+</html>
