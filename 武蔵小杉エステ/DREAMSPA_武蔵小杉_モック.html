@@ -1,0 +1,1151 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="小顔矯正＆毛穴洗浄 DREAM SPA 武蔵小杉店。毛穴レス×小顔整体専門サロン。">
+  <meta name="format-detection" content="telephone=no">
+  <title>小顔矯正＆毛穴洗浄 DREAM SPA 武蔵小杉店</title>
+  <style>
+    /*
+      Design philosophy: 「水面の臨床的静けさ」
+      - #eef7f7〜#ffffff の明るい余白、#1a3535 の深い情報面、#4ecdc4 のアクア導線。
+      - 実店舗名・住所・電話番号・メニュー・価格のみを表示し、画像はCSSグラデーション＋キャプションで表現。
+    */
+    :root {
+      --mist: #eef7f7;
+      --white: #ffffff;
+      --ink: #1a3535;
+      --ink-soft: #3b5d5c;
+      --aqua: #4ecdc4;
+      --aqua-deep: #238e88;
+      --line: rgba(26, 53, 53, 0.14);
+      --serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
+      --sans: "Hiragino Kaku Gothic ProN", "Yu Gothic", "YuGothic", "Noto Sans JP", sans-serif;
+      --shadow-soft: 0 22px 60px rgba(27, 75, 73, 0.12);
+      --shadow-deep: 0 24px 52px rgba(12, 42, 41, 0.24);
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--ink);
+      background: var(--white);
+      font-family: var(--sans);
+      font-feature-settings: "palt" 1;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img { max-width: 100%; }
+    :focus-visible { outline: 3px solid var(--aqua); outline-offset: 4px; }
+
+    .skip-link {
+      position: fixed;
+      z-index: 1000;
+      top: -5rem;
+      left: 1rem;
+      padding: 0.6rem 0.9rem;
+      color: var(--ink);
+      background: var(--white);
+      border-radius: 0.25rem;
+      box-shadow: var(--shadow-soft);
+      transition: top 0.16s var(--ease-out);
+    }
+    .skip-link:focus { top: 1rem; }
+
+    .mock-notice {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 30px;
+      padding: 0.3rem 1rem;
+      color: #ffffff;
+      background: var(--ink);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-align: center;
+    }
+
+    .site-header {
+      position: sticky;
+      z-index: 100;
+      top: 0;
+      border-bottom: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      transition: border-color 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
+    }
+    .site-header.is-scrolled {
+      border-bottom-color: var(--line);
+      box-shadow: 0 8px 28px rgba(26, 53, 53, 0.08);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      width: min(100% - 2rem, 1240px);
+      min-height: 78px;
+      margin: 0 auto;
+    }
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.72rem;
+      min-width: 0;
+    }
+    .brand-mark {
+      position: relative;
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
+      border: 2px solid var(--aqua);
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ffffff, #d7f4f1);
+      box-shadow: inset 0 0 0 5px rgba(78, 205, 196, 0.13);
+    }
+    .brand-mark::after {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      width: 10px;
+      height: 10px;
+      content: "";
+      border-radius: 50%;
+      background: var(--aqua);
+      box-shadow: 8px 8px 0 -3px var(--ink);
+    }
+    .brand-copy {
+      display: grid;
+      gap: 0.1rem;
+      min-width: 0;
+    }
+    .brand-category {
+      display: block;
+      color: var(--aqua-deep);
+      font-size: 0.52rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      line-height: 1.2;
+    }
+    .brand-name {
+      display: block;
+      max-width: 28rem;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: clamp(0.76rem, 1.36vw, 1rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.34;
+    }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(0.5rem, 1.6vw, 1.5rem);
+      font-size: 0.79rem;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+    .site-nav a:not(.nav-phone) {
+      position: relative;
+      padding: 0.5rem 0;
+    }
+    .site-nav a:not(.nav-phone)::after {
+      position: absolute;
+      right: 0;
+      bottom: 0.1rem;
+      left: 0;
+      height: 1px;
+      content: "";
+      background: var(--aqua);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.2s var(--ease-out);
+    }
+    .site-nav a:not(.nav-phone):hover::after,
+    .site-nav a:not(.nav-phone):focus-visible::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+    .nav-phone {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 0.45rem 0.85rem;
+      color: #ffffff;
+      background: var(--ink);
+      border: 1px solid var(--ink);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      transition: color 0.18s var(--ease-out), background 0.18s var(--ease-out), transform 0.16s var(--ease-out);
+    }
+    .nav-phone:hover { color: var(--ink); background: var(--aqua); border-color: var(--aqua); }
+    .nav-phone:active { transform: scale(0.97); }
+    .nav-toggle { display: none; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: min(760px, calc(100vh - 108px));
+      padding: clamp(4rem, 8vw, 7.75rem) 0 clamp(4.25rem, 8vw, 6rem);
+      background:
+        radial-gradient(circle at 74% 42%, rgba(78, 205, 196, 0.18) 0 2%, transparent 2.15%),
+        radial-gradient(circle at 76% 44%, rgba(78, 205, 196, 0.12) 0 14%, transparent 14.2%),
+        linear-gradient(135deg, #e2f4f4 0%, var(--mist) 42%, #ffffff 100%);
+    }
+    .hero::before {
+      position: absolute;
+      top: -15vw;
+      right: -14vw;
+      width: min(58vw, 800px);
+      height: min(58vw, 800px);
+      content: "";
+      border: 1px solid rgba(78, 205, 196, 0.34);
+      border-radius: 50%;
+      box-shadow: 0 0 0 50px rgba(78, 205, 196, 0.05), 0 0 0 110px rgba(78, 205, 196, 0.035);
+      pointer-events: none;
+    }
+    .hero::after {
+      position: absolute;
+      right: 7%;
+      bottom: -90px;
+      width: 56%;
+      height: 180px;
+      content: "";
+      border-radius: 50% 50% 0 0 / 75% 75% 0 0;
+      background: linear-gradient(90deg, transparent, rgba(78, 205, 196, 0.14), transparent);
+      filter: blur(1px);
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 0.98fr) minmax(330px, 0.88fr);
+      align-items: center;
+      gap: clamp(2.5rem, 7vw, 7rem);
+      width: min(100% - 2rem, 1240px);
+      margin: 0 auto;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin: 0 0 1.2rem;
+      color: var(--ink-soft);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      line-height: 1.5;
+    }
+    .eyebrow::before {
+      width: 2.2rem;
+      height: 1px;
+      content: "";
+      background: var(--aqua-deep);
+    }
+    .hero h1 {
+      max-width: 11.5em;
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: clamp(2.25rem, 5.45vw, 5rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1.34;
+    }
+    .hero h1 .accent-line {
+      display: block;
+      position: relative;
+      width: fit-content;
+      margin-top: 0.18em;
+    }
+    .hero h1 .accent-line::after {
+      position: absolute;
+      right: 0;
+      bottom: 0.05em;
+      left: 0;
+      z-index: -1;
+      height: 0.24em;
+      content: "";
+      background: rgba(78, 205, 196, 0.45);
+      transform: skewX(-12deg);
+    }
+    .hero-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem 1.05rem;
+      max-width: 31rem;
+      margin: 2.2rem 0 0;
+      padding: 0;
+      list-style: none;
+      color: var(--ink-soft);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.045em;
+    }
+    .hero-facts li {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .hero-facts li::before {
+      width: 0.45rem;
+      height: 0.45rem;
+      content: "";
+      border-radius: 50%;
+      background: var(--aqua);
+      box-shadow: 0 0 0 4px rgba(78, 205, 196, 0.12);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.95rem 1.15rem;
+      margin-top: 2.3rem;
+    }
+    .button-primary,
+    .button-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      min-height: 56px;
+      padding: 0.95rem 1.25rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      transition: transform 0.16s var(--ease-out), background 0.18s var(--ease-out), color 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out);
+    }
+    .button-primary {
+      color: #ffffff;
+      background: var(--ink);
+      box-shadow: 0 12px 28px rgba(26, 53, 53, 0.16);
+    }
+    .button-primary:hover { color: var(--ink); background: var(--aqua); box-shadow: 0 14px 32px rgba(78, 205, 196, 0.28); }
+    .button-secondary {
+      color: var(--ink);
+      border: 1px solid rgba(26, 53, 53, 0.42);
+      background: rgba(255, 255, 255, 0.58);
+    }
+    .button-secondary:hover { border-color: var(--aqua-deep); background: #ffffff; }
+    .button-primary:active,
+    .button-secondary:active { transform: scale(0.97); }
+    .button-arrow { font-size: 1.25em; line-height: 1; }
+
+    .visual-placeholder {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      min-height: 460px;
+      border: 1px solid rgba(78, 205, 196, 0.38);
+      background:
+        linear-gradient(122deg, rgba(255,255,255,0.92) 0 14%, transparent 14.1% 100%),
+        radial-gradient(ellipse at 24% 22%, rgba(255,255,255,0.96) 0 4%, transparent 4.1%),
+        radial-gradient(ellipse at 76% 78%, rgba(255,255,255,0.86) 0 7%, transparent 7.1%),
+        linear-gradient(145deg, #bde7e4 0%, #76cfc8 45%, #3e9692 100%);
+      box-shadow: var(--shadow-soft);
+    }
+    .visual-placeholder::before {
+      position: absolute;
+      z-index: -1;
+      top: 10%;
+      right: -22%;
+      width: 74%;
+      aspect-ratio: 1;
+      content: "";
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 48% 52% 46% 54% / 58% 42% 58% 42%;
+      box-shadow: 0 0 0 28px rgba(255, 255, 255, 0.1), 0 0 0 62px rgba(255, 255, 255, 0.08);
+      transform: rotate(-20deg);
+    }
+    .visual-placeholder::after {
+      position: absolute;
+      z-index: -1;
+      bottom: -7%;
+      left: -9%;
+      width: 68%;
+      aspect-ratio: 1;
+      content: "";
+      border-radius: 55% 45% 43% 57% / 45% 58% 42% 55%;
+      background: rgba(20, 85, 83, 0.2);
+      filter: blur(1px);
+    }
+    .placeholder-ripple {
+      position: absolute;
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      border-radius: 50%;
+    }
+    .placeholder-ripple.ripple-1 { top: 20%; left: 23%; width: 64px; height: 64px; }
+    .placeholder-ripple.ripple-2 { top: 27%; left: 30%; width: 126px; height: 126px; opacity: 0.72; }
+    .placeholder-ripple.ripple-3 { top: 34%; left: 37%; width: 194px; height: 194px; opacity: 0.46; }
+    .placeholder-caption {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: grid;
+      gap: 0.35rem;
+      padding: 1.15rem 1.25rem;
+      color: #ffffff;
+      background: linear-gradient(90deg, rgba(15, 53, 52, 0.95), rgba(15, 53, 52, 0.68));
+    }
+    .placeholder-caption span:first-child { font-size: 0.66rem; letter-spacing: 0.15em; opacity: 0.84; }
+    .placeholder-caption strong { font-family: var(--serif); font-size: clamp(1rem, 1.8vw, 1.25rem); font-weight: 700; letter-spacing: 0.08em; }
+
+    .fact-ribbon {
+      position: relative;
+      z-index: 3;
+      width: min(100% - 2rem, 1170px);
+      margin: -2.2rem auto 0;
+      padding: 1.1rem clamp(1rem, 3vw, 2rem);
+      background: #ffffff;
+      box-shadow: 0 18px 34px rgba(26, 53, 53, 0.1);
+    }
+    .fact-ribbon ul {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem 1.25rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .fact-ribbon li {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--ink);
+      font-size: 0.77rem;
+      font-weight: 700;
+      letter-spacing: 0.065em;
+      line-height: 1.55;
+    }
+    .fact-ribbon li::before {
+      width: 7px;
+      height: 7px;
+      flex: 0 0 7px;
+      content: "";
+      border-radius: 50%;
+      background: var(--aqua);
+    }
+
+    .section { padding: clamp(5rem, 10vw, 9rem) 0; }
+    .section-inner { width: min(100% - 2rem, 1170px); margin: 0 auto; }
+    .section-header { position: relative; max-width: 46rem; margin-bottom: clamp(2.5rem, 5vw, 4.8rem); }
+    .section-header::after {
+      display: block;
+      width: min(28vw, 6rem);
+      height: 2px;
+      margin-top: 1.35rem;
+      content: "";
+      background: linear-gradient(90deg, var(--aqua), rgba(78, 205, 196, 0));
+    }
+    .section-kicker {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 0 0 0.8rem;
+      color: var(--aqua-deep);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.17em;
+    }
+    .section-kicker::before { width: 2.4rem; height: 1px; content: ""; background: currentColor; }
+    .section-title {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3.6vw, 3.05rem);
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      line-height: 1.43;
+    }
+    .section-text {
+      max-width: 39rem;
+      margin: 1.25rem 0 0;
+      color: var(--ink-soft);
+      font-size: 0.94rem;
+      letter-spacing: 0.035em;
+    }
+
+    .commitment { background: var(--white); }
+    .commitment-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.86fr) minmax(0, 1.14fr);
+      align-items: center;
+      gap: clamp(2rem, 6.5vw, 7rem);
+    }
+    .tech-placeholder {
+      position: relative;
+      overflow: hidden;
+      min-height: 460px;
+      background:
+        radial-gradient(circle at 52% 38%, rgba(255,255,255,0.98) 0 3%, transparent 3.2%),
+        radial-gradient(circle at 52% 38%, transparent 0 12%, rgba(255,255,255,0.64) 12.3% 12.8%, transparent 13.1%),
+        radial-gradient(circle at 52% 38%, transparent 0 25%, rgba(255,255,255,0.52) 25.4% 25.8%, transparent 26.1%),
+        linear-gradient(145deg, #1c3d3c, #397d78 57%, #8bd9d3 100%);
+      box-shadow: var(--shadow-deep);
+    }
+    .tech-placeholder::before {
+      position: absolute;
+      top: -17%;
+      left: -13%;
+      width: 60%;
+      aspect-ratio: 1;
+      content: "";
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 50%;
+      box-shadow: 0 0 0 33px rgba(255, 255, 255, 0.07), 0 0 0 72px rgba(255, 255, 255, 0.04);
+    }
+    .tech-placeholder::after {
+      position: absolute;
+      right: 13%;
+      bottom: 13%;
+      width: 26%;
+      aspect-ratio: 1;
+      content: "";
+      border: 1px solid rgba(255,255,255,0.66);
+      border-radius: 50%;
+      box-shadow: 0 0 0 13px rgba(255,255,255,0.1);
+    }
+    .tech-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      padding: 1.15rem 1.25rem;
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      background: rgba(15, 53, 52, 0.79);
+    }
+    .commitment-copy { position: relative; padding-left: clamp(1rem, 3vw, 2rem); }
+    .commitment-copy::before {
+      position: absolute;
+      top: 0.3rem;
+      bottom: 0.3rem;
+      left: 0;
+      width: 1px;
+      content: "";
+      background: linear-gradient(var(--aqua), rgba(78, 205, 196, 0));
+    }
+    .detail-list { display: grid; gap: 0; margin: 2.1rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+    .detail-list li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 0.9rem;
+      align-items: start;
+      padding: 1.15rem 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .detail-list li::before {
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      content: "";
+      border: 1px solid var(--aqua);
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--aqua) 0 20%, transparent 23%);
+    }
+
+    .menu-section { position: relative; overflow: hidden; background: var(--mist); }
+    .menu-section::before {
+      position: absolute;
+      top: 8%;
+      right: -17rem;
+      width: 38rem;
+      height: 38rem;
+      content: "";
+      border: 1px solid rgba(78, 205, 196, 0.2);
+      border-radius: 50%;
+      box-shadow: 0 0 0 42px rgba(78, 205, 196, 0.035);
+    }
+    .menu-section .section-inner { position: relative; z-index: 1; }
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .menu-grid::before {
+      grid-column: 1 / -1;
+      width: min(28vw, 6rem);
+      height: 1px;
+      margin-bottom: 0.15rem;
+      content: "";
+      background: var(--aqua);
+    }
+    .menu-card {
+      position: relative;
+      display: flex;
+      min-height: 306px;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(1.35rem, 2.5vw, 2rem);
+      overflow: hidden;
+      border: 1px solid rgba(26, 53, 53, 0.12);
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 12px 28px rgba(26, 53, 53, 0.06);
+      transition: transform 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out), border-color 0.22s var(--ease-out);
+    }
+    .menu-card::after {
+      position: absolute;
+      right: -54px;
+      bottom: -54px;
+      width: 132px;
+      height: 132px;
+      content: "";
+      border: 1px solid rgba(78, 205, 196, 0.47);
+      border-radius: 50%;
+      box-shadow: 0 0 0 17px rgba(78, 205, 196, 0.07);
+    }
+    .menu-card:hover { border-color: rgba(78, 205, 196, 0.85); box-shadow: 0 22px 40px rgba(26, 53, 53, 0.12); transform: translateY(-6px); }
+    .menu-card:nth-child(2) { grid-column: span 2; min-height: 340px; background: linear-gradient(118deg, #ffffff 0 68%, rgba(190, 239, 235, 0.62) 68%); }
+    .menu-card:nth-child(3) { background: var(--ink); border-color: var(--ink); }
+    .menu-card:nth-child(3) .menu-number,
+    .menu-card:nth-child(3) .price-label { color: var(--aqua); }
+    .menu-card:nth-child(3) .menu-name,
+    .menu-card:nth-child(3) .price { color: #ffffff; }
+    .menu-card:nth-child(3)::after { border-color: rgba(78, 205, 196, 0.7); }
+    .menu-number { display: block; color: var(--aqua-deep); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; }
+    .menu-name {
+      position: relative;
+      z-index: 1;
+      margin: 1.5rem 0;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: clamp(1.15rem, 1.85vw, 1.48rem);
+      font-weight: 700;
+      letter-spacing: 0.055em;
+      line-height: 1.65;
+    }
+    .price-block { position: relative; z-index: 1; display: flex; align-items: baseline; gap: 0.5rem; }
+    .price-label { color: var(--ink-soft); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; }
+    .price { color: var(--ink); font-size: clamp(1.6rem, 2.7vw, 2.1rem); font-weight: 700; letter-spacing: 0.02em; }
+
+    .space-section { background: #ffffff; }
+    .space-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(1rem, 3vw, 2rem);
+    }
+    .space-card { position: relative; min-height: 410px; overflow: hidden; background: var(--ink); }
+    .space-card.room {
+      background:
+        linear-gradient(122deg, rgba(255,255,255,0.9) 0 13%, transparent 13.2% 100%),
+        linear-gradient(145deg, #cfefeb, #7fcac4 52%, #397e79 100%);
+    }
+    .space-card.chair {
+      background:
+        radial-gradient(ellipse at 58% 40%, rgba(255,255,255,0.8) 0 8%, transparent 8.3%),
+        linear-gradient(145deg, #173837 0%, #316e6a 55%, #76c8c1 100%);
+    }
+    .space-card.room::before {
+      position: absolute;
+      top: 15%;
+      right: 14%;
+      width: 46%;
+      height: 52%;
+      content: "";
+      border: 1px solid rgba(255,255,255,0.76);
+      background: linear-gradient(155deg, rgba(255,255,255,0.2), rgba(255,255,255,0.03));
+      box-shadow: 18px 18px 0 rgba(20, 82, 80, 0.1);
+      transform: skewY(-4deg);
+    }
+    .space-card.room::after {
+      position: absolute;
+      bottom: 18%;
+      left: 12%;
+      width: 47%;
+      height: 20%;
+      content: "";
+      border: 1px solid rgba(255,255,255,0.72);
+      border-radius: 52% 52% 14% 14%;
+      background: rgba(255,255,255,0.2);
+      box-shadow: 9px 10px 0 rgba(20, 82, 80, 0.12);
+    }
+    .space-card.chair::before {
+      position: absolute;
+      top: 13%;
+      left: 22%;
+      width: 43%;
+      height: 65%;
+      content: "";
+      border: 1px solid rgba(255,255,255,0.76);
+      border-radius: 50% 50% 18% 18% / 27% 27% 12% 12%;
+      background: linear-gradient(155deg, rgba(255,255,255,0.34), rgba(255,255,255,0.06));
+      box-shadow: 12px 13px 0 rgba(11, 56, 54, 0.22);
+      transform: rotate(13deg);
+    }
+    .space-card.chair::after {
+      position: absolute;
+      right: 5%;
+      bottom: 5%;
+      width: 62%;
+      aspect-ratio: 1;
+      content: "";
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 50%;
+      box-shadow: 0 0 0 32px rgba(255,255,255,0.04);
+    }
+    .space-card-content {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 2;
+      padding: 1.35rem 1.45rem;
+      color: #ffffff;
+      background: linear-gradient(90deg, rgba(15, 53, 52, 0.97), rgba(15, 53, 52, 0.67));
+    }
+    .space-card-content p { margin: 0 0 0.3rem; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.15em; opacity: 0.8; }
+    .space-card-content h3 { margin: 0; font-family: var(--serif); font-size: clamp(1.15rem, 2vw, 1.45rem); font-weight: 700; letter-spacing: 0.08em; }
+
+    .information { position: relative; overflow: hidden; color: #ffffff; background: var(--ink); }
+    .information::before {
+      position: absolute;
+      top: -18rem;
+      right: -16rem;
+      width: 42rem;
+      height: 42rem;
+      content: "";
+      border: 1px solid rgba(78, 205, 196, 0.22);
+      border-radius: 50%;
+      box-shadow: 0 0 0 50px rgba(78, 205, 196, 0.045), 0 0 0 110px rgba(78, 205, 196, 0.025);
+    }
+    .information .section-inner { position: relative; z-index: 1; }
+    .information .section-kicker { color: var(--aqua); }
+    .information .section-title { color: #ffffff; }
+    .information-layout { display: grid; grid-template-columns: 0.94fr 1.06fr; gap: clamp(2rem, 6vw, 6.5rem); align-items: start; }
+    .information-note { margin: 1.35rem 0 0; color: rgba(255,255,255,0.72); font-size: 0.9rem; letter-spacing: 0.04em; }
+    .info-list { margin: 0; border-top: 1px solid rgba(255,255,255,0.24); }
+    .info-row { display: grid; grid-template-columns: minmax(96px, 0.25fr) 1fr; gap: 1rem; padding: 1.35rem 0; border-bottom: 1px solid rgba(255,255,255,0.24); }
+    .info-row dt { display: flex; align-items: center; gap: 0.55rem; color: var(--aqua); font-size: 0.71rem; font-weight: 700; letter-spacing: 0.14em; }
+    .info-row dt::before { width: 1.3rem; height: 1px; content: ""; background: currentColor; }
+    .info-row dd { margin: 0; color: #ffffff; font-size: 0.97rem; font-weight: 500; letter-spacing: 0.045em; }
+    .info-row address { font-style: normal; }
+    .info-phone { display: inline-block; font-family: var(--serif); font-size: clamp(1.22rem, 2.3vw, 1.65rem); font-weight: 700; letter-spacing: 0.05em; transition: color 0.18s var(--ease-out); }
+    .info-phone:hover { color: var(--aqua); }
+
+    .reservation { padding: clamp(4rem, 8vw, 7.2rem) 0; background: linear-gradient(135deg, #dff3f2, #ffffff 62%); }
+    .reservation-box {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 2rem;
+      padding: clamp(1.7rem, 4.5vw, 3.3rem);
+      color: #ffffff;
+      background: var(--ink);
+      box-shadow: var(--shadow-deep);
+    }
+    .reservation-box::after {
+      position: absolute;
+      top: 50%;
+      right: -1.4rem;
+      width: min(32vw, 310px);
+      aspect-ratio: 1;
+      content: "";
+      border: 1px solid rgba(78,205,196,0.55);
+      border-radius: 50%;
+      box-shadow: 0 0 0 25px rgba(78,205,196,0.08), 0 0 0 58px rgba(78,205,196,0.04);
+      transform: translateY(-50%);
+    }
+    .reservation-copy { position: relative; z-index: 1; }
+    .reservation-label { margin: 0 0 0.8rem; color: var(--aqua); font-size: 0.71rem; font-weight: 700; letter-spacing: 0.15em; }
+    .reservation-title { margin: 0; color: #ffffff; font-family: var(--serif); font-size: clamp(1.55rem, 3vw, 2.5rem); font-weight: 700; letter-spacing: 0.06em; line-height: 1.45; }
+    .reservation-meta { margin: 0.85rem 0 0; color: rgba(255,255,255,0.75); font-size: 0.83rem; letter-spacing: 0.045em; }
+    .phone-cta {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      justify-items: end;
+      gap: 0.28rem;
+      min-width: min(100%, 270px);
+      padding: 0.85rem 0 0.85rem 1.7rem;
+      border-left: 1px solid rgba(255,255,255,0.26);
+      text-align: right;
+    }
+    .phone-cta span { color: rgba(255,255,255,0.7); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; }
+    .phone-cta strong { color: #ffffff; font-family: var(--serif); font-size: clamp(1.65rem, 3vw, 2.35rem); font-weight: 700; letter-spacing: 0.05em; line-height: 1.25; transition: color 0.18s var(--ease-out); }
+    .phone-cta:hover strong { color: var(--aqua); }
+
+    .site-footer { color: rgba(255,255,255,0.76); background: #0e2424; }
+    .footer-inner { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: 2rem; width: min(100% - 2rem, 1170px); margin: 0 auto; padding: 3rem 0 2rem; }
+    .footer-brand { display: flex; align-items: center; gap: 0.8rem; color: #ffffff; font-family: var(--serif); font-size: 1rem; font-weight: 700; letter-spacing: 0.05em; line-height: 1.55; }
+    .footer-wordmark { display: grid; gap: 0.18rem; }
+    .footer-wordmark > span:last-child { color: #ffffff; }
+    .footer-brand .brand-mark { flex-basis: 32px; width: 32px; height: 32px; border-color: var(--aqua); background: rgba(255,255,255,0.08); }
+    .footer-address { margin: 1.25rem 0 0; font-size: 0.82rem; font-style: normal; letter-spacing: 0.04em; line-height: 1.9; }
+    .footer-links { display: grid; align-content: start; justify-items: end; gap: 0.7rem; font-size: 0.84rem; letter-spacing: 0.06em; text-align: right; }
+    .footer-links a { color: #ffffff; font-weight: 700; transition: color 0.18s var(--ease-out); }
+    .footer-links a:hover { color: var(--aqua); }
+    .footer-bottom { display: flex; justify-content: space-between; width: min(100% - 2rem, 1170px); margin: 0 auto; padding: 1.1rem 0 1.55rem; border-top: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.5); font-size: 0.66rem; letter-spacing: 0.09em; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .visual-placeholder::before { animation: drift 12s var(--ease-in-out) infinite alternate; }
+      .tech-placeholder::after { animation: pulse-ring 5s var(--ease-in-out) infinite; }
+      .placeholder-ripple { animation: ripple 6s var(--ease-in-out) infinite; }
+      .placeholder-ripple.ripple-2 { animation-delay: -1.3s; }
+      .placeholder-ripple.ripple-3 { animation-delay: -2.6s; }
+    }
+    @keyframes drift { to { transform: rotate(-10deg) translate(-1.5%, 1.5%); } }
+    @keyframes pulse-ring { 50% { opacity: 0.45; transform: scale(1.08); } }
+    @keyframes ripple { 50% { opacity: 0.4; transform: scale(1.07); } }
+
+    @media (max-width: 920px) {
+      .site-nav { gap: 0.7rem; }
+      .site-nav a:not(.nav-phone) { display: none; }
+      .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(280px, 0.82fr); gap: 2.5rem; }
+      .visual-placeholder { min-height: 400px; }
+      .fact-ribbon ul { grid-template-columns: repeat(2, 1fr); }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .menu-card:last-child { grid-column: span 2; min-height: 250px; }
+    }
+
+    @media (max-width: 720px) {
+      .header-inner { min-height: 68px; }
+      .brand-name { max-width: 15.7rem; font-size: 0.73rem; }
+      .brand-category { font-size: 0.46rem; letter-spacing: 0.1em; }
+      .nav-phone { display: none; }
+      .nav-toggle {
+        display: inline-grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        padding: 0;
+        border: 1px solid rgba(26,53,53,0.25);
+        background: #ffffff;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .nav-toggle span,
+      .nav-toggle::before,
+      .nav-toggle::after { display: block; width: 18px; height: 1px; content: ""; background: currentColor; transition: transform 0.2s var(--ease-out), opacity 0.2s var(--ease-out); }
+      .nav-toggle span { margin: 4px 0; }
+      .nav-toggle[aria-expanded="true"] span { opacity: 0; }
+      .nav-toggle[aria-expanded="true"]::before { transform: translateY(5px) rotate(45deg); }
+      .nav-toggle[aria-expanded="true"]::after { transform: translateY(-5px) rotate(-45deg); }
+      .site-nav {
+        position: absolute;
+        top: calc(100% + 1px);
+        right: 0;
+        left: 0;
+        display: grid;
+        gap: 0;
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 1rem;
+        background: #ffffff;
+        border-bottom: 1px solid transparent;
+        box-shadow: 0 16px 28px rgba(26,53,53,0);
+        opacity: 0;
+        pointer-events: none;
+        transition: max-height 0.25s var(--ease-out), padding 0.25s var(--ease-out), opacity 0.18s var(--ease-out), border-color 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out);
+      }
+      .site-nav.is-open { max-height: 340px; padding: 0.5rem 1rem 1rem; border-bottom-color: var(--line); box-shadow: 0 16px 28px rgba(26,53,53,0.1); opacity: 1; pointer-events: auto; }
+      .site-nav a:not(.nav-phone) { display: block; padding: 0.85rem 0; border-bottom: 1px solid var(--line); }
+      .site-nav .nav-phone { display: inline-flex; margin-top: 0.85rem; }
+      .hero { min-height: auto; padding-top: 4rem; }
+      .hero-grid { grid-template-columns: 1fr; gap: 2.6rem; }
+      .hero h1 { max-width: 11em; }
+      .visual-placeholder { min-height: 370px; }
+      .fact-ribbon { margin-top: -1.25rem; }
+      .commitment-grid,
+      .information-layout,
+      .reservation-box { grid-template-columns: 1fr; }
+      .commitment-grid { gap: 2.4rem; }
+      .commitment-grid .tech-placeholder { order: 2; min-height: 350px; }
+      .information-layout { gap: 2.4rem; }
+      .phone-cta { justify-items: start; padding: 1.25rem 0 0; border-top: 1px solid rgba(255,255,255,0.26); border-left: 0; text-align: left; }
+      .space-layout { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .footer-links { justify-items: start; text-align: left; }
+    }
+
+    @media (max-width: 480px) {
+      .mock-notice { min-height: 28px; font-size: 0.62rem; }
+      .header-inner { width: min(100% - 1.25rem, 1240px); }
+      .brand-mark { flex-basis: 29px; width: 29px; height: 29px; }
+      .brand-mark::after { top: 5px; left: 5px; width: 9px; height: 9px; }
+      .brand-name { max-width: 14.5rem; font-size: 0.65rem; }
+      .brand-category { font-size: 0.42rem; }
+      .hero-grid,
+      .section-inner,
+      .fact-ribbon,
+      .footer-inner,
+      .footer-bottom { width: min(100% - 1.5rem, 1170px); }
+      .hero { padding-top: 3.35rem; }
+      .hero h1 { font-size: clamp(2rem, 10.2vw, 2.55rem); letter-spacing: 0.05em; }
+      .hero-facts { display: grid; gap: 0.55rem; font-size: 0.78rem; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; }
+      .button-primary,
+      .button-secondary { width: 100%; }
+      .visual-placeholder { min-height: 324px; }
+      .placeholder-ripple.ripple-1 { width: 46px; height: 46px; }
+      .placeholder-ripple.ripple-2 { width: 92px; height: 92px; }
+      .placeholder-ripple.ripple-3 { width: 142px; height: 142px; }
+      .fact-ribbon { padding: 1rem; }
+      .fact-ribbon ul { grid-template-columns: 1fr; gap: 0.55rem; }
+      .section { padding: 4.25rem 0; }
+      .section-title { font-size: 1.75rem; }
+      .tech-placeholder { min-height: 320px; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .menu-card { min-height: 245px; }
+      .menu-card:nth-child(2),
+      .menu-card:last-child { grid-column: auto; min-height: 245px; }
+      .space-card { min-height: 335px; }
+      .info-row { grid-template-columns: 1fr; gap: 0.35rem; padding: 1.2rem 0; }
+      .reservation-box { gap: 1.35rem; padding: 1.5rem 1.25rem; }
+      .reservation-title { font-size: 1.45rem; }
+      .phone-cta strong { font-size: 1.55rem; }
+      .footer-bottom { display: grid; gap: 0.3rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <div class="mock-notice">これは改善イメージ（モック）です</div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand-lockup" href="#top" aria-label="小顔矯正＆毛穴洗浄 DREAM SPA 武蔵小杉店 トップへ">
+        <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-copy">
+            <span class="brand-category">毛穴レス×小顔整体専門サロン</span>
+            <span class="brand-name">小顔矯正＆毛穴洗浄 DREAM SPA 武蔵小杉店</span>
+          </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="メニューを開く" aria-controls="siteNav" aria-expanded="false"><span></span></button>
+      <nav class="site-nav" id="siteNav" aria-label="主要メニュー">
+        <a href="#commitment">こだわり</a>
+        <a href="#menu">メニュー</a>
+        <a href="#space">施術空間</a>
+        <a href="#information">店舗情報</a>
+        <a class="nav-phone" href="tel:07091801578">070-9180-1578</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">毛穴レス×小顔整体専門サロン</p>
+          <h1 id="heroTitle">その場しのぎで終わらない<span class="accent-line">毛穴改善</span></h1>
+          <ul class="hero-facts" aria-label="店舗の特徴">
+            <li>ララピール毛穴洗浄技術</li>
+            <li>完全個室・完全予約制</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="button-primary" href="tel:07091801578"><span>予約・お問い合わせ</span><span class="button-arrow" aria-hidden="true">→</span></a>
+            <a class="button-secondary" href="#menu">メニューを見る</a>
+          </div>
+        </div>
+
+        <div class="visual-placeholder" role="img" aria-label="毛穴洗浄の水面を表現したCSSグラデーションの画像プレースホルダー">
+          <span class="placeholder-ripple ripple-1" aria-hidden="true"></span>
+          <span class="placeholder-ripple ripple-2" aria-hidden="true"></span>
+          <span class="placeholder-ripple ripple-3" aria-hidden="true"></span>
+          <div class="placeholder-caption">
+            <span>ララピール毛穴洗浄技術</span>
+            <strong>毛穴洗浄イメージ</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="fact-ribbon" aria-label="店舗のこだわり">
+      <ul>
+        <li>ララピール毛穴洗浄技術</li>
+        <li>完全個室・完全予約制</li>
+        <li>リクライニングチェア</li>
+        <li>ドリンクサービス</li>
+      </ul>
+    </aside>
+
+    <section class="section commitment" id="commitment" aria-labelledby="commitmentTitle">
+      <div class="section-inner commitment-grid">
+        <div class="tech-placeholder" role="img" aria-label="ララピール毛穴洗浄技術を表現したCSSグラデーションの画像プレースホルダー">
+          <span class="tech-caption">ララピール毛穴洗浄技術</span>
+        </div>
+        <div class="commitment-copy">
+          <p class="section-kicker">COMMITMENT</p>
+          <h2 class="section-title" id="commitmentTitle">ララピール毛穴洗浄技術</h2>
+          <p class="section-text">毛穴レス×小顔整体専門サロンとして、「ララピール」毛穴洗浄技術をご案内しています。</p>
+          <ul class="detail-list">
+            <li>ララピール毛穴洗浄技術</li>
+            <li>完全個室・完全予約制</li>
+            <li>リクライニングチェア</li>
+            <li>ドリンクサービス</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="menu" aria-labelledby="menuTitle">
+      <div class="section-inner">
+        <header class="section-header">
+          <p class="section-kicker">MENU</p>
+          <h2 class="section-title" id="menuTitle">メニュー</h2>
+        </header>
+        <div class="menu-grid">
+          <article class="menu-card">
+            <span class="menu-number">01</span>
+            <h3 class="menu-name">毛穴吸引＋水光ツヤ背パック＋15倍美顔器導入</h3>
+            <div class="price-block"><span class="price-label">PRICE</span><span class="price">¥12,300</span></div>
+          </article>
+          <article class="menu-card">
+            <span class="menu-number">02</span>
+            <h3 class="menu-name">毛穴吸引＋水光ツヤ背パック</h3>
+            <div class="price-block"><span class="price-label">PRICE</span><span class="price">¥11,300</span></div>
+          </article>
+          <article class="menu-card">
+            <span class="menu-number">03</span>
+            <h3 class="menu-name">小顔矯正</h3>
+            <div class="price-block"><span class="price-label">PRICE</span><span class="price">¥12,000</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section space-section" id="space" aria-labelledby="spaceTitle">
+      <div class="section-inner">
+        <header class="section-header">
+          <p class="section-kicker">SPACE</p>
+          <h2 class="section-title" id="spaceTitle">施術空間</h2>
+          <p class="section-text">完全個室・完全予約制。リクライニングチェアとドリンクサービスをご用意しています。</p>
+        </header>
+        <div class="space-layout">
+          <article class="space-card room" role="img" aria-label="完全個室を表現したCSSグラデーションの画像プレースホルダー">
+            <div class="space-card-content">
+              <p>施術空間</p>
+              <h3>完全個室・完全予約制</h3>
+            </div>
+          </article>
+          <article class="space-card chair" role="img" aria-label="リクライニングチェアを表現したCSSグラデーションの画像プレースホルダー">
+            <div class="space-card-content">
+              <p>施術空間</p>
+              <h3>リクライニングチェア</h3>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section information" id="information" aria-labelledby="informationTitle">
+      <div class="section-inner information-layout">
+        <div>
+          <p class="section-kicker">INFORMATION</p>
+          <h2 class="section-title" id="informationTitle">店舗情報</h2>
+          <p class="information-note">小顔矯正＆毛穴洗浄 DREAM SPA 武蔵小杉店</p>
+        </div>
+        <dl class="info-list">
+          <div class="info-row">
+            <dt>営業時間</dt>
+            <dd>10:00〜21:00（最終受付19:30）</dd>
+          </div>
+          <div class="info-row">
+            <dt>定休日</dt>
+            <dd>不定休</dd>
+          </div>
+          <div class="info-row">
+            <dt>TEL</dt>
+            <dd><a class="info-phone" href="tel:07091801578">070-9180-1578</a></dd>
+          </div>
+          <div class="info-row">
+            <dt>住所</dt>
+            <dd><address>神奈川県川崎市中原区小杉町３丁目２５３−５ オベリスク小杉 401号室</address></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="reservation" aria-labelledby="reservationTitle">
+      <div class="section-inner">
+        <div class="reservation-box">
+          <div class="reservation-copy">
+            <p class="reservation-label">RESERVATION</p>
+            <h2 class="reservation-title" id="reservationTitle">予約・お問い合わせ</h2>
+            <p class="reservation-meta">営業時間 10:00〜21:00（最終受付19:30）／不定休</p>
+          </div>
+          <a class="phone-cta" href="tel:07091801578" aria-label="070-9180-1578へ電話する">
+            <span>PHONE</span>
+            <strong>070-9180-1578</strong>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <a class="footer-brand" href="#top">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="footer-wordmark">
+            <span class="brand-category">毛穴レス×小顔整体専門サロン</span>
+            <span>小顔矯正＆毛穴洗浄 DREAM SPA 武蔵小杉店</span>
+          </span>
+        </a>
+        <address class="footer-address">神奈川県川崎市中原区小杉町３丁目２５３−５ オベリスク小杉 401号室</address>
+      </div>
+      <div class="footer-links">
+        <a href="tel:07091801578">TEL：070-9180-1578</a>
+        <span>営業時間：10:00〜21:00（最終受付19:30）</span>
+        <span>不定休</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>小顔矯正＆毛穴洗浄 DREAM SPA 武蔵小杉店</span>
+      <span>これは改善イメージ（モック）です</span>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const header = document.getElementById('siteHeader');
+      const toggle = document.getElementById('navToggle');
+      const nav = document.getElementById('siteNav');
+      const navLinks = nav.querySelectorAll('a');
+
+      const updateHeader = () => {
+        header.classList.toggle('is-scrolled', window.scrollY > 8);
+      };
+
+      const closeNav = () => {
+        nav.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'メニューを開く');
+      };
+
+      toggle.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        toggle.setAttribute('aria-label', isOpen ? 'メニューを閉じる' : 'メニューを開く');
+      });
+
+      navLinks.forEach((link) => {
+        link.addEventListener('click', closeNav);
+      });
+
+      window.addEventListener('scroll', updateHeader, { passive: true });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 720) closeNav();
+      });
+      updateHeader();
+    })();
+  </script>
+</body>
+</html>

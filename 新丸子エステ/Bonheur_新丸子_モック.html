@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="salon Bonheur｜ドライヘッドスパ×よもぎ蒸しの完全貸切プライベートサロン（女性限定）">
+  <title>salon Bonheur｜新丸子</title>
+  <style>
+    /*
+      デザイン方針：静かな植物標本
+      深いグリーン、よもぎグリーン、生成りの余白、植物を想起させる有機的な線を用い、
+      完全貸切の静けさと事実に基づく専門性を端正に伝える。
+      すべての視覚的判断で「完全貸切・誰にも会わないプライベート空間」を損なわないこと。
+    */
+    :root {
+      --paper: #f5f0e8;
+      --paper-deep: #ece4d7;
+      --white: #ffffff;
+      --ink: #2a3a28;
+      --ink-soft: #4a5745;
+      --herb: #7a9463;
+      --herb-dark: #5c744b;
+      --line: rgba(42, 58, 40, 0.18);
+      --warm-line: rgba(122, 148, 99, 0.34);
+      --shadow: 0 18px 45px rgba(42, 58, 40, 0.10);
+      --serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
+      --sans: "Hiragino Kaku Gothic ProN", "Yu Gothic", "YuGothic", "Noto Sans JP", sans-serif;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--white);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.8;
+      letter-spacing: 0.035em;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img { max-width: 100%; }
+    ::selection { color: var(--white); background: var(--herb); }
+    :focus-visible { outline: 3px solid var(--herb); outline-offset: 4px; }
+
+    .mock-notice {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 29px;
+      padding: 5px 16px;
+      color: var(--ink-soft);
+      background: #e9e3d8;
+      font-size: 11px;
+      line-height: 1.4;
+      letter-spacing: 0.11em;
+      text-align: center;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      z-index: 40;
+      top: 0;
+      background: rgba(255, 255, 255, 0.93);
+      border-bottom: 1px solid rgba(42, 58, 40, 0.08);
+      backdrop-filter: blur(12px);
+      transition: box-shadow 180ms var(--ease-out), background 180ms var(--ease-out);
+    }
+    .site-header.is-scrolled { box-shadow: 0 8px 24px rgba(42, 58, 40, 0.09); }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 82px;
+    }
+    .brand {
+      display: inline-flex;
+      flex: 0 0 auto;
+      flex-direction: column;
+      min-width: 166px;
+      padding: 5px 0 7px;
+      color: var(--ink);
+      border-top: 1px solid rgba(122, 148, 99, 0.52);
+      line-height: 1;
+    }
+    .brand-name {
+      position: relative;
+      display: inline-block;
+      width: fit-content;
+      padding-bottom: 7px;
+      font-family: var(--serif);
+      font-size: clamp(20px, 2vw, 26px);
+      font-weight: 500;
+      letter-spacing: 0.11em;
+    }
+    .brand-name::after {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 28px;
+      height: 1px;
+      content: "";
+      background: var(--herb);
+    }
+    .brand-place {
+      margin-top: 7px;
+      color: var(--herb-dark);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+    }
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2vw, 28px);
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .header-nav a {
+      position: relative;
+      padding: 8px 0;
+      transition: color 160ms var(--ease-out);
+    }
+    .header-nav a::after {
+      position: absolute;
+      right: 0;
+      bottom: 3px;
+      left: 0;
+      height: 1px;
+      content: "";
+      background: var(--herb);
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 180ms var(--ease-out);
+    }
+    .header-nav a:hover { color: var(--herb-dark); }
+    .header-nav a:hover::after { transform: scaleX(1); transform-origin: left center; }
+    .header-contact {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px 9px;
+      color: var(--white);
+      background: var(--ink);
+      border: 1px solid var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      transition: transform 160ms var(--ease-out), background 160ms var(--ease-out);
+    }
+    .header-contact:hover { background: var(--herb-dark); }
+    .header-contact:active { transform: scale(0.97); }
+    .header-contact small { color: rgba(255,255,255,.72); font-size: 10px; letter-spacing: .12em; }
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      color: var(--ink);
+      background: transparent;
+      border: 1px solid var(--line);
+      cursor: pointer;
+    }
+    .menu-toggle-bars,
+    .menu-toggle-bars::before,
+    .menu-toggle-bars::after {
+      display: block;
+      width: 18px;
+      height: 1px;
+      margin: auto;
+      content: "";
+      background: currentColor;
+      transition: transform 180ms var(--ease-out), opacity 180ms var(--ease-out);
+    }
+    .menu-toggle-bars { position: relative; }
+    .menu-toggle-bars::before { position: absolute; top: -6px; }
+    .menu-toggle-bars::after { position: absolute; top: 6px; }
+    .menu-toggle[aria-expanded="true"] .menu-toggle-bars { background: transparent; }
+    .menu-toggle[aria-expanded="true"] .menu-toggle-bars::before { transform: translateY(6px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] .menu-toggle-bars::after { transform: translateY(-6px) rotate(-45deg); }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      padding: clamp(42px, 7vw, 92px) 0 clamp(58px, 8vw, 112px);
+      overflow: hidden;
+      background:
+        linear-gradient(112deg, rgba(245,240,232,0.98) 0%, rgba(245,240,232,0.98) 48%, rgba(255,255,255,0.92) 100%);
+    }
+    .hero::before {
+      position: absolute;
+      z-index: -1;
+      top: -92px;
+      right: 3%;
+      width: 210px;
+      height: 438px;
+      content: "";
+      opacity: 0.72;
+      border: 1px solid var(--warm-line);
+      border-radius: 84% 16% 79% 21% / 74% 23% 77% 26%;
+      box-shadow: -64px 112px 0 -63px rgba(122,148,99,.32);
+      transform: rotate(33deg);
+    }
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      bottom: -168px;
+      left: -40px;
+      width: 174px;
+      height: 390px;
+      content: "";
+      opacity: 0.58;
+      border: 1px solid var(--warm-line);
+      border-radius: 87% 13% 78% 22% / 72% 26% 74% 28%;
+      box-shadow: 47px -108px 0 -46px rgba(122,148,99,.24);
+      transform: rotate(20deg);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.94fr) minmax(340px, 1.06fr);
+      align-items: center;
+      gap: clamp(34px, 7vw, 100px);
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 22px;
+      color: var(--herb-dark);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      line-height: 1.4;
+    }
+    .eyebrow::before {
+      width: 30px;
+      height: 1px;
+      content: "";
+      background: var(--herb);
+    }
+    .hero h1,
+    .section-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 500;
+      letter-spacing: 0.07em;
+    }
+    .hero h1 {
+      max-width: 610px;
+      font-size: clamp(35px, 4.7vw, 64px);
+      line-height: 1.33;
+    }
+    .hero h1 strong { display: block; font-weight: 500; }
+    .hero h1 em { color: var(--herb-dark); font-style: normal; }
+    .hero-lead {
+      max-width: 480px;
+      margin: 27px 0 0;
+      color: var(--ink-soft);
+      font-size: 15px;
+      line-height: 2;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin-top: 28px;
+    }
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      min-height: 31px;
+      padding: 5px 10px;
+      color: var(--ink);
+      background: rgba(255,255,255,.60);
+      border: 1px solid rgba(42,58,40,.18);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-top: 34px;
+    }
+    .button-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      min-width: 222px;
+      min-height: 58px;
+      padding: 14px 22px;
+      color: var(--white);
+      background: var(--herb-dark);
+      border: 1px solid var(--herb-dark);
+      box-shadow: 0 10px 20px rgba(92, 116, 75, .18);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .09em;
+      transition: transform 160ms var(--ease-out), background 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+    }
+    .button-primary:hover { background: var(--ink); box-shadow: 0 13px 25px rgba(42,58,40,.22); transform: translateY(-2px); }
+    .button-primary:active { transform: scale(.97); }
+    .arrow { font-size: 19px; font-weight: 400; line-height: 1; }
+    .hero-phone {
+      display: inline-flex;
+      flex-direction: column;
+      padding: 2px 0;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .hero-phone small { color: var(--ink-soft); font-size: 10px; font-weight: 700; letter-spacing: .13em; }
+    .hero-phone strong { margin-top: 8px; font-size: 18px; font-weight: 600; letter-spacing: .08em; }
+
+    .visual-placeholder {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      min-height: 458px;
+      padding: 28px;
+      overflow: hidden;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 23% 18%, rgba(255,255,255,.68) 0 7%, transparent 7.5%),
+        radial-gradient(ellipse at 72% 12%, rgba(197,211,182,.7) 0 13%, transparent 13.5%),
+        radial-gradient(ellipse at 84% 70%, rgba(86,113,71,.45) 0 19%, transparent 19.5%),
+        linear-gradient(138deg, #d9e1ce 0%, #9aaf84 42%, #4f6a48 100%);
+      box-shadow: var(--shadow);
+    }
+    .visual-placeholder::before {
+      position: absolute;
+      top: -57px;
+      right: 10px;
+      width: 222px;
+      height: 393px;
+      content: "";
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 86% 14% 80% 20% / 75% 24% 76% 25%;
+      transform: rotate(-27deg);
+    }
+    .visual-placeholder::after {
+      position: absolute;
+      right: 48%;
+      bottom: -40px;
+      width: 1px;
+      height: 430px;
+      content: "";
+      background: linear-gradient(to top, rgba(255,255,255,0), rgba(255,255,255,.56) 20%, rgba(255,255,255,.24));
+      transform: rotate(27deg);
+      transform-origin: bottom center;
+    }
+    .placeholder-caption {
+      position: relative;
+      z-index: 1;
+      max-width: 270px;
+      padding: 15px 16px;
+      background: rgba(42,58,40,.80);
+      border-left: 2px solid var(--paper);
+      font-family: var(--serif);
+      font-size: clamp(18px, 2.3vw, 25px);
+      letter-spacing: .09em;
+      line-height: 1.55;
+    }
+    .placeholder-note {
+      position: absolute;
+      z-index: 1;
+      top: 22px;
+      left: 22px;
+      padding: 5px 8px;
+      color: rgba(255,255,255,.86);
+      border: 1px solid rgba(255,255,255,.48);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+    .vertical-label {
+      position: absolute;
+      right: -11px;
+      bottom: 22px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      min-height: 126px;
+      padding: 14px 8px;
+      color: var(--white);
+      background: var(--ink);
+      font-family: var(--serif);
+      font-size: 13px;
+      letter-spacing: .18em;
+      writing-mode: vertical-rl;
+    }
+
+    .section { padding: clamp(72px, 10vw, 140px) 0; }
+    .section-kicker {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 16px;
+      color: var(--herb-dark);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .16em;
+    }
+    .section-kicker .number {
+      display: inline-grid;
+      width: 27px;
+      height: 27px;
+      place-items: center;
+      color: var(--white);
+      background: var(--herb);
+      font-size: 10px;
+      letter-spacing: 0;
+    }
+    .section-title { font-size: clamp(28px, 3.5vw, 46px); line-height: 1.48; }
+    .section-title strong { font-weight: 500; color: var(--herb-dark); }
+    .section-copy {
+      max-width: 600px;
+      margin: 24px 0 0;
+      color: var(--ink-soft);
+      font-size: 15px;
+      line-height: 2.05;
+    }
+
+    .commitment { background: var(--white); }
+    .commitment-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, .75fr);
+      gap: 40px;
+      align-items: end;
+      padding-bottom: 47px;
+      border-bottom: 1px solid var(--line);
+    }
+    .commitment-note {
+      justify-self: end;
+      max-width: 290px;
+      margin: 0;
+      padding: 16px 0 16px 18px;
+      color: var(--ink-soft);
+      border-left: 2px solid var(--herb);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+    .commitment-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .commitment-item {
+      min-height: 265px;
+      padding: 34px 28px 37px;
+      border-right: 1px solid var(--line);
+    }
+    .commitment-item:first-child { border-left: 1px solid var(--line); }
+    .commitment-icon {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      margin-bottom: 29px;
+      color: var(--herb-dark);
+      border: 1px solid var(--warm-line);
+      border-radius: 50%;
+      font-family: var(--serif);
+      font-size: 18px;
+    }
+    .commitment-item h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 500;
+      letter-spacing: .07em;
+      line-height: 1.6;
+    }
+    .commitment-item p {
+      margin: 15px 0 0;
+      color: var(--ink-soft);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .care-section {
+      position: relative;
+      overflow: hidden;
+      background: var(--paper);
+    }
+    .care-section::before {
+      position: absolute;
+      top: 6%;
+      left: -101px;
+      width: 214px;
+      height: 492px;
+      content: "";
+      opacity: .54;
+      border: 1px solid var(--warm-line);
+      border-radius: 82% 18% 78% 22% / 73% 25% 75% 27%;
+      box-shadow: 63px 108px 0 -62px rgba(122,148,99,.25);
+      transform: rotate(-31deg);
+    }
+    .care-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(320px, .9fr);
+      gap: clamp(34px, 7vw, 90px);
+      align-items: center;
+    }
+    .care-layout { display: grid; gap: 18px; }
+    .care-visual {
+      position: relative;
+      min-height: 360px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 28%, rgba(255,255,255,.7) 0 8%, transparent 8.4%),
+        radial-gradient(ellipse at 76% 69%, rgba(255,255,255,.32) 0 18%, transparent 18.5%),
+        linear-gradient(134deg, #b3c29d 0%, #7a9463 54%, #42563d 100%);
+      box-shadow: var(--shadow);
+    }
+    .care-visual::before,
+    .care-visual::after {
+      position: absolute;
+      content: "";
+      border: 1px solid rgba(255,255,255,.52);
+      border-radius: 52% 48% 70% 30% / 39% 59% 41% 61%;
+    }
+    .care-visual::before { top: -79px; right: 15px; width: 238px; height: 340px; transform: rotate(26deg); }
+    .care-visual::after { right: 115px; bottom: -134px; width: 305px; height: 290px; transform: rotate(-18deg); }
+    .care-visual .placeholder-caption { position: absolute; right: 24px; bottom: 24px; max-width: 235px; }
+    .care-visual .placeholder-note { position: absolute; top: 20px; left: 20px; }
+    .care-list { display: grid; gap: 0; }
+    .care-list article {
+      display: grid;
+      grid-template-columns: 55px minmax(0, 1fr);
+      gap: 19px;
+      padding: 23px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .care-list article:first-child { padding-top: 0; }
+    .care-list .care-number {
+      padding-top: 2px;
+      color: var(--herb);
+      font-family: var(--serif);
+      font-size: 18px;
+      letter-spacing: .08em;
+    }
+    .care-list h3 { margin: 0; font-family: var(--serif); font-size: 20px; font-weight: 500; letter-spacing: .07em; }
+    .care-list p { margin: 9px 0 0; color: var(--ink-soft); font-size: 13px; line-height: 1.9; }
+
+    .menu-section { background: var(--white); }
+    .menu-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, .72fr);
+      gap: 48px;
+      align-items: end;
+      margin-bottom: 42px;
+    }
+    .menu-caution {
+      margin: 0;
+      padding: 18px 0 18px 18px;
+      color: var(--ink-soft);
+      border-left: 2px solid var(--herb);
+      font-size: 12px;
+      line-height: 1.9;
+    }
+    .menu-table { border-top: 1px solid var(--ink); }
+    .menu-row {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr) auto;
+      gap: 21px;
+      align-items: center;
+      min-height: 137px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+      transition: background 180ms var(--ease-out), padding 180ms var(--ease-out);
+    }
+    .menu-row:hover { padding-right: 14px; padding-left: 14px; background: rgba(245,240,232,.64); }
+    .menu-index { color: var(--herb); font-family: var(--serif); font-size: 15px; letter-spacing: .1em; }
+    .menu-name { margin: 0; font-family: var(--serif); font-size: clamp(18px, 2vw, 23px); font-weight: 500; letter-spacing: .06em; line-height: 1.6; }
+    .menu-detail { margin: 6px 0 0; color: var(--ink-soft); font-size: 12px; line-height: 1.7; }
+    .menu-price { min-width: 154px; color: var(--ink); text-align: right; }
+    .menu-price small { display: block; margin-bottom: 2px; color: var(--herb-dark); font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+    .menu-price strong { font-size: clamp(21px, 2.6vw, 30px); font-weight: 500; letter-spacing: .04em; white-space: nowrap; }
+
+    .space-section {
+      position: relative;
+      color: var(--white);
+      overflow: hidden;
+      background: var(--ink);
+    }
+    .space-section::before {
+      position: absolute;
+      top: -114px;
+      right: 5%;
+      width: 228px;
+      height: 545px;
+      content: "";
+      opacity: .58;
+      border: 1px solid rgba(230,239,216,.32);
+      border-radius: 84% 16% 78% 22% / 74% 23% 77% 26%;
+      box-shadow: -70px 120px 0 -69px rgba(230,239,216,.20);
+      transform: rotate(35deg);
+    }
+    .space-section::after {
+      position: absolute;
+      bottom: -170px;
+      left: -50px;
+      width: 193px;
+      height: 430px;
+      content: "";
+      opacity: .43;
+      border: 1px solid rgba(230,239,216,.32);
+      border-radius: 79% 21% 85% 15% / 75% 24% 76% 25%;
+      box-shadow: 47px -94px 0 -46px rgba(230,239,216,.16);
+      transform: rotate(27deg);
+    }
+    .space-grid { position: relative; display: grid; grid-template-columns: minmax(0, .9fr) minmax(330px, 1.1fr); gap: clamp(35px, 7vw, 90px); align-items: center; }
+    .space-section .section-kicker { color: #dae3d2; }
+    .space-section .section-kicker .number { color: var(--ink); background: #dae3d2; }
+    .space-section .section-title strong { color: #d6e0ca; }
+    .space-section .section-copy { color: rgba(255,255,255,.76); }
+    .space-facts { display: grid; gap: 0; margin-top: 33px; border-top: 1px solid rgba(255,255,255,.24); }
+    .space-facts div { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 16px; padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,.20); font-size: 13px; }
+    .space-facts dt { color: #d8e3ce; font-size: 10px; font-weight: 700; letter-spacing: .14em; }
+    .space-facts dd { margin: 0; color: rgba(255,255,255,.90); }
+    .space-visual {
+      position: relative;
+      min-height: 405px;
+      overflow: hidden;
+      background:
+        linear-gradient(0deg, rgba(42,58,40,.46), rgba(42,58,40,.10)),
+        radial-gradient(ellipse at 30% 24%, rgba(253,249,239,.88) 0 8%, transparent 8.5%),
+        radial-gradient(ellipse at 72% 38%, rgba(231,215,186,.76) 0 17%, transparent 17.5%),
+        linear-gradient(136deg, #d5c4a7 0%, #a58d6e 47%, #5a7152 100%);
+      border: 1px solid rgba(255,255,255,.20);
+    }
+    .space-visual::before {
+      position: absolute;
+      top: 8%;
+      right: 8%;
+      width: 255px;
+      height: 315px;
+      content: "";
+      border: 1px solid rgba(255,255,255,.48);
+      border-radius: 44% 56% 58% 42% / 58% 35% 65% 42%;
+      transform: rotate(-14deg);
+    }
+    .space-visual .placeholder-caption { position: absolute; bottom: 25px; left: 25px; background: rgba(42,58,40,.81); }
+    .space-visual .placeholder-note { top: 20px; left: 20px; }
+
+    .access-section { background: var(--paper); }
+    .access-grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(360px, 1.08fr); gap: clamp(38px, 7vw, 88px); align-items: start; }
+    .hours-card {
+      position: relative;
+      min-height: 310px;
+      padding: 35px;
+      color: var(--white);
+      overflow: hidden;
+      background: var(--herb-dark);
+      box-shadow: var(--shadow);
+    }
+    .hours-card::before {
+      position: absolute;
+      top: -72px;
+      right: -53px;
+      width: 269px;
+      height: 269px;
+      content: "";
+      border: 1px solid rgba(255,255,255,.27);
+      border-radius: 50%;
+      box-shadow: -31px 47px 0 -30px rgba(255,255,255,.17);
+    }
+    .hours-card > * { position: relative; }
+    .hours-card .label { display: block; color: rgba(255,255,255,.7); font-size: 10px; font-weight: 700; letter-spacing: .17em; }
+    .hours-card h3 { margin: 18px 0 2px; font-family: var(--serif); font-size: clamp(38px, 4vw, 52px); font-weight: 500; letter-spacing: .06em; line-height: 1.22; }
+    .hours-card p { margin: 0; color: rgba(255,255,255,.86); font-size: 13px; }
+    .hours-card .closed { margin-top: 32px; padding-top: 17px; border-top: 1px solid rgba(255,255,255,.25); color: #eef4e9; font-size: 13px; }
+    .access-info { display: grid; gap: 0; margin-top: 28px; border-top: 1px solid var(--line); }
+    .access-info div { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 20px; padding: 17px 0; border-bottom: 1px solid var(--line); }
+    .access-info dt { color: var(--herb-dark); font-size: 10px; font-weight: 700; letter-spacing: .14em; }
+    .access-info dd { margin: 0; color: var(--ink-soft); font-size: 14px; line-height: 1.75; }
+    .access-info a { font-weight: 700; color: var(--ink); transition: color 160ms var(--ease-out); }
+    .access-info a:hover { color: var(--herb-dark); }
+
+    .cta-section {
+      position: relative;
+      padding: clamp(74px, 10vw, 130px) 0;
+      overflow: hidden;
+      background: var(--paper);
+    }
+    .cta-section::before {
+      position: absolute;
+      right: -60px;
+      bottom: -142px;
+      width: 370px;
+      height: 390px;
+      content: "";
+      border: 1px solid var(--warm-line);
+      border-radius: 42% 58% 39% 61% / 67% 43% 57% 33%;
+      transform: rotate(-22deg);
+    }
+    .cta-box {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 38px;
+      align-items: center;
+      padding: clamp(29px, 5vw, 61px);
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(42,58,40,.98), rgba(53,74,48,.98)),
+        var(--ink);
+      border: 1px solid rgba(218,227,210,.44);
+      box-shadow: 0 18px 40px rgba(42,58,40,.18);
+    }
+    .cta-box::before {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      bottom: 16px;
+      left: 16px;
+      content: "";
+      border: 1px solid rgba(230,239,216,.23);
+      pointer-events: none;
+    }
+    .cta-box::after {
+      position: absolute;
+      right: 10%;
+      bottom: -129px;
+      width: 155px;
+      height: 338px;
+      content: "";
+      opacity: .52;
+      border: 1px solid rgba(230,239,216,.40);
+      border-radius: 82% 18% 76% 24% / 72% 25% 75% 28%;
+      transform: rotate(30deg);
+    }
+    .cta-copy { position: relative; z-index: 1; }
+    .cta-copy .section-kicker { margin-bottom: 14px; color: #dce6d3; }
+    .cta-copy .section-kicker .number { color: var(--ink); background: #dce6d3; }
+    .cta-copy h2 { margin: 0; color: var(--white); font-family: var(--serif); font-size: clamp(27px, 3.4vw, 43px); font-weight: 500; letter-spacing: .07em; line-height: 1.5; }
+    .cta-copy p { margin: 12px 0 0; color: rgba(255,255,255,.72); font-size: 13px; }
+    .telephone-link {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-end;
+      min-width: 286px;
+      padding: 8px 0 11px;
+      color: var(--white);
+      border-bottom: 2px solid #dce6d3;
+      transition: transform 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+    .telephone-link:hover { color: #e5efdc; transform: translateY(-2px); }
+    .telephone-link:active { transform: scale(.97); }
+    .telephone-link small { color: #dce6d3; font-size: 10px; font-weight: 700; letter-spacing: .17em; }
+    .telephone-link strong { margin-top: 4px; font-size: clamp(26px, 3.3vw, 37px); font-weight: 500; letter-spacing: .075em; line-height: 1.25; white-space: nowrap; }
+
+    .site-footer { color: rgba(255,255,255,.78); background: var(--ink); }
+    .footer-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, .8fr); gap: 52px; padding: 63px 0 34px; }
+    .footer-brand { display: inline-flex; flex-direction: column; min-width: 194px; padding: 6px 0 9px; color: var(--white); border-top: 1px solid rgba(220,230,211,.58); font-family: var(--serif); font-size: 29px; font-weight: 500; letter-spacing: .12em; line-height: 1; }
+    .footer-brand::after { width: 32px; height: 1px; margin-top: 8px; content: ""; background: #d4dfca; }
+    .footer-brand small { order: 2; display: block; margin-top: 9px; color: #d4dfca; font-family: var(--sans); font-size: 9px; font-weight: 700; letter-spacing: .22em; }
+    .footer-contact { margin: 25px 0 0; color: rgba(255,255,255,.73); font-size: 13px; line-height: 2; }
+    .footer-contact a { color: var(--white); font-weight: 700; }
+    .footer-navigation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 23px; align-content: start; }
+    .footer-navigation a { padding: 12px 0; color: rgba(255,255,255,.78); border-bottom: 1px solid rgba(255,255,255,.15); font-size: 12px; font-weight: 700; letter-spacing: .08em; transition: color 160ms var(--ease-out); }
+    .footer-navigation a:hover { color: #e1ecd8; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 62px; border-top: 1px solid rgba(255,255,255,.15); color: rgba(255,255,255,.50); font-size: 10px; letter-spacing: .1em; }
+    .footer-bottom .mock-text { color: rgba(255,255,255,.67); }
+
+    .reveal { opacity: 0; transform: translateY(18px); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); transition: opacity 560ms var(--ease-out), transform 560ms var(--ease-out); }
+
+    @media (max-width: 880px) {
+      .shell { width: min(100% - 38px, 720px); }
+      .header-inner { min-height: 72px; }
+      .header-nav { gap: 15px; font-size: 11px; }
+      .header-contact { padding: 9px 11px; }
+      .header-contact small { display: none; }
+      .hero-grid,
+      .care-grid,
+      .space-grid,
+      .access-grid { grid-template-columns: 1fr; }
+      .hero-grid { gap: 39px; }
+      .hero-copy { max-width: 630px; }
+      .visual-placeholder { min-height: 380px; }
+      .commitment-head,
+      .menu-intro { grid-template-columns: 1fr; gap: 22px; }
+      .commitment-note { justify-self: start; }
+      .care-layout { max-width: 600px; }
+      .space-copy { max-width: 600px; }
+      .space-visual { max-width: 690px; width: 100%; }
+      .access-grid { gap: 45px; }
+      .hours-card { max-width: 600px; }
+      .cta-box { grid-template-columns: 1fr; gap: 26px; }
+      .telephone-link { align-items: flex-start; width: fit-content; }
+    }
+
+    @media (max-width: 680px) {
+      .shell { width: min(100% - 32px, 540px); }
+      .header-inner { min-height: 67px; }
+      .brand-name { font-size: 19px; }
+      .brand-place { margin-top: 6px; font-size: 9px; }
+      .menu-toggle { display: grid; place-items: center; margin-left: auto; }
+      .header-contact { display: none; }
+      .header-nav {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        display: grid;
+        gap: 0;
+        max-height: 0;
+        padding: 0 16px;
+        overflow: hidden;
+        background: rgba(255,255,255,.98);
+        border-bottom: 1px solid transparent;
+        opacity: 0;
+        pointer-events: none;
+        transition: max-height 220ms var(--ease-out), opacity 180ms var(--ease-out), padding 220ms var(--ease-out), border-color 220ms var(--ease-out);
+      }
+      .header-nav.is-open { max-height: 290px; padding: 10px 16px 18px; border-bottom-color: var(--line); opacity: 1; pointer-events: auto; }
+      .header-nav a { padding: 13px 0; border-bottom: 1px solid rgba(42,58,40,.09); }
+      .header-nav a::after { display: none; }
+      .header-nav a:last-child { display: inline-flex; justify-content: center; margin-top: 11px; padding: 12px 14px; color: var(--white); background: var(--ink); border: 1px solid var(--ink); }
+      .hero { padding: 39px 0 65px; }
+      .hero-grid { gap: 32px; }
+      .hero h1 { font-size: clamp(31px, 9vw, 42px); line-height: 1.4; }
+      .hero-lead { margin-top: 19px; font-size: 14px; line-height: 1.9; }
+      .hero-actions { align-items: stretch; gap: 20px; margin-top: 27px; }
+      .button-primary { width: 100%; min-width: 0; }
+      .hero-phone { align-self: flex-start; }
+      .visual-placeholder { min-height: 314px; padding: 19px; }
+      .placeholder-caption { max-width: 243px; padding: 12px 13px; font-size: 17px; }
+      .placeholder-note { top: 15px; left: 15px; font-size: 9px; }
+      .vertical-label { right: -7px; bottom: 13px; width: 38px; min-height: 107px; font-size: 12px; }
+      .section { padding: 68px 0; }
+      .section-title { font-size: 27px; }
+      .section-copy { margin-top: 18px; font-size: 14px; line-height: 1.95; }
+      .commitment-head { padding-bottom: 31px; }
+      .commitment-list { grid-template-columns: 1fr; }
+      .commitment-item,
+      .commitment-item:first-child { min-height: 0; padding: 27px 21px 30px; border-right: 1px solid var(--line); border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .commitment-item:last-child { border-bottom: 0; }
+      .commitment-icon { margin-bottom: 18px; }
+      .care-grid { gap: 34px; }
+      .care-visual { min-height: 292px; }
+      .care-visual .placeholder-caption { right: 16px; bottom: 16px; }
+      .care-list article { grid-template-columns: 44px minmax(0, 1fr); gap: 11px; padding: 19px 0; }
+      .care-list h3 { font-size: 18px; }
+      .menu-intro { gap: 19px; margin-bottom: 28px; }
+      .menu-row { grid-template-columns: 42px minmax(0, 1fr); gap: 10px; align-items: start; min-height: 0; padding: 22px 0; }
+      .menu-row:hover { padding-right: 0; padding-left: 0; background: transparent; }
+      .menu-price { grid-column: 2; min-width: 0; margin-top: 6px; text-align: left; }
+      .menu-price small { display: inline; margin-right: 7px; }
+      .menu-price strong { font-size: 24px; }
+      .space-facts div { grid-template-columns: 90px minmax(0, 1fr); gap: 12px; }
+      .space-visual { min-height: 309px; }
+      .space-visual .placeholder-caption { bottom: 16px; left: 16px; }
+      .hours-card { min-height: 276px; padding: 27px; }
+      .access-info div { grid-template-columns: 71px minmax(0, 1fr); gap: 13px; }
+      .cta-box { padding: 27px 23px; }
+      .cta-copy h2 { font-size: 27px; }
+      .telephone-link { min-width: 0; width: 100%; }
+      .telephone-link strong { font-size: 30px; }
+      .footer-inner { grid-template-columns: 1fr; gap: 35px; padding: 47px 0 25px; }
+      .footer-navigation { max-width: 420px; }
+      .footer-bottom { align-items: flex-start; flex-direction: column; justify-content: center; gap: 5px; min-height: 75px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mock-notice">これは改善イメージ（モック）です</div>
+
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="salon Bonheur ページ先頭へ">
+        <span class="brand-name">salon Bonheur</span>
+        <span class="brand-place">SHINMARUKO</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-controls="site-navigation" aria-expanded="false">
+        <span class="menu-toggle-bars" aria-hidden="true"></span>
+      </button>
+
+      <nav class="header-nav" id="site-navigation" aria-label="ページ内ナビゲーション">
+        <a href="#about">こだわり</a>
+        <a href="#menu">メニュー</a>
+        <a href="#space">施術空間</a>
+        <a href="#hours">営業時間</a>
+        <a href="tel:09023331606">TEL 090-2333-1606</a>
+      </nav>
+
+      <a class="header-contact" href="tel:09023331606" aria-label="090-2333-1606 に電話する">
+        <small>TEL</small>
+        <span>090-2333-1606</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">DRY HEAD SPA × YOMOGI STEAM</p>
+          <h1 id="hero-title"><strong>完全貸切・<br><em>誰にも会わない</em><br>プライベート空間</strong></h1>
+          <p class="hero-lead">ドライヘッドスパ×よもぎ蒸しの完全貸切プライベートサロン。女性限定でご案内しています。</p>
+          <div class="hero-meta" aria-label="店舗の特徴">
+            <span>完全貸切</span>
+            <span>女性限定</span>
+            <span>営業時間 7:00〜21:00</span>
+            <span>火曜定休</span>
+          </div>
+          <div class="hero-actions">
+            <a class="button-primary" href="tel:09023331606">電話で予約する <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="hero-phone" href="tel:09023331606">
+              <small>TEL</small>
+              <strong>090-2333-1606</strong>
+            </a>
+          </div>
+        </div>
+
+        <figure class="visual-placeholder reveal" aria-label="完全貸切・誰にも会わないプライベート空間を表す抽象標本プレート">
+          <span class="placeholder-note">完全貸切・女性限定</span>
+          <figcaption class="placeholder-caption">完全貸切・<br>誰にも会わない<br>プライベート空間</figcaption>
+          <span class="vertical-label">女性限定</span>
+        </figure>
+      </div>
+    </section>
+
+    <section class="commitment section" id="about" aria-labelledby="about-title">
+      <div class="shell">
+        <div class="commitment-head reveal">
+          <div>
+            <p class="section-kicker"><span class="number">01</span> ABOUT</p>
+            <h2 class="section-title" id="about-title">salon Bonheurの<br><strong>こだわり</strong></h2>
+          </div>
+          <p class="commitment-note">元美容師ならではのドライヘッドケアと、黄土よもぎ蒸しをご案内しています。</p>
+        </div>
+
+        <div class="commitment-list reveal">
+          <article class="commitment-item">
+            <div class="commitment-icon" aria-hidden="true">01</div>
+            <h3>元美容師ならではの<br>ドライヘッドケア</h3>
+            <p>ドライヘッドスパ＋首・デコルテケアをご用意しています。</p>
+          </article>
+          <article class="commitment-item">
+            <div class="commitment-icon" aria-hidden="true">02</div>
+            <h3>完全貸切・<br>誰にも会わない</h3>
+            <p>完全貸切のプライベート空間。女性限定でご案内しています。</p>
+          </article>
+          <article class="commitment-item">
+            <div class="commitment-icon" aria-hidden="true">03</div>
+            <h3>ミネラル成分豊富な<br>水を使用</h3>
+            <p>施術空間では、ミネラル成分豊富な水を使用しています。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="care-section section" aria-labelledby="care-title">
+      <div class="shell care-grid">
+        <div class="care-layout reveal">
+          <figure class="care-visual" aria-label="元美容師によるドライヘッドケアと黄土よもぎ蒸しを表す抽象標本プレート">
+            <span class="placeholder-note">元美容師によるドライヘッドケア</span>
+            <figcaption class="placeholder-caption">ドライヘッドスパ<br>黄土よもぎ蒸し</figcaption>
+          </figure>
+        </div>
+        <div class="reveal">
+          <p class="section-kicker"><span class="number">02</span> CARE</p>
+          <h2 class="section-title" id="care-title">ドライヘッドスパと<br><strong>黄土よもぎ蒸し</strong></h2>
+          <div class="care-list">
+            <article>
+              <div class="care-number">01</div>
+              <div>
+                <h3>ドライヘッドスパ</h3>
+                <p>元美容師ならではのドライヘッドケア。首・デコルテケアのメニューもご用意しています。</p>
+              </div>
+            </article>
+            <article>
+              <div class="care-number">02</div>
+              <div>
+                <h3>黄土よもぎ蒸し</h3>
+                <p>黄土よもぎ蒸しのメニューをご用意しています。</p>
+              </div>
+            </article>
+            <article>
+              <div class="care-number">03</div>
+              <div>
+                <h3>完全貸切の施術空間</h3>
+                <p>誰にも会わない完全貸切のプライベート空間で、女性限定でご案内しています。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section section" id="menu" aria-labelledby="menu-title">
+      <div class="shell">
+        <div class="menu-intro reveal">
+          <div>
+            <p class="section-kicker"><span class="number">03</span> MENU</p>
+            <h2 class="section-title" id="menu-title">メニュー</h2>
+          </div>
+          <p class="menu-caution">初回料金を表示しています。詳細・ご予約はお電話にてお問い合わせください。</p>
+        </div>
+
+        <div class="menu-table reveal" role="list" aria-label="代表メニュー">
+          <article class="menu-row" role="listitem">
+            <div class="menu-index">01</div>
+            <div>
+              <h3 class="menu-name">黄土よもぎ蒸し40分</h3>
+              <p class="menu-detail">初回</p>
+            </div>
+            <div class="menu-price"><small>初回</small><strong>¥5,000</strong></div>
+          </article>
+          <article class="menu-row" role="listitem">
+            <div class="menu-index">02</div>
+            <div>
+              <h3 class="menu-name">ドライヘッドスパ＋首・デコルテケア30分</h3>
+              <p class="menu-detail">初回</p>
+            </div>
+            <div class="menu-price"><small>初回</small><strong>¥4,300</strong></div>
+          </article>
+          <article class="menu-row" role="listitem">
+            <div class="menu-index">03</div>
+            <div>
+              <h3 class="menu-name">黄土よもぎ蒸し＋ドライヘッドスパ50分</h3>
+              <p class="menu-detail">初回</p>
+            </div>
+            <div class="menu-price"><small>初回</small><strong>¥5,500</strong></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-section section" id="space" aria-labelledby="space-title">
+      <div class="shell space-grid">
+        <div class="space-copy reveal">
+          <p class="section-kicker"><span class="number">04</span> PRIVATE SPACE</p>
+          <h2 class="section-title" id="space-title">完全貸切・<br><strong>女性限定</strong>の施術空間</h2>
+          <p class="section-copy">誰にも会わない完全貸切のプライベート空間。ナチュラルなインテリアの施術空間で、女性限定でご案内しています。</p>
+          <dl class="space-facts">
+            <div>
+              <dt>PRIVATE</dt>
+              <dd>完全貸切・誰にも会わない</dd>
+            </div>
+            <div>
+              <dt>FOR WOMEN</dt>
+              <dd>女性限定</dd>
+            </div>
+            <div>
+              <dt>INTERIOR</dt>
+              <dd>ナチュラルなインテリア</dd>
+            </div>
+          </dl>
+        </div>
+        <figure class="space-visual reveal" aria-label="完全貸切・女性限定の施術空間を表す抽象標本プレート">
+          <span class="placeholder-note">完全貸切・女性限定</span>
+          <figcaption class="placeholder-caption">ナチュラルな<br>インテリア</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="access-section section" id="hours" aria-labelledby="hours-title">
+      <div class="shell access-grid">
+        <div class="reveal">
+          <p class="section-kicker"><span class="number">05</span> INFORMATION</p>
+          <h2 class="section-title" id="hours-title">営業時間・<br><strong>店舗情報</strong></h2>
+          <dl class="access-info">
+            <div>
+              <dt>TEL</dt>
+              <dd><a href="tel:09023331606">090-2333-1606</a></dd>
+            </div>
+            <div>
+              <dt>住所</dt>
+              <dd>神奈川県川崎市中原区新丸子町６９０ HN新丸子 102</dd>
+            </div>
+            <div>
+              <dt>ご案内</dt>
+              <dd>完全貸切・女性限定</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hours-card reveal" aria-label="営業時間は7時から21時、火曜定休">
+          <span class="label">BUSINESS HOURS</span>
+          <h3>7:00〜21:00</h3>
+          <p>営業時間</p>
+          <p class="closed">定休日　火曜日</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" aria-labelledby="cta-title">
+      <div class="shell">
+        <div class="cta-box reveal">
+          <div class="cta-copy">
+            <p class="section-kicker"><span class="number">06</span> RESERVATION</p>
+            <h2 id="cta-title">ご予約・お問い合わせ</h2>
+            <p>お電話にてお問い合わせください。</p>
+          </div>
+          <a class="telephone-link" href="tel:09023331606" aria-label="090-2333-1606 に電話する">
+            <small>TEL</small>
+            <strong>090-2333-1606</strong>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <a class="footer-brand" href="#top">salon Bonheur<small>SHINMARUKO</small></a>
+        <p class="footer-contact">神奈川県川崎市中原区新丸子町６９０ HN新丸子 102<br><a href="tel:09023331606">TEL 090-2333-1606</a><br>営業時間 7:00〜21:00　定休日 火曜日</p>
+      </div>
+      <nav class="footer-navigation" aria-label="フッターナビゲーション">
+        <a href="#about">こだわり</a>
+        <a href="#menu">メニュー</a>
+        <a href="#space">施術空間</a>
+        <a href="#hours">営業時間・店舗情報</a>
+      </nav>
+    </div>
+    <div class="shell footer-bottom">
+      <span>© salon Bonheur</span>
+      <span class="mock-text">これは改善イメージ（モック）です</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const header = document.querySelector('.site-header');
+      const toggle = document.querySelector('.menu-toggle');
+      const nav = document.querySelector('.header-nav');
+      const navLinks = document.querySelectorAll('.header-nav a');
+      const revealItems = document.querySelectorAll('.reveal');
+
+      function updateHeader() {
+        header.classList.toggle('is-scrolled', window.scrollY > 8);
+      }
+
+      function closeMenu() {
+        nav.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'メニューを開く');
+      }
+
+      toggle.addEventListener('click', function () {
+        const isOpen = nav.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        toggle.setAttribute('aria-label', isOpen ? 'メニューを閉じる' : 'メニューを開く');
+      });
+
+      navLinks.forEach(function (link) {
+        link.addEventListener('click', closeMenu);
+      });
+
+      window.addEventListener('scroll', updateHeader, { passive: true });
+      updateHeader();
+
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver(function (entries, currentObserver) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              currentObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealItems.forEach(function (item) { observer.observe(item); });
+      } else {
+        revealItems.forEach(function (item) { item.classList.add('is-visible'); });
+      }
+    }());
+  </script>
+</body>
+</html>

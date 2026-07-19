@@ -1,0 +1,1208 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ateb y EYELA 新丸子店の改善イメージ（モック）です。">
+  <title>Ateb y EYELA 新丸子店｜まつげ・アイブロウ専門サロン</title>
+  <style>
+    :root {
+      --bg: #1a1a1a;
+      --bg-deep: #151515;
+      --surface: #222222;
+      --surface-2: #2d2d2d;
+      --line: rgba(201, 164, 92, 0.28);
+      --gold: #c9a45c;
+      --gold-light: #e7c983;
+      --text: #f5f2ec;
+      --muted: #bbb6ad;
+      --black: #0e0e0e;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-deep);
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 88% 6%, rgba(201, 164, 92, 0.10), transparent 24rem),
+        radial-gradient(circle at 0% 42%, rgba(201, 164, 92, 0.06), transparent 28rem),
+        var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", Meiryo, sans-serif;
+      line-height: 1.75;
+      letter-spacing: 0.035em;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+
+    .mock-notice {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 29px;
+      padding: 5px 16px;
+      color: #e9dfca;
+      background: #0d0d0d;
+      border-bottom: 1px solid rgba(201, 164, 92, 0.22);
+      font-size: 0.70rem;
+      letter-spacing: 0.12em;
+      text-align: center;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(26, 26, 26, 0.92);
+      backdrop-filter: blur(14px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 1px;
+      flex-shrink: 0;
+      line-height: 1.15;
+    }
+
+    .brand-mark {
+      color: var(--gold-light);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1rem, 2vw, 1.28rem);
+      font-weight: 700;
+      letter-spacing: 0.095em;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      color: var(--muted);
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+    }
+
+    .primary-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .primary-nav a {
+      position: relative;
+      color: #ddd8cf;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    .primary-nav a:not(.nav-cta)::after {
+      position: absolute;
+      right: 0;
+      bottom: -8px;
+      left: 0;
+      height: 1px;
+      background: var(--gold);
+      content: "";
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.22s ease;
+    }
+
+    .primary-nav a:not(.nav-cta):hover::after,
+    .primary-nav a:not(.nav-cta):focus-visible::after { transform: scaleX(1); }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      min-height: 39px;
+      padding: 0 15px;
+      color: #17130d !important;
+      background: var(--gold);
+      font-weight: 700;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-cta:hover,
+    .nav-cta:focus-visible {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      color: var(--text);
+      background: transparent;
+      border: 1px solid rgba(201, 164, 92, 0.55);
+      cursor: pointer;
+    }
+
+    .nav-toggle span,
+    .nav-toggle::before,
+    .nav-toggle::after {
+      display: block;
+      width: 18px;
+      height: 1px;
+      margin: 4px auto;
+      background: var(--gold-light);
+      content: "";
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .nav-toggle[aria-expanded="true"] span { opacity: 0; }
+    .nav-toggle[aria-expanded="true"]::before { transform: translateY(5px) rotate(45deg); }
+    .nav-toggle[aria-expanded="true"]::after { transform: translateY(-5px) rotate(-45deg); }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      padding: clamp(60px, 9vw, 116px) 0 clamp(70px, 10vw, 128px);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      position: absolute;
+      z-index: -1;
+      top: 9%;
+      right: -12%;
+      width: min(54vw, 720px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(201, 164, 92, 0.18);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      top: 22%;
+      right: -6%;
+      width: min(45vw, 580px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(201, 164, 92, 0.10);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(330px, 0.95fr);
+      align-items: center;
+      gap: clamp(42px, 7vw, 96px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 20px;
+      color: var(--gold-light);
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+      content: "";
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 690px;
+      margin-bottom: 24px;
+      font-family: Georgia, "Times New Roman", "Hiragino Mincho ProN", serif;
+      font-size: clamp(2.3rem, 5vw, 4.45rem);
+      font-weight: 500;
+      letter-spacing: 0.055em;
+      line-height: 1.16;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: var(--gold-light);
+    }
+
+    .hero-copy {
+      max-width: 600px;
+      margin-bottom: 29px;
+      color: #d9d5cc;
+      font-size: clamp(0.96rem, 1.5vw, 1.08rem);
+      line-height: 2;
+    }
+
+    .capabilities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 0 0 31px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .capabilities li {
+      padding: 7px 11px;
+      border: 1px solid rgba(201, 164, 92, 0.39);
+      color: #eee5d5;
+      font-size: 0.72rem;
+      letter-spacing: 0.07em;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 24px;
+      border: 1px solid transparent;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .button:hover,
+    .button:focus-visible { transform: translateY(-2px); }
+
+    .button-gold {
+      color: #19140b;
+      background: var(--gold);
+    }
+
+    .button-gold:hover,
+    .button-gold:focus-visible { background: var(--gold-light); }
+
+    .button-outline {
+      color: #eee8dc;
+      border-color: rgba(201, 164, 92, 0.62);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .button-outline:hover,
+    .button-outline:focus-visible { border-color: var(--gold-light); }
+
+    .visual-placeholder {
+      position: relative;
+      min-height: clamp(360px, 42vw, 500px);
+      overflow: hidden;
+      border: 1px solid rgba(201, 164, 92, 0.43);
+      background:
+        radial-gradient(circle at 60% 39%, rgba(231, 201, 131, 0.38), transparent 0 18%, rgba(201, 164, 92, 0.11) 35%, transparent 62%),
+        linear-gradient(142deg, #3b3429 0%, #2d2d2d 42%, #171717 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .visual-placeholder::before {
+      position: absolute;
+      top: 16%;
+      right: 12%;
+      left: 12%;
+      height: 42%;
+      border-top: 2px solid rgba(235, 218, 178, 0.82);
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+      content: "";
+      filter: drop-shadow(0 0 16px rgba(201, 164, 92, 0.4));
+      transform: rotate(-4deg);
+    }
+
+    .visual-placeholder::after {
+      position: absolute;
+      top: 33%;
+      left: 23%;
+      width: 54%;
+      height: 20%;
+      border-bottom: 1px solid rgba(201, 164, 92, 0.6);
+      border-radius: 50%;
+      content: "";
+      transform: rotate(-4deg);
+    }
+
+    .lash-lines {
+      position: absolute;
+      z-index: 1;
+      top: 18%;
+      right: 15%;
+      left: 15%;
+      height: 35%;
+      transform: rotate(-4deg);
+    }
+
+    .lash-lines i {
+      position: absolute;
+      bottom: 0;
+      width: 1px;
+      height: 19%;
+      background: linear-gradient(to top, rgba(244, 232, 200, 0.96), rgba(201, 164, 92, 0.06));
+      transform-origin: bottom;
+    }
+
+    .lash-lines i:nth-child(1) { left: 6%; height: 20%; transform: rotate(-46deg); }
+    .lash-lines i:nth-child(2) { left: 16%; height: 30%; transform: rotate(-34deg); }
+    .lash-lines i:nth-child(3) { left: 27%; height: 40%; transform: rotate(-21deg); }
+    .lash-lines i:nth-child(4) { left: 39%; height: 50%; transform: rotate(-10deg); }
+    .lash-lines i:nth-child(5) { left: 51%; height: 54%; transform: rotate(2deg); }
+    .lash-lines i:nth-child(6) { left: 63%; height: 48%; transform: rotate(12deg); }
+    .lash-lines i:nth-child(7) { left: 75%; height: 38%; transform: rotate(23deg); }
+    .lash-lines i:nth-child(8) { left: 85%; height: 27%; transform: rotate(35deg); }
+
+    .visual-caption {
+      position: absolute;
+      right: 22px;
+      bottom: 19px;
+      left: 22px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 13px;
+      border-top: 1px solid rgba(255, 255, 255, 0.3);
+      color: #f1eadf;
+      font-size: 0.70rem;
+      letter-spacing: 0.13em;
+    }
+
+    .visual-caption span:last-child { color: var(--gold-light); }
+
+    .assurance {
+      position: relative;
+      z-index: 2;
+      margin-top: -1px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(13, 13, 13, 0.53);
+    }
+
+    .assurance-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .assurance-item {
+      min-height: 139px;
+      padding: 28px clamp(16px, 3vw, 42px);
+      border-right: 1px solid var(--line);
+    }
+
+    .assurance-item:last-child { border-right: 0; }
+
+    .assurance-label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 0.68rem;
+      letter-spacing: 0.13em;
+    }
+
+    .assurance-value {
+      display: block;
+      color: var(--gold-light);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.35rem, 2.6vw, 2.1rem);
+      letter-spacing: 0.04em;
+      line-height: 1.25;
+    }
+
+    .section { padding: clamp(72px, 10vw, 132px) 0; }
+
+    .section-dark {
+      background: linear-gradient(130deg, rgba(45, 45, 45, 0.84), rgba(26, 26, 26, 0.95));
+      border-top: 1px solid rgba(201, 164, 92, 0.15);
+      border-bottom: 1px solid rgba(201, 164, 92, 0.15);
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: minmax(0, 0.75fr) minmax(260px, 1.25fr);
+      gap: 28px;
+      align-items: end;
+      margin-bottom: clamp(35px, 5vw, 58px);
+    }
+
+    .section-index {
+      display: block;
+      margin-bottom: 11px;
+      color: var(--gold);
+      font-size: 0.72rem;
+      letter-spacing: 0.19em;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", "Hiragino Mincho ProN", serif;
+      font-size: clamp(1.95rem, 4vw, 3.1rem);
+      font-weight: 500;
+      letter-spacing: 0.065em;
+      line-height: 1.2;
+    }
+
+    .section-summary {
+      margin: 0;
+      padding-bottom: 3px;
+      color: #cbc6bc;
+      font-size: 0.94rem;
+      line-height: 1.9;
+    }
+
+    .commitment-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .commitment-card {
+      min-height: 272px;
+      padding: clamp(25px, 3vw, 38px);
+      border: 1px solid rgba(201, 164, 92, 0.25);
+      background: linear-gradient(146deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012));
+      transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+    }
+
+    .commitment-card:hover {
+      border-color: rgba(201, 164, 92, 0.7);
+      background: linear-gradient(146deg, rgba(201, 164, 92, 0.13), rgba(255, 255, 255, 0.02));
+      transform: translateY(-4px);
+    }
+
+    .card-number {
+      display: block;
+      margin-bottom: 41px;
+      color: var(--gold);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.92rem;
+      letter-spacing: 0.12em;
+    }
+
+    .commitment-card h3 {
+      margin-bottom: 12px;
+      color: #f2eadb;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      line-height: 1.55;
+    }
+
+    .commitment-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.87rem;
+      line-height: 1.95;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .menu-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 345px;
+      padding: clamp(24px, 3vw, 37px);
+      background: #1d1d1d;
+      border-top: 2px solid var(--gold);
+      border-right: 1px solid rgba(201, 164, 92, 0.22);
+      border-bottom: 1px solid rgba(201, 164, 92, 0.22);
+      border-left: 1px solid rgba(201, 164, 92, 0.22);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.12);
+    }
+
+    .menu-kind {
+      display: block;
+      margin-bottom: 30px;
+      color: var(--gold-light);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+    }
+
+    .menu-card h3 {
+      min-height: 4.8em;
+      margin-bottom: 18px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.055em;
+      line-height: 1.65;
+    }
+
+    .menu-price {
+      margin: auto 0 25px;
+      color: var(--gold-light);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.65rem, 3vw, 2.12rem);
+      letter-spacing: 0.035em;
+      line-height: 1.15;
+    }
+
+    .menu-price small {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
+    }
+
+    .menu-card .button {
+      width: 100%;
+      min-height: 47px;
+      padding: 0 12px;
+      font-size: 0.77rem;
+    }
+
+    .space-layout {
+      display: grid;
+      grid-template-columns: minmax(320px, 0.98fr) minmax(0, 1.02fr);
+      gap: clamp(36px, 7vw, 88px);
+      align-items: center;
+    }
+
+    .space-placeholder {
+      position: relative;
+      min-height: 430px;
+      overflow: hidden;
+      border: 1px solid rgba(201, 164, 92, 0.42);
+      background:
+        linear-gradient(90deg, transparent 48%, rgba(201, 164, 92, 0.25) 48.3%, transparent 48.6%),
+        linear-gradient(90deg, transparent 74%, rgba(201, 164, 92, 0.18) 74.3%, transparent 74.6%),
+        radial-gradient(ellipse at 36% 18%, rgba(238, 219, 169, 0.38), transparent 16%),
+        linear-gradient(145deg, #3c382f 0%, #272727 46%, #151515 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .space-placeholder::before {
+      position: absolute;
+      top: 19%;
+      right: 11%;
+      left: 11%;
+      height: 5px;
+      background: linear-gradient(90deg, transparent, rgba(231, 201, 131, 0.8), transparent);
+      box-shadow: 0 82px 0 rgba(231, 201, 131, 0.23), 0 164px 0 rgba(231, 201, 131, 0.12);
+      content: "";
+    }
+
+    .space-placeholder::after {
+      position: absolute;
+      right: 18%;
+      bottom: 22%;
+      left: 18%;
+      height: 84px;
+      border: 1px solid rgba(231, 201, 131, 0.5);
+      border-radius: 50% 50% 9px 9px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.2));
+      content: "";
+    }
+
+    .space-placeholder .visual-caption { bottom: 20px; }
+
+    .space-content .section-index { margin-bottom: 15px; }
+
+    .space-content h2 {
+      margin-bottom: 24px;
+      font-family: Georgia, "Times New Roman", "Hiragino Mincho ProN", serif;
+      font-size: clamp(1.95rem, 4vw, 3.15rem);
+      font-weight: 500;
+      letter-spacing: 0.065em;
+      line-height: 1.25;
+    }
+
+    .space-intro {
+      max-width: 510px;
+      margin-bottom: 26px;
+      color: #cbc6bc;
+      font-size: 0.94rem;
+      line-height: 1.9;
+    }
+
+    .space-list {
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+    }
+
+    .space-list li {
+      display: flex;
+      align-items: center;
+      min-height: 57px;
+      border-bottom: 1px solid var(--line);
+      color: #efe8dc;
+      font-size: 0.91rem;
+      letter-spacing: 0.06em;
+    }
+
+    .space-list li::before {
+      width: 7px;
+      height: 7px;
+      margin-right: 13px;
+      background: var(--gold);
+      content: "";
+      transform: rotate(45deg);
+    }
+
+    .info-area {
+      display: grid;
+      grid-template-columns: minmax(0, 0.70fr) minmax(0, 1.30fr);
+      gap: clamp(34px, 7vw, 88px);
+      align-items: start;
+    }
+
+    .info-copy h2 {
+      margin-bottom: 21px;
+      font-family: Georgia, "Times New Roman", "Hiragino Mincho ProN", serif;
+      font-size: clamp(1.95rem, 4vw, 3.1rem);
+      font-weight: 500;
+      letter-spacing: 0.065em;
+      line-height: 1.25;
+    }
+
+    .info-copy p {
+      margin: 0;
+      color: #cbc6bc;
+      font-size: 0.93rem;
+      line-height: 1.9;
+    }
+
+    .information-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1px solid var(--line);
+      table-layout: fixed;
+    }
+
+    .information-table th,
+    .information-table td {
+      padding: 20px 16px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .information-table th {
+      width: 30%;
+      color: var(--gold-light);
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    .information-table td {
+      color: #e3ded5;
+      font-size: 0.89rem;
+      line-height: 1.85;
+    }
+
+    .information-table a {
+      color: #f5e1b6;
+      text-decoration: underline;
+      text-decoration-color: rgba(201, 164, 92, 0.55);
+      text-underline-offset: 4px;
+    }
+
+    .booking {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(70px, 9vw, 110px) 0;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(201, 164, 92, 0.20), transparent 29rem),
+        #111111;
+      border-top: 1px solid rgba(201, 164, 92, 0.45);
+      border-bottom: 1px solid rgba(201, 164, 92, 0.22);
+    }
+
+    .booking::before,
+    .booking::after {
+      position: absolute;
+      width: min(42vw, 530px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(201, 164, 92, 0.12);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .booking::before { top: -58%; left: -13%; }
+    .booking::after { right: -13%; bottom: -65%; }
+
+    .booking .container { position: relative; z-index: 1; }
+
+    .booking h2 {
+      margin-bottom: 15px;
+      font-family: Georgia, "Times New Roman", "Hiragino Mincho ProN", serif;
+      font-size: clamp(2rem, 4.2vw, 3.3rem);
+      font-weight: 500;
+      letter-spacing: 0.075em;
+      line-height: 1.25;
+    }
+
+    .booking p {
+      margin-bottom: 25px;
+      color: #d1cbc0;
+      font-size: 0.92rem;
+    }
+
+    .tel-link {
+      display: inline-block;
+      margin-bottom: 27px;
+      color: var(--gold-light);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 6vw, 4rem);
+      font-weight: 500;
+      letter-spacing: 0.075em;
+      line-height: 1;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .tel-link:hover,
+    .tel-link:focus-visible {
+      color: #fff0cd;
+      transform: scale(1.02);
+    }
+
+    .booking-meta {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 0;
+      color: #d2ccbf;
+      font-size: 0.77rem;
+      letter-spacing: 0.08em;
+    }
+
+    .booking-meta span + span::before {
+      margin-right: 22px;
+      color: var(--gold);
+      content: "/";
+    }
+
+    .site-footer {
+      padding: 43px 0 28px;
+      background: #0e0e0e;
+    }
+
+    .footer-main {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid rgba(201, 164, 92, 0.24);
+    }
+
+    .footer-name {
+      margin: 0 0 11px;
+      color: var(--gold-light);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.16rem;
+      font-weight: 600;
+      letter-spacing: 0.075em;
+    }
+
+    .footer-address,
+    .footer-contact {
+      margin: 0;
+      color: #c6c0b5;
+      font-size: 0.76rem;
+      line-height: 1.9;
+    }
+
+    .footer-contact { text-align: right; }
+    .footer-contact a { color: #e9dfcb; }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 20px;
+      color: #858078;
+      font-size: 0.67rem;
+      letter-spacing: 0.07em;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 820px) {
+      .header-inner { min-height: 68px; }
+      .nav-toggle { display: block; }
+
+      .primary-nav {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        display: grid;
+        gap: 0;
+        max-height: 0;
+        overflow: hidden;
+        background: rgba(20, 20, 20, 0.98);
+        border-bottom: 0 solid rgba(201, 164, 92, 0.35);
+        transition: max-height 0.3s ease, border-width 0.3s ease;
+      }
+
+      .primary-nav.is-open {
+        max-height: 410px;
+        border-bottom-width: 1px;
+      }
+
+      .primary-nav a {
+        display: flex;
+        align-items: center;
+        min-height: 51px;
+        padding: 0 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+      }
+
+      .primary-nav a:not(.nav-cta)::after { display: none; }
+      .primary-nav .nav-cta { margin: 12px 24px 17px; justify-content: center; }
+
+      .hero-grid,
+      .space-layout,
+      .info-area { grid-template-columns: 1fr; }
+
+      .hero-grid { gap: 42px; }
+      .visual-placeholder { max-width: 650px; width: 100%; margin: 0 auto; }
+      .space-placeholder { min-height: 390px; }
+      .space-content { max-width: 650px; }
+
+      .section-heading { grid-template-columns: 1fr; gap: 15px; }
+      .commitment-grid,
+      .menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .commitment-card { min-height: 248px; padding: 24px 20px; }
+      .menu-card { min-height: 330px; padding: 24px 20px; }
+      .assurance-item { padding: 25px 20px; }
+    }
+
+    @media (max-width: 600px) {
+      .container { width: min(100% - 36px, 1120px); }
+      .mock-notice { font-size: 0.64rem; }
+      .brand-sub { font-size: 0.57rem; }
+      .hero { padding-top: 52px; }
+      .hero-actions .button { width: 100%; }
+      .capabilities { gap: 7px; }
+      .capabilities li { padding: 6px 9px; font-size: 0.66rem; }
+
+      .assurance-grid { grid-template-columns: 1fr; }
+      .assurance-item {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        min-height: auto;
+        padding: 18px 0;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .assurance-item:last-child { border-bottom: 0; }
+      .assurance-label { margin: 0; }
+      .assurance-value { font-size: 1.5rem; text-align: right; }
+
+      .commitment-grid,
+      .menu-grid { grid-template-columns: 1fr; }
+      .commitment-card { min-height: auto; }
+      .card-number { margin-bottom: 28px; }
+      .menu-card { min-height: 280px; }
+      .menu-card h3 { min-height: auto; }
+      .menu-price { margin-top: 22px; }
+
+      .space-placeholder { min-height: 340px; }
+      .information-table th,
+      .information-table td { padding: 16px 10px; }
+      .information-table th { width: 32%; font-size: 0.68rem; }
+      .information-table td { font-size: 0.81rem; }
+      .booking-meta { display: grid; gap: 3px; }
+      .booking-meta span + span::before { display: none; }
+
+      .footer-main,
+      .footer-bottom { flex-direction: column; }
+      .footer-main { gap: 20px; }
+      .footer-contact { text-align: left; }
+      .footer-bottom { gap: 7px; }
+    }
+
+    @media (max-width: 375px) {
+      .container { width: calc(100% - 30px); }
+      .brand-mark { font-size: 0.91rem; }
+      .header-inner { gap: 12px; }
+      .section { padding: 66px 0; }
+      .visual-placeholder { min-height: 330px; }
+      .visual-caption { right: 15px; left: 15px; font-size: 0.61rem; }
+      .space-placeholder { min-height: 315px; }
+      .tel-link { font-size: 1.88rem; letter-spacing: 0.035em; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mock-notice">これは改善イメージ（モック）です</div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Ateb y EYELA 新丸子店 トップへ">
+        <span class="brand-mark">Ateb y EYELA 新丸子店</span>
+        <span class="brand-sub">まつげ・アイブロウ専門サロン</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="メニューを開く" aria-controls="primary-nav" aria-expanded="false"><span></span></button>
+      <nav id="primary-nav" class="primary-nav" aria-label="メインメニュー">
+        <a href="#commitment">こだわり</a>
+        <a href="#menu">メニュー</a>
+        <a href="#space">施術空間</a>
+        <a href="#information">店舗情報</a>
+        <a class="nav-cta" href="tel:07092452709">電話で予約</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Ateb y EYELA 新丸子店</p>
+          <h1 id="hero-title">持続力自慢<br><span>リピート率90%超</span></h1>
+          <p class="hero-copy">持続力が自慢、何度も通えるお店。LED・バインドロック・パリジェンヌラッシュリフト対応の、まつげ・アイブロウ専門サロンです。</p>
+          <ul class="capabilities" aria-label="店舗の特徴">
+            <li>日本製グルー使用</li>
+            <li>完全予約制</li>
+            <li>女性専用</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="button button-gold" href="tel:07092452709">電話で予約する</a>
+            <a class="button button-outline" href="#menu">メニューを見る</a>
+          </div>
+        </div>
+        <div class="visual-placeholder" role="img" aria-label="施術イメージのプレースホルダー">
+          <div class="lash-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="visual-caption"><span>施術イメージ（プレースホルダー）</span><span>LED / LASH LIFT</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="assurance" aria-label="店舗の特徴">
+      <div class="container assurance-grid">
+        <div class="assurance-item">
+          <span class="assurance-label">持続力</span>
+          <span class="assurance-value">持続力自慢</span>
+        </div>
+        <div class="assurance-item">
+          <span class="assurance-label">リピート率</span>
+          <span class="assurance-value">90%超</span>
+        </div>
+        <div class="assurance-item">
+          <span class="assurance-label">設備</span>
+          <span class="assurance-value">リクライニングチェア4台</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="commitment" class="section section-dark" aria-labelledby="commitment-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="section-index">COMMITMENT</span>
+            <h2 id="commitment-title" class="section-title">こだわり</h2>
+          </div>
+          <p class="section-summary">日本製グルー、LED技術、パリジェンヌラッシュリフトをご用意しています。</p>
+        </div>
+        <div class="commitment-grid">
+          <article class="commitment-card">
+            <span class="card-number">01</span>
+            <h3>日本製グルー</h3>
+            <p>日本製グルー使用</p>
+          </article>
+          <article class="commitment-card">
+            <span class="card-number">02</span>
+            <h3>LED技術</h3>
+            <p>LED・バインドロック対応</p>
+          </article>
+          <article class="commitment-card">
+            <span class="card-number">03</span>
+            <h3>パリジェンヌラッシュリフト</h3>
+            <p>パリジェンヌ or 似合わせラッシュリフト</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="section" aria-labelledby="menu-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="section-index">MENU</span>
+            <h2 id="menu-title" class="section-title">メニュー</h2>
+          </div>
+          <p class="section-summary">料金を確認し、電話でご予約いただけます。</p>
+        </div>
+        <div class="menu-grid">
+          <article class="menu-card">
+            <span class="menu-kind">LED</span>
+            <h3>LEDマツエク<br>フラットラッシュ100本</h3>
+            <p class="menu-price"><small>初回</small>¥6,000</p>
+            <a class="button button-outline" href="tel:07092452709">電話で予約する</a>
+          </article>
+          <article class="menu-card">
+            <span class="menu-kind">LASH LIFT</span>
+            <h3>パリジェンヌ or<br>似合わせラッシュリフト</h3>
+            <p class="menu-price"><small>初回割引</small>¥5,000</p>
+            <a class="button button-outline" href="tel:07092452709">電話で予約する</a>
+          </article>
+          <article class="menu-card">
+            <span class="menu-kind">EYEBROW</span>
+            <h3>アイブロWaxスタイリング</h3>
+            <p class="menu-price"><small>料金</small>¥4,400</p>
+            <a class="button button-outline" href="tel:07092452709">電話で予約する</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="space" class="section section-dark" aria-labelledby="space-title">
+      <div class="container space-layout">
+        <div class="space-placeholder" role="img" aria-label="店内イメージのプレースホルダー">
+          <div class="visual-caption"><span>店内イメージ（プレースホルダー）</span><span>4 CHAIRS</span></div>
+        </div>
+        <div class="space-content">
+          <span class="section-index">SALON SPACE</span>
+          <h2 id="space-title">施術空間</h2>
+          <p class="space-intro">完全予約制・メイクルーム・女性専用の施術空間です。</p>
+          <ul class="space-list">
+            <li>完全予約制</li>
+            <li>リクライニングチェア4台</li>
+            <li>メイクルーム</li>
+            <li>女性専用</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="information" class="section" aria-labelledby="information-title">
+      <div class="container info-area">
+        <div class="info-copy">
+          <span class="section-index">INFORMATION</span>
+          <h2 id="information-title">店舗情報</h2>
+          <p>Ateb y EYELA 新丸子店は、まつげ・アイブロウ専門サロンです。ご予約・お問い合わせはお電話にて承ります。</p>
+        </div>
+        <table class="information-table" aria-label="Ateb y EYELA 新丸子店の店舗情報">
+          <tbody>
+            <tr>
+              <th scope="row">店舗名</th>
+              <td>Ateb y EYELA 新丸子店</td>
+            </tr>
+            <tr>
+              <th scope="row">TEL</th>
+              <td><a href="tel:07092452709">070-9245-2709</a></td>
+            </tr>
+            <tr>
+              <th scope="row">住所</th>
+              <td>神奈川県川崎市中原区新丸子町741-2 741 小杉駅前ビル 2階</td>
+            </tr>
+            <tr>
+              <th scope="row">営業時間</th>
+              <td>9:00〜20:00／年中無休</td>
+            </tr>
+            <tr>
+              <th scope="row">予約</th>
+              <td>完全予約制</td>
+            </tr>
+            <tr>
+              <th scope="row">対象</th>
+              <td>女性専用</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="booking" aria-labelledby="booking-title">
+      <div class="container">
+        <span class="section-index">RESERVATION</span>
+        <h2 id="booking-title">ご予約・お問い合わせ</h2>
+        <p>完全予約制</p>
+        <a class="tel-link" href="tel:07092452709" aria-label="070-9245-2709 に電話する">070-9245-2709</a>
+        <p class="booking-meta"><span>Ateb y EYELA 新丸子店</span><span>営業時間 9:00〜20:00／年中無休</span></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div>
+          <p class="footer-name">Ateb y EYELA 新丸子店</p>
+          <p class="footer-address">神奈川県川崎市中原区新丸子町741-2 741 小杉駅前ビル 2階</p>
+        </div>
+        <p class="footer-contact">TEL <a href="tel:07092452709">070-9245-2709</a><br>営業時間 9:00〜20:00／年中無休</p>
+      </div>
+      <div class="footer-bottom">
+        <span>まつげ・アイブロウ専門サロン</span>
+        <span>© Ateb y EYELA 新丸子店</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const toggle = document.querySelector('.nav-toggle');
+      const nav = document.querySelector('.primary-nav');
+      const navLinks = document.querySelectorAll('.primary-nav a');
+
+      function closeMenu() {
+        nav.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'メニューを開く');
+      }
+
+      toggle.addEventListener('click', function () {
+        const isOpen = nav.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        toggle.setAttribute('aria-label', isOpen ? 'メニューを閉じる' : 'メニューを開く');
+      });
+
+      navLinks.forEach(function (link) {
+        link.addEventListener('click', closeMenu);
+      });
+
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 820) closeMenu();
+      });
+    }());
+  </script>
+</body>
+</html>

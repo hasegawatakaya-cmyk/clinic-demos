@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Goo-it! 元住吉西口店のスマホ最適化されたトップページ改善イメージ（モック）です。">
+  <title>Goo-it! 元住吉西口店｜改善イメージ（モック）</title>
+  <style>
+    /*
+      Design philosophy: クリーン・ウェルネス編集デザイン
+      White space, a restrained #4a9d6e accent, an editorial information line,
+      and mobile-first clarity reinforce hygiene, trust, and straightforward contact.
+    */
+    :root {
+      --green: #4a9d6e;
+      --green-deep: #2f7550;
+      --green-pale: #eaf4ee;
+      --ink: #1d2a22;
+      --muted: #5f6c65;
+      --line: #dde4e0;
+      --cloud: #f5f6f8;
+      --white: #ffffff;
+      --shadow: 0 18px 44px rgba(33, 63, 46, 0.10);
+      --shadow-small: 0 8px 20px rgba(33, 63, 46, 0.08);
+      --radius: 22px;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 112px;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      overflow-x: hidden;
+      color: var(--ink);
+      background: var(--white);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "YuGothic", "Meiryo", sans-serif;
+      font-feature-settings: "palt" 1;
+      line-height: 1.75;
+      letter-spacing: 0.02em;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 3px solid rgba(74, 157, 110, 0.42); outline-offset: 3px; }
+
+    .mock-notice {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 29px;
+      padding: 5px 18px;
+      color: #52625a;
+      background: #edf1ef;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-align: center;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(221, 228, 224, 0.9);
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 8px 24px rgba(34, 55, 44, 0.04);
+      backdrop-filter: blur(16px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: min(1160px, calc(100% - 32px));
+      min-height: 72px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.28;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-mark {
+      position: relative;
+      flex: 0 0 28px;
+      width: 28px;
+      height: 28px;
+      border: 2px solid var(--green);
+      border-radius: 50%;
+      background: var(--white);
+    }
+
+    .brand-mark::before,
+    .brand-mark::after {
+      position: absolute;
+      content: "";
+      background: var(--green);
+      border-radius: 999px;
+    }
+
+    .brand-mark::before {
+      width: 10px;
+      height: 3px;
+      top: 7px;
+      left: 7px;
+      transform: rotate(-38deg);
+    }
+
+    .brand-mark::after {
+      width: 14px;
+      height: 3px;
+      right: 4px;
+      bottom: 7px;
+      transform: rotate(-38deg);
+      opacity: 0.56;
+    }
+
+    .brand-name {
+      display: inline-block;
+      max-width: 204px;
+      border-bottom: 2px solid var(--green);
+      padding-bottom: 2px;
+    }
+
+    .desktop-nav { display: flex; align-items: center; gap: 24px; }
+
+    .desktop-nav a {
+      color: #3e4c45;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: color 160ms var(--ease-out);
+    }
+
+    .desktop-nav a:hover { color: var(--green-deep); }
+
+    .header-phone {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      color: var(--white);
+      background: var(--green);
+      box-shadow: 0 8px 16px rgba(74, 157, 110, 0.20);
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1;
+      white-space: nowrap;
+      transition: transform 160ms var(--ease-out), background 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+    }
+
+    .header-phone:hover { background: var(--green-deep); box-shadow: 0 10px 18px rgba(47, 117, 80, 0.25); }
+    .header-phone:active { transform: scale(0.97); }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--ink);
+      background: var(--white);
+      cursor: pointer;
+    }
+
+    .menu-toggle span,
+    .menu-toggle::before,
+    .menu-toggle::after {
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      content: "";
+      transition: transform 180ms var(--ease-out), opacity 180ms var(--ease-out);
+    }
+
+    .menu-toggle::before { transform: translateY(-5px); }
+    .menu-toggle::after { transform: translateY(5px); }
+    .menu-toggle span { margin: -2px 0; }
+    .menu-toggle[aria-expanded="true"] span { opacity: 0; }
+    .menu-toggle[aria-expanded="true"]::before { transform: translateY(0) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"]::after { transform: translateY(-4px) rotate(-45deg); }
+
+    .mobile-nav {
+      display: none;
+      border-top: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .mobile-nav.is-open { display: block; }
+
+    .mobile-nav a {
+      display: block;
+      width: min(100% - 32px, 1160px);
+      margin: 0 auto;
+      padding: 15px 2px;
+      border-bottom: 1px solid var(--line);
+      color: #38463f;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .mobile-nav a:last-child { border-bottom: 0; }
+
+    main { overflow: clip; }
+
+    .hero {
+      position: relative;
+      padding: clamp(48px, 7vw, 94px) 0 clamp(58px, 8vw, 108px);
+      background:
+        radial-gradient(circle at 88% 8%, rgba(147, 205, 167, 0.26), transparent 25%),
+        linear-gradient(130deg, #ffffff 0%, #ffffff 50%, #f1f7f3 100%);
+    }
+
+    .hero::after {
+      position: absolute;
+      right: -8vw;
+      bottom: -12vw;
+      width: min(36vw, 520px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(74, 157, 110, 0.20);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.64fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: center;
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 18px;
+      color: var(--green-deep);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+    }
+
+    .eyebrow::before {
+      width: 28px;
+      height: 1px;
+      background: var(--green);
+      content: "";
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 680px;
+      margin-bottom: 20px;
+      color: var(--ink);
+      font-size: clamp(34px, 5vw, 65px);
+      font-weight: 800;
+      letter-spacing: -0.055em;
+      line-height: 1.22;
+    }
+
+    h1 .accent { color: var(--green-deep); }
+
+    .hero-copy {
+      max-width: 590px;
+      margin-bottom: 28px;
+      color: #405048;
+      font-size: clamp(15px, 1.6vw, 17px);
+      font-weight: 500;
+      line-height: 2;
+    }
+
+    .hero-points {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 570px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .hero-points li {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 54px;
+      padding: 9px 13px;
+      border: 1px solid rgba(74, 157, 110, 0.18);
+      border-radius: 13px;
+      color: #365443;
+      background: rgba(255, 255, 255, 0.74);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .point-check {
+      display: inline-grid;
+      place-items: center;
+      flex: 0 0 21px;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      color: var(--white);
+      background: var(--green);
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    .placeholder-figure {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      min-height: 352px;
+      margin: 0;
+      padding: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(74, 157, 110, 0.34);
+      border-radius: 0;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0 8%, transparent 8.2% 100%),
+        linear-gradient(145deg, #edf7f0 0%, #cce6d4 48%, #a9d3b7 100%);
+    }
+
+    .placeholder-figure::before {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      width: 44%;
+      aspect-ratio: 1;
+      border: 1px solid rgba(74, 157, 110, 0.33);
+      content: "";
+    }
+
+    .placeholder-figure::after {
+      position: absolute;
+      right: 24px;
+      bottom: 24px;
+      width: 35%;
+      height: 1px;
+      background: rgba(74, 157, 110, 0.40);
+      content: "";
+    }
+
+    .figure-label {
+      position: relative;
+      z-index: 1;
+      max-width: 245px;
+      padding: 14px 15px;
+      border-left: 3px solid var(--green);
+      color: #274938;
+      background: rgba(255, 255, 255, 0.93);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.65;
+    }
+
+    .figure-label strong {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--green-deep);
+      font-size: 15px;
+    }
+
+    .section { padding: clamp(68px, 9vw, 120px) 0; }
+    .section-inner { width: min(1160px, calc(100% - 32px)); margin: 0 auto; }
+
+    .section-heading {
+      position: relative;
+      max-width: 704px;
+      margin-bottom: clamp(34px, 5vw, 58px);
+      padding-left: 22px;
+    }
+
+    .section-heading::before {
+      position: absolute;
+      top: 6px;
+      bottom: 4px;
+      left: 0;
+      width: 4px;
+      border-radius: 99px;
+      background: var(--green);
+      content: "";
+    }
+
+    .section-kicker {
+      margin-bottom: 8px;
+      color: var(--green-deep);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+    }
+
+    h2 {
+      margin-bottom: 12px;
+      font-size: clamp(27px, 4vw, 43px);
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1.35;
+    }
+
+    .section-lead {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.95;
+    }
+
+    .trust-section { background: var(--cloud); }
+
+    .trust-layout {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .trust-card {
+      position: relative;
+      min-height: 258px;
+      padding: clamp(24px, 4vw, 39px);
+      overflow: hidden;
+      border: 1px solid rgba(221, 228, 224, 0.95);
+      border-left: 4px solid var(--green);
+      border-radius: 0;
+      background: var(--white);
+    }
+
+    .trust-card::after { content: none; }
+
+    .trust-icon {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      margin-bottom: 23px;
+      border: 1px solid rgba(74, 157, 110, 0.36);
+      border-radius: 50%;
+      color: var(--green-deep);
+      background: var(--white);
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .trust-card h3 {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 12px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.45;
+    }
+
+    .trust-card p {
+      position: relative;
+      z-index: 1;
+      max-width: 430px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.9;
+    }
+
+    .menu-section {
+      position: relative;
+      background:
+        linear-gradient(var(--white), var(--white)) padding-box,
+        linear-gradient(120deg, transparent 0%, transparent 60%, rgba(74, 157, 110, 0.12) 100%) border-box;
+    }
+
+    .menu-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(290px, 0.73fr);
+      gap: clamp(24px, 6vw, 72px);
+      align-items: stretch;
+      padding: clamp(24px, 5vw, 55px);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--green);
+      border-radius: 0;
+      background: var(--white);
+    }
+
+    .menu-panel .section-heading { margin-bottom: 0; }
+
+    .official-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: fit-content;
+      min-height: 52px;
+      margin-top: 27px;
+      padding: 12px 19px;
+      border: 1px solid var(--green);
+      border-radius: 10px;
+      color: var(--green-deep);
+      background: var(--white);
+      font-size: 14px;
+      font-weight: 800;
+      transition: transform 160ms var(--ease-out), color 160ms var(--ease-out), background 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+    }
+
+    .official-link::after { content: "↗"; font-size: 17px; line-height: 1; }
+    .official-link:hover { color: var(--white); background: var(--green); box-shadow: 0 10px 20px rgba(74, 157, 110, 0.18); }
+    .official-link:active { transform: scale(0.97); }
+
+    .menu-placeholder {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      min-height: 260px;
+      padding: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(74, 157, 110, 0.26);
+      border-radius: 0;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0 8%, transparent 8.5% 100%),
+        linear-gradient(135deg, #d9eddf 0%, #b8dfc6 45%, #79bb91 100%);
+    }
+
+    .menu-placeholder::before,
+    .menu-placeholder::after {
+      position: absolute;
+      border-radius: 50%;
+      content: "";
+    }
+
+    .menu-placeholder::before {
+      top: -42px;
+      right: -30px;
+      width: 194px;
+      height: 194px;
+      border: 20px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .menu-placeholder::after {
+      bottom: 28px;
+      left: 38px;
+      width: 63px;
+      height: 63px;
+      background: rgba(255, 255, 255, 0.43);
+    }
+
+    .placeholder-caption {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      color: #325741;
+      background: rgba(255, 255, 255, 0.86);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.55;
+    }
+
+    .contact-section { padding: clamp(68px, 9vw, 118px) 0; background: var(--cloud); }
+
+    .contact-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 32px;
+      align-items: center;
+      padding: clamp(26px, 5vw, 60px);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--green);
+      border-radius: 0;
+      color: var(--ink);
+      background: var(--white);
+    }
+
+    .contact-kicker {
+      margin-bottom: 8px;
+      color: var(--green-deep);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+    }
+
+    .contact-card h2 { margin-bottom: 13px; color: var(--ink); }
+    .contact-card p { max-width: 580px; margin-bottom: 0; color: var(--muted); font-size: 14px; font-weight: 500; line-height: 1.9; }
+
+    .phone-button {
+      display: grid;
+      gap: 3px;
+      min-width: min(100%, 306px);
+      padding: 18px 23px;
+      border-radius: 0;
+      color: var(--white);
+      background: var(--green);
+      box-shadow: none;
+      text-align: center;
+      transition: transform 160ms var(--ease-out), background 160ms var(--ease-out);
+    }
+
+    .phone-button:hover { background: var(--green-deep); transform: translateY(-2px); }
+    .phone-button:active { transform: scale(0.97); }
+    .phone-caption { color: rgba(255, 255, 255, 0.86); font-size: 12px; font-weight: 800; }
+    .phone-number { color: var(--white); font-size: clamp(25px, 4vw, 34px); font-weight: 800; letter-spacing: 0.015em; line-height: 1.22; white-space: nowrap; }
+
+    .site-footer { color: #3f5147; background: #ffffff; }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 36px;
+      width: min(1160px, calc(100% - 32px));
+      padding: 58px 0 30px;
+      margin: 0 auto;
+    }
+
+    .footer-brand {
+      display: inline-block;
+      margin-bottom: 13px;
+      padding-bottom: 4px;
+      border-bottom: 2px solid var(--green);
+      color: var(--ink);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .footer-copy { margin-bottom: 0; color: var(--muted); font-size: 13px; line-height: 1.9; }
+
+    .address-block { align-self: end; }
+    .address-block p { margin-bottom: 5px; color: #3f5147; font-size: 13px; font-weight: 600; line-height: 1.8; }
+    .footer-source { display: inline-block; margin-top: 12px; color: var(--green-deep); font-size: 13px; font-weight: 800; transition: color 160ms var(--ease-out); }
+    .footer-source:hover { color: var(--ink); }
+
+    .footer-bottom {
+      width: min(1160px, calc(100% - 32px));
+      padding: 18px 0 24px;
+      margin: 0 auto;
+      border-top: 1px solid var(--line);
+      color: #78877f;
+      font-size: 11px;
+      letter-spacing: 0.03em;
+    }
+
+    @media (max-width: 850px) {
+      .desktop-nav { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .header-phone { display: none; }
+      .hero-inner, .menu-panel { grid-template-columns: 1fr; }
+      .placeholder-figure { max-width: 670px; min-height: 360px; }
+      .contact-card { grid-template-columns: 1fr; }
+      .phone-button { width: 100%; }
+    }
+
+    @media (max-width: 560px) {
+      .header-inner { width: min(100% - 24px, 1160px); min-height: 64px; }
+      .brand { gap: 8px; font-size: 13px; }
+      .brand-mark { flex-basis: 25px; width: 25px; height: 25px; }
+      .brand-mark::before { top: 6px; left: 6px; }
+      .brand-mark::after { right: 3px; bottom: 6px; width: 12px; }
+      .brand-name { max-width: 194px; }
+      .menu-toggle { width: 39px; height: 39px; }
+      .hero { padding-top: 44px; }
+      .hero-inner, .section-inner, .footer-inner, .footer-bottom { width: min(100% - 24px, 1160px); }
+      h1 { font-size: clamp(32px, 10vw, 43px); letter-spacing: -0.065em; }
+      .hero-copy { font-size: 14px; line-height: 1.9; }
+      .hero-points { grid-template-columns: 1fr; }
+      .hero-points li { min-height: 48px; font-size: 12px; }
+      .placeholder-figure { min-height: 294px; padding: 16px; border-radius: 24px 24px 24px 5px; }
+      .figure-label { max-width: 218px; padding: 13px 14px; font-size: 11px; }
+      .figure-label strong { font-size: 13px; }
+      .section-heading { padding-left: 17px; }
+      .section-heading::before { width: 3px; }
+      h2 { font-size: 27px; line-height: 1.42; }
+      .section-lead { font-size: 14px; line-height: 1.9; }
+      .trust-layout { grid-template-columns: 1fr; }
+      .trust-card { min-height: 0; padding: 25px; border-radius: 18px; }
+      .trust-icon { margin-bottom: 18px; }
+      .trust-card h3 { margin-bottom: 8px; font-size: 20px; }
+      .menu-panel { padding: 18px; border-radius: 20px; }
+      .menu-placeholder { min-height: 218px; }
+      .official-link { width: 100%; font-size: 13px; }
+      .contact-card { gap: 24px; padding: 24px 20px; border-radius: 22px 22px 5px 22px; }
+      .contact-card h2 { font-size: 26px; }
+      .contact-card p { font-size: 13px; }
+      .phone-button { padding: 17px 10px; }
+      .phone-number { font-size: 29px; }
+      .footer-inner { grid-template-columns: 1fr; gap: 23px; padding-top: 44px; }
+      .footer-brand { font-size: 17px; }
+      .footer-copy, .address-block p { font-size: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mock-notice">これは改善イメージ（モック）です</div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Goo-it! 元住吉西口店のページ上部へ">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Goo-it! 元住吉西口店</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="ページ内メニュー">
+        <a href="#trust">安心への取り組み</a>
+        <a href="#menu">メニュー紹介</a>
+        <a href="#contact">お問い合わせ</a>
+      </nav>
+
+      <a class="header-phone" href="tel:0447895538" aria-label="Goo-it! 元住吉西口店へ電話する 044-789-5538">電話する</a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="メニューを開く">
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="モバイルページ内メニュー">
+      <a href="#trust">安心への取り組み</a>
+      <a href="#menu">メニュー紹介</a>
+      <a href="#contact">お問い合わせ</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <p class="eyebrow">技術試験合格・衛生管理徹底</p>
+          <h1 id="hero-title">技術試験をパスした<br>日本人スタッフによる<br><span class="accent">本格的なもみほぐし</span></h1>
+          <p class="hero-copy">低価格で提供する、もみほぐし専門店です。衛生管理を徹底し、来店前に安心してご利用いただけるよう配慮します。</p>
+          <ul class="hero-points" aria-label="Goo-it! 元住吉西口店の特徴">
+            <li><span class="point-check" aria-hidden="true">✓</span>技術試験をパスした日本人スタッフ</li>
+            <li><span class="point-check" aria-hidden="true">✓</span>衛生管理を徹底</li>
+          </ul>
+        </div>
+
+        <figure class="placeholder-figure" aria-label="施術イメージのプレースホルダー">
+          <figcaption class="figure-label"><strong>施術イメージ</strong>CSSグラデーションによるプレースホルダー</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section trust-section" id="trust" aria-labelledby="trust-title">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="section-kicker">ASSURANCE</p>
+          <h2 id="trust-title">技術試験合格・衛生管理徹底</h2>
+          <p class="section-lead">もみほぐしを受ける前に確認したい安心材料を、先にお伝えします。</p>
+        </div>
+
+        <div class="trust-layout">
+          <article class="trust-card">
+            <div class="trust-icon" aria-hidden="true">✓</div>
+            <h3>技術試験をパスした<br>日本人スタッフ</h3>
+            <p>技術試験をパスした日本人スタッフによる、本格的なもみほぐしを提供します。</p>
+          </article>
+          <article class="trust-card">
+            <div class="trust-icon" aria-hidden="true">✦</div>
+            <h3>衛生管理を徹底</h3>
+            <p>衛生管理を徹底し、来店前に安心してご利用いただけるよう配慮します。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="menu" aria-labelledby="menu-title">
+      <div class="section-inner">
+        <div class="menu-panel">
+          <div class="menu-content">
+            <div class="section-heading">
+              <p class="section-kicker">MENU</p>
+              <h2 id="menu-title">メニュー・料金・営業時間</h2>
+              <p class="section-lead">各メニュー、料金、営業時間の詳細は、公式サイトをご確認ください。</p>
+              <a class="official-link" href="https://www.gooit.jp/shop/motosumiyoshi_west/" target="_blank" rel="noopener noreferrer">公式サイトで詳細を確認する</a>
+            </div>
+          </div>
+          <figure class="menu-placeholder" aria-label="メニュー情報のプレースホルダー">
+            <figcaption class="placeholder-caption">メニュー情報イメージ<br>詳細は公式サイトをご確認ください</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="section-inner">
+        <div class="contact-card">
+          <div>
+            <p class="contact-kicker">CONTACT</p>
+            <h2 id="contact-title">Goo-it! 元住吉西口店</h2>
+            <p>お電話でのお問い合わせは、下記の番号をご利用ください。</p>
+          </div>
+          <a class="phone-button" href="tel:0447895538" aria-label="Goo-it! 元住吉西口店へ電話する 044-789-5538">
+            <span class="phone-caption">電話でのお問い合わせ</span>
+            <span class="phone-number">044-789-5538</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Goo-it! 元住吉西口店</div>
+        <p class="footer-copy">本格的なもみほぐしを低価格で提供する、もみほぐし専門店。</p>
+      </div>
+      <div class="address-block">
+        <p>〒211-0025 神奈川県川崎市中原区木月1-32-25 住吉ビル2階</p>
+        <p>TEL：044-789-5538</p>
+        <a class="footer-source" href="https://www.gooit.jp/shop/motosumiyoshi_west/" target="_blank" rel="noopener noreferrer">公式サイトを確認する</a>
+      </div>
+    </div>
+    <div class="footer-bottom">これは改善イメージ（モック）です</div>
+  </footer>
+
+  <script>
+    (() => {
+      const toggle = document.getElementById('menuToggle');
+      const nav = document.getElementById('mobileNav');
+      const links = nav ? nav.querySelectorAll('a') : [];
+
+      if (!toggle || !nav) return;
+
+      const closeMenu = () => {
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'メニューを開く');
+        nav.classList.remove('is-open');
+      };
+
+      toggle.addEventListener('click', () => {
+        const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!isOpen));
+        toggle.setAttribute('aria-label', isOpen ? 'メニューを開く' : 'メニューを閉じる');
+        nav.classList.toggle('is-open', !isOpen);
+      });
+
+      links.forEach((link) => link.addEventListener('click', closeMenu));
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 850) closeMenu();
+      });
+    })();
+  </script>
+</body>
+</html>

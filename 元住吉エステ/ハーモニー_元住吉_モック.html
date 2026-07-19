@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ハーモニーの改善イメージ（モック）" />
+  <title>ハーモニー｜改善イメージ（モック）</title>
+  <style>
+    /*
+      Design philosophy: 静謐なクラシック・サロン
+      ベージュ白、深いブラウン、控えめなゴールドで、長年の実績と完全個室の静けさを表現する。
+      写真は使わず、CSSグラデーションとキャプションでイメージ領域を構成する。
+    */
+    :root {
+      --ivory: #faf8f5;
+      --paper: #fffdf9;
+      --sand: #eee5da;
+      --taupe: #b8a99b;
+      --gold: #b8935f;
+      --gold-soft: #dbc29c;
+      --brown: #4a3728;
+      --brown-deep: #302116;
+      --ink-soft: #6f5c4c;
+      --line: rgba(74, 55, 40, 0.17);
+      --shadow: 0 20px 60px rgba(74, 55, 40, 0.10);
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--ivory);
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--brown);
+      background:
+        linear-gradient(90deg, rgba(184, 147, 95, 0.035) 1px, transparent 1px) 0 0 / 28px 28px,
+        var(--ivory);
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", YuGothic, sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    .mock-notice {
+      padding: 7px 16px 8px;
+      color: var(--brown-deep);
+      background: var(--gold-soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-align: center;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid transparent;
+      background: rgba(250, 248, 245, 0.88);
+      backdrop-filter: blur(10px);
+      transition: background 180ms var(--ease-out), border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+    }
+
+    .site-header.is-scrolled {
+      border-color: var(--line);
+      background: rgba(255, 253, 249, 0.96);
+      box-shadow: 0 8px 24px rgba(74, 55, 40, 0.06);
+    }
+
+    .header-inner,
+    .content-shell {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 80px;
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--brown-deep);
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, serif;
+      font-size: clamp(23px, 2.4vw, 31px);
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .wordmark-mark {
+      width: 18px;
+      height: 18px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 4px var(--ivory);
+      position: relative;
+      flex: 0 0 auto;
+    }
+
+    .wordmark-mark::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .header-contact {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--brown);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      transition: color 160ms var(--ease-out);
+    }
+
+    .header-contact::before {
+      content: "TEL";
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+    }
+
+    .header-contact:hover { color: var(--gold); }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(64px, 10vw, 124px) 0 clamp(74px, 11vw, 136px);
+      background: var(--ivory);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: -18vw;
+      width: min(64vw, 860px);
+      height: 100%;
+      background: linear-gradient(135deg, transparent 0 13%, rgba(184, 147, 95, 0.07) 13% 14%, transparent 14% 30%, rgba(74, 55, 40, 0.035) 30% 31%, transparent 31%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(320px, 0.75fr);
+      align-items: center;
+      gap: clamp(40px, 7vw, 94px);
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 24px;
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 36px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1, h2, h3 {
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, serif;
+      color: var(--brown-deep);
+      font-weight: 600;
+    }
+
+    .hero-brand {
+      margin-bottom: 14px;
+      color: var(--brown);
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, serif;
+      font-size: clamp(24px, 3.4vw, 39px);
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      line-height: 1.25;
+    }
+
+    .hero-title {
+      display: flex;
+      align-items: baseline;
+      gap: clamp(8px, 1.3vw, 18px);
+      margin-bottom: 24px;
+      color: var(--brown-deep);
+      line-height: 0.92;
+      white-space: nowrap;
+    }
+
+    .hero-number {
+      color: var(--brown-deep);
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, serif;
+      font-size: clamp(84px, 12vw, 164px);
+      font-weight: 600;
+      letter-spacing: -0.06em;
+    }
+
+    .hero-year {
+      color: var(--brown);
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, serif;
+      font-size: clamp(27px, 4.2vw, 56px);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+    }
+
+    .hero-copy {
+      max-width: 41ch;
+      margin-bottom: 32px;
+      color: var(--ink-soft);
+      font-size: clamp(15px, 1.7vw, 17px);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 15px 24px;
+    }
+
+    .phone-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      padding: 12px 22px;
+      border: 1px solid var(--brown);
+      color: var(--paper);
+      background: var(--brown);
+      box-shadow: 0 10px 20px rgba(74, 55, 40, 0.16);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: clamp(18px, 2.1vw, 22px);
+      font-weight: 700;
+      letter-spacing: 0.035em;
+      transition: transform 160ms var(--ease-out), background 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+    }
+
+    .phone-link:hover {
+      background: var(--brown-deep);
+      box-shadow: 0 14px 26px rgba(74, 55, 40, 0.23);
+      transform: translateY(-2px);
+    }
+
+    .phone-link:active { transform: scale(0.97); }
+
+    .contact-label {
+      color: var(--ink-soft);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+    }
+
+    .visual-placeholder {
+      position: relative;
+      isolation: isolate;
+      min-height: 435px;
+      overflow: hidden;
+      border: 1px solid rgba(184, 147, 95, 0.36);
+      background:
+        repeating-linear-gradient(121deg, rgba(255, 253, 249, 0.18) 0 1px, transparent 1px 18px),
+        linear-gradient(110deg, rgba(255, 253, 249, 0.88) 0%, rgba(246, 236, 222, 0.7) 35%, rgba(184, 147, 95, 0.55) 100%),
+        linear-gradient(160deg, #ede2d5 0%, #d6c0a0 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .visual-placeholder::before,
+    .visual-placeholder::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border-radius: 50%;
+    }
+
+    .visual-placeholder::before {
+      width: 350px;
+      height: 165px;
+      right: -82px;
+      bottom: 38px;
+      border: 1px solid rgba(255, 253, 249, 0.7);
+      border-radius: 50% 50% 8% 8%;
+      box-shadow: 0 26px 0 -24px rgba(255, 253, 249, 0.5), 0 52px 0 -50px rgba(255, 253, 249, 0.32);
+      transform: rotate(-19deg);
+    }
+
+    .visual-placeholder::after {
+      width: 125px;
+      height: 260px;
+      left: -38px;
+      top: 65px;
+      border: 1px solid rgba(74, 55, 40, 0.16);
+      border-radius: 0 85px 85px 0;
+    }
+
+    .placeholder-caption {
+      position: absolute;
+      right: 20px;
+      bottom: 18px;
+      margin: 0;
+      padding: 8px 11px;
+      color: var(--brown-deep);
+      background: rgba(250, 248, 245, 0.87);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .section {
+      padding: clamp(76px, 10vw, 124px) 0;
+    }
+
+    .section--features {
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(220px, 0.65fr);
+      align-items: end;
+      gap: 24px;
+      margin-bottom: clamp(40px, 6vw, 64px);
+    }
+
+    .section-heading h2 {
+      margin-bottom: 0;
+      font-size: clamp(29px, 4vw, 46px);
+      letter-spacing: 0.08em;
+      line-height: 1.35;
+    }
+
+    .section-heading p {
+      margin-bottom: 4px;
+      color: var(--ink-soft);
+      font-size: 14px;
+    }
+
+    .feature-list {
+      max-width: 910px;
+      margin: 0 auto;
+      padding: 0 0 0 clamp(18px, 3vw, 42px);
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--gold-soft);
+      list-style: none;
+    }
+
+    .feature-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 70px minmax(208px, 0.85fr) minmax(0, 1fr);
+      column-gap: clamp(16px, 3vw, 44px);
+      align-items: center;
+      min-height: 156px;
+      padding: 27px 0 27px clamp(18px, 3vw, 38px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .feature-item:last-child { border-bottom: 0; }
+
+    .feature-item::before {
+      content: "";
+      position: absolute;
+      left: -5px;
+      top: 50%;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 5px var(--paper);
+      transform: translateY(-50%);
+    }
+
+    .feature-number {
+      grid-column: 1;
+      margin: 0;
+      color: var(--gold);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .feature-item h3 {
+      grid-column: 2;
+      margin-bottom: 0;
+      font-size: clamp(22px, 2.4vw, 29px);
+      letter-spacing: 0.06em;
+      line-height: 1.48;
+    }
+
+    .feature-item p {
+      grid-column: 3;
+      max-width: 21em;
+      margin-bottom: 0;
+      color: var(--ink-soft);
+      font-size: 14px;
+    }
+
+    .contact-section {
+      position: relative;
+      overflow: hidden;
+      background: var(--brown);
+    }
+
+    .contact-section::after {
+      content: "";
+      position: absolute;
+      right: -130px;
+      bottom: -210px;
+      width: 470px;
+      height: 470px;
+      border: 1px solid rgba(255, 253, 249, 0.2);
+      border-radius: 50%;
+      box-shadow: 0 0 0 24px rgba(255, 253, 249, 0.04), 0 0 0 56px rgba(255, 253, 249, 0.035);
+    }
+
+    .contact-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(280px, 0.75fr);
+      align-items: end;
+      gap: 40px;
+    }
+
+    .contact-heading .eyebrow { color: var(--gold-soft); }
+
+    .contact-heading h2 {
+      margin-bottom: 0;
+      color: var(--paper);
+      font-size: clamp(29px, 3.8vw, 48px);
+      letter-spacing: 0.08em;
+      line-height: 1.38;
+      white-space: nowrap;
+    }
+
+    .contact-card {
+      padding: clamp(26px, 4vw, 42px);
+      border: 1px solid rgba(255, 253, 249, 0.35);
+      background: rgba(255, 253, 249, 0.08);
+      backdrop-filter: blur(6px);
+    }
+
+    .contact-card p { color: rgba(255, 253, 249, 0.78); }
+
+    .contact-card .contact-label {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--gold-soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+
+    .cta-number {
+      display: inline-block;
+      margin-bottom: 16px;
+      color: var(--paper);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: clamp(25px, 3.6vw, 39px);
+      font-weight: 700;
+      letter-spacing: 0.035em;
+      line-height: 1.2;
+      transition: color 160ms var(--ease-out);
+    }
+
+    .cta-number:hover { color: var(--gold-soft); }
+
+    .contact-card .menu-note {
+      margin-bottom: 0;
+      font-size: 14px;
+    }
+
+    .site-footer {
+      padding: 32px 0;
+      color: rgba(255, 253, 249, 0.78);
+      background: var(--brown-deep);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      color: var(--paper);
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, serif;
+      font-size: 22px;
+      letter-spacing: 0.14em;
+      white-space: nowrap;
+    }
+
+    .footer-detail {
+      margin: 0;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      text-align: right;
+    }
+
+    @media (max-width: 760px) {
+      .header-inner,
+      .content-shell { width: min(100% - 32px, 560px); }
+
+      .header-inner { min-height: 70px; }
+
+      .header-contact {
+        gap: 0;
+        font-size: 0;
+      }
+
+      .header-contact::before {
+        padding: 9px 11px;
+        border: 1px solid rgba(184, 147, 95, 0.45);
+        color: var(--brown);
+        font-size: 11px;
+      }
+
+      .hero { padding-top: 60px; }
+
+      .hero-grid,
+      .section-heading,
+      .contact-inner { grid-template-columns: 1fr; }
+
+      .hero-grid { gap: 42px; }
+
+      .visual-placeholder { min-height: 300px; }
+
+      .section-heading { gap: 12px; }
+
+      .feature-list {
+        padding-left: 18px;
+        border-left-color: var(--gold-soft);
+      }
+
+      .feature-item {
+        grid-template-columns: 42px minmax(0, 1fr);
+        row-gap: 7px;
+        column-gap: 12px;
+        min-height: auto;
+        padding: 24px 0 24px 18px;
+      }
+
+      .feature-item::before { left: -5px; }
+      .feature-item:last-child { border-bottom: 0; }
+      .feature-number { grid-column: 1; grid-row: 1 / span 2; }
+      .feature-item h3 { grid-column: 2; }
+      .feature-item p { grid-column: 2; }
+
+      .contact-inner { align-items: stretch; }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .footer-detail { text-align: left; }
+    }
+
+    @media (max-width: 374px) {
+      .header-inner,
+      .content-shell { width: min(100% - 24px, 560px); }
+
+      .wordmark { gap: 9px; font-size: 21px; }
+      .wordmark-mark { width: 15px; height: 15px; }
+      .phone-link { width: 100%; padding-inline: 14px; font-size: 17px; }
+      .visual-placeholder { min-height: 260px; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-copy,
+      .visual-placeholder,
+      .feature-item,
+      .contact-card {
+        animation: appear 520ms var(--ease-out) both;
+      }
+
+      .hero-copy { animation-delay: 80ms; }
+      .visual-placeholder { animation-delay: 130ms; }
+      .feature-item:nth-child(2) { animation-delay: 70ms; }
+      .feature-item:nth-child(3) { animation-delay: 140ms; }
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="mock-notice" role="note">これは改善イメージ（モック）です</div>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="#top" aria-label="ハーモニー トップへ">
+        <span class="wordmark-mark" aria-hidden="true"></span>
+        <span>ハーモニー</span>
+      </a>
+      <a class="header-contact" href="tel:05068637986" aria-label="ハーモニーに電話する：050-6863-7986">050-6863-7986</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="content-shell hero-grid">
+        <div>
+          <p class="eyebrow">元住吉駅から徒歩22分</p>
+          <p class="hero-brand">ハーモニー</p>
+          <h1 class="hero-title" id="hero-title"><span class="hero-number">22</span><span class="hero-year">年の実績</span></h1>
+          <p class="hero-copy">長年にわたり地域で愛されてきたエステサロン。完全個室で、ゆっくり過ごせる空間です。</p>
+          <div class="hero-actions">
+            <a class="phone-link" href="tel:05068637986" aria-label="電話で予約・お問い合わせ：050-6863-7986">050-6863-7986</a>
+            <span class="contact-label">ご予約・お問い合わせ</span>
+          </div>
+        </div>
+        <div class="visual-placeholder" role="img" aria-label="ベージュ、ブラウン、ゴールドのCSSグラデーションによるイメージ領域">
+          <p class="placeholder-caption">イメージ（写真未使用）</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--features" aria-labelledby="features-title">
+      <div class="content-shell">
+        <div class="section-heading">
+          <h2 id="features-title">ハーモニーの特長</h2>
+          <p>確認できている情報を、わかりやすくご案内します。</p>
+        </div>
+        <ol class="feature-list">
+          <li class="feature-item">
+            <span class="feature-number">01</span>
+            <h3>22年の実績</h3>
+            <p>長年にわたり、地域で愛されてきました。</p>
+          </li>
+          <li class="feature-item">
+            <span class="feature-number">02</span>
+            <h3>元住吉駅から徒歩22分</h3>
+            <p>ご来店前に、アクセスをご確認ください。</p>
+          </li>
+          <li class="feature-item">
+            <span class="feature-number">03</span>
+            <h3>完全個室</h3>
+            <p>ゆっくり過ごせる空間です。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="content-shell contact-inner">
+        <div class="contact-heading">
+          <p class="eyebrow">CONTACT</p>
+          <h2 id="contact-title">ご予約・お問い合わせ</h2>
+        </div>
+        <div class="contact-card">
+          <span class="contact-label">TEL</span>
+          <a class="cta-number" href="tel:05068637986" aria-label="ハーモニーに電話する：050-6863-7986">050-6863-7986</a>
+          <p class="menu-note">メニュー詳細はお問い合わせください</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="content-shell footer-inner">
+      <div class="footer-brand">ハーモニー</div>
+      <p class="footer-detail">元住吉駅から徒歩22分<br />これは改善イメージ（モック）です</p>
+    </div>
+  </footer>
+
+  <script>
+    // Inline enhancement only: keep the header's contrast stable after scrolling.
+    (() => {
+      const header = document.getElementById('site-header');
+      if (!header) return;
+
+      const updateHeader = () => {
+        header.classList.toggle('is-scrolled', window.scrollY > 8);
+      };
+
+      updateHeader();
+      window.addEventListener('scroll', updateHeader, { passive: true });
+    })();
+  </script>
+</body>
+</html>
